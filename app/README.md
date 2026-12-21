@@ -24,7 +24,7 @@ Each push that changes `app/` builds a signed APK and publishes it as the
 Flutter's Android template; CI runs `flutter create` and
 `tool/patch_android.py` to produce the rest.
 
-To build locally (needs Flutter and a JDK 17):
+To build locally (needs Flutter and a JDK 21):
 
 ```sh
 cd app

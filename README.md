@@ -138,6 +138,10 @@ Notes:
 
 Staff roles are created by the plugin. **Temple Accountant** and **Pooja Desk** see only their own screens; use the core **Editor** role for content staff. CSV files include a byte-order mark so Excel shows Marathi text correctly.
 
+## Android app
+
+`app/` is a Flutter app for devotees and the temple office, built on GitHub Actions; see [app/README.md](app/README.md). It reads and writes through the site's REST API (`/wp-json/padmalaya/v1`, in `includes/api.php`), so the app and the website always show the same timings, festivals, poojas and bookings. Staff sign in with their website account, and the app receives an application password that is deleted when they sign out. Payments in the app use the website's Razorpay keys.
+
 ## Putting it on a server
 
 `scripts/package.sh <site URL>` builds one bundle from the local site, with test orders, devotees' details and staff accounts removed. `scripts/deploy.sh` copies it to a host over SSH and installs it behind a preview password. To rehearse on a throwaway host first, run `scripts/test-deploy.sh`. Hosts without SSH, the manual route, updates and rollback are covered in [docs/DEPLOY.md](docs/DEPLOY.md).
