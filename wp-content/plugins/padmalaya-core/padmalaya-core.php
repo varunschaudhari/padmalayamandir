@@ -23,6 +23,21 @@ require_once PDM_CORE_DIR . 'includes/shortcodes.php';
 require_once PDM_CORE_DIR . 'includes/blocks.php';
 require_once PDM_CORE_DIR . 'includes/demo-mode.php';
 require_once PDM_CORE_DIR . 'includes/admin.php';
+require_once PDM_CORE_DIR . 'includes/roles.php';
+
+// Donations and pooja bookings need WooCommerce (which is loaded by now: it boots when included).
+add_action(
+	'plugins_loaded',
+	static function () {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			return;
+		}
+		foreach ( array( 'common', 'cart', 'forms', 'gateway-test', 'product-admin', 'admin-reports' ) as $file ) {
+			require_once PDM_CORE_DIR . "includes/seva/{$file}.php";
+		}
+	},
+	5
+);
 
 register_activation_hook(
 	__FILE__,

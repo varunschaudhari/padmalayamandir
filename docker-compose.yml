@@ -12,6 +12,7 @@ x-db-env: &db-env
 
 x-code-mounts: &code-mounts
   - wp_data:/var/www/html
+  - ./docker/php.ini:/usr/local/etc/php/conf.d/zz-padmalaya.ini:ro
   - ./wp-content/themes/padmalaya:/var/www/html/wp-content/themes/padmalaya
   - ./wp-content/plugins/padmalaya-core:/var/www/html/wp-content/plugins/padmalaya-core
 
@@ -70,11 +71,14 @@ services:
       WP_ADMIN_USER: ${WP_ADMIN_USER:-admin}
       WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD:-}
       WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL:-admin@example.com}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
     volumes:
       - wp_data:/var/www/html
       - ./wp-content/themes/padmalaya:/var/www/html/wp-content/themes/padmalaya
       - ./wp-content/plugins/padmalaya-core:/var/www/html/wp-content/plugins/padmalaya-core
       - ./scripts:/scripts:ro
+      - ./docker/php.ini:/usr/local/etc/php/conf.d/zz-padmalaya.ini:ro
 
 volumes:
   db_data:

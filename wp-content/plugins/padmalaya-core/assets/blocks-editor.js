@@ -20,7 +20,7 @@
 		};
 	}
 
-	['padmalaya/status', 'padmalaya/today', 'padmalaya/timings'].forEach(function (name) {
+	['padmalaya/status', 'padmalaya/today', 'padmalaya/timings', 'padmalaya/donate-form', 'padmalaya/pooja-list'].forEach(function (name) {
 		wp.blocks.registerBlockType(name, { edit: preview(name), save: function () { return null; } });
 	});
 

@@ -1,0 +1,51 @@
+{
+  "_note": "EXAMPLE offerings and prices for the demo. The temple trust must confirm the real list, prices and daily limits.",
+  "donation": { "sku": "pdm-donation", "name": "Donation" },
+  "poojas": [
+    {
+      "sku": "pdm-pooja-abhishek",
+      "name": "Abhishek",
+      "mr": "अभिषेक",
+      "price": 251,
+      "days": "any",
+      "limit": 25,
+      "description": "Abhishek of Shri Ganesh with panchamrut, offered in your family's name."
+    },
+    {
+      "sku": "pdm-pooja-modak",
+      "name": "Modak Naivedya",
+      "mr": "मोदक नैवेद्य",
+      "price": 151,
+      "days": "any",
+      "limit": 50,
+      "description": "An offering of 21 modaks to Shri Ganesh, with your sankalp."
+    },
+    {
+      "sku": "pdm-pooja-shodashopachar",
+      "name": "Shodashopachar Pooja",
+      "mr": "षोडशोपचार पूजा",
+      "price": 501,
+      "days": "any",
+      "limit": 10,
+      "description": "The complete sixteen-step worship of Shri Ganesh, with naivedya."
+    },
+    {
+      "sku": "pdm-pooja-sankashti",
+      "name": "Sankashti Mahapuja",
+      "mr": "संकष्टी महापूजा",
+      "price": 1101,
+      "days": "sankashti",
+      "limit": 11,
+      "description": "Special worship on Sankashti Chaturthi, offered in your name on the day of the vrat."
+    },
+    {
+      "sku": "pdm-pooja-sahasravartan",
+      "name": "Atharvashirsha Sahasravartan",
+      "mr": "अथर्वशीर्ष सहस्रावर्तन",
+      "price": 2101,
+      "days": "any",
+      "limit": 2,
+      "description": "One thousand recitations of the Ganapati Atharvashirsha by the temple priests."
+    }
+  ]
+}

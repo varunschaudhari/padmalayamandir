@@ -627,6 +627,162 @@ img { max-width: 100%; height: auto; }
 }
 .pdm-footer__base p { margin: 0; }
 
+/* ---------- Seva forms (donate, book a pooja) ---------- */
+
+.pdm-seva { display: grid; gap: 1.25rem; margin-block: 1.5rem; }
+.pdm-demo-note {
+	margin: 0;
+	padding: 0.7rem 1rem;
+	border: 1px dashed #D9B45A;
+	border-radius: var(--pdm-radius-sm);
+	background: #FFF7E2;
+	color: #6E5318;
+	font-size: 0.9rem;
+}
+.pdm-notices { display: grid; gap: 0.5rem; }
+.pdm-notices ul { margin: 0; padding: 0; list-style: none; }
+.pdm-notices .woocommerce-error,
+.pdm-notices .wc-block-components-notice-banner.is-error {
+	margin: 0;
+	padding: 0.9rem 1.1rem;
+	border: 1px solid #F0B4AC;
+	border-radius: var(--pdm-radius-sm);
+	background: #FDECEA;
+	color: #7A1E12;
+}
+.pdm-notices .woocommerce-error li + li { margin-top: 0.35rem; }
+.pdm-notices .wc-block-components-notice-banner > svg { display: none; }
+
+.pdm-form {
+	display: grid;
+	gap: 1.35rem;
+	padding: clamp(1.25rem, 3vw, 2rem);
+	background: #fff;
+	border: 1px solid var(--pdm-border);
+	border-radius: var(--pdm-radius);
+	box-shadow: var(--pdm-shadow);
+}
+.pdm-field { display: grid; gap: 0.45rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.pdm-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.pdm-label { padding: 0; font-size: 0.95rem; font-weight: 600; color: var(--pdm-maroon); }
+.pdm-label--sub { margin-top: 0.6rem; font-weight: 500; color: var(--pdm-muted); }
+.pdm-input {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.7rem 0.9rem;
+	border: 1px solid #D9CBB3;
+	border-radius: 10px;
+	background: #FFFDF9;
+	color: var(--pdm-ink);
+	font: inherit;
+}
+.pdm-input:focus { outline: 2px solid var(--pdm-gold); outline-offset: 1px; border-color: var(--pdm-gold); }
+.pdm-input--amount { max-width: 240px; font-size: 1.1rem; }
+.pdm-help { margin: 0; font-size: 0.875rem; color: var(--pdm-muted); }
+
+.pdm-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; max-width: 480px; }
+.pdm-chip { position: relative; display: grid; }
+.pdm-chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.pdm-chip span {
+	display: inline-block;
+	min-width: 96px;
+	padding: 0.65rem 1.1rem;
+	border: 1.5px solid #D9CBB3;
+	border-radius: 12px;
+	background: #FFFDF9;
+	color: var(--pdm-maroon);
+	font-size: 1.05rem;
+	font-weight: 600;
+	text-align: center;
+	transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.pdm-chip:hover span { border-color: var(--pdm-saffron); }
+.pdm-chip input:checked + span {
+	border-color: var(--pdm-saffron);
+	background: var(--pdm-saffron);
+	color: #fff;
+	box-shadow: 0 8px 18px -10px rgba(196, 80, 26, 0.8);
+}
+.pdm-chip input:focus-visible + span { outline: 2px solid var(--pdm-gold); outline-offset: 2px; }
+
+.pdm-radios { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.pdm-radios label { display: inline-flex; align-items: center; gap: 0.5rem; }
+.pdm-form input[type="radio"] { accent-color: var(--pdm-saffron); width: 1.1rem; height: 1.1rem; }
+
+.pdm-submit { justify-self: start; border: 0; cursor: pointer; }
+.pdm-secure { margin: 0; font-size: 0.875rem; color: var(--pdm-muted); }
+
+.pdm-pooja {
+	padding: clamp(1.25rem, 3vw, 1.75rem);
+	background: #fff;
+	border: 1px solid var(--pdm-border);
+	border-radius: var(--pdm-radius);
+	box-shadow: var(--pdm-shadow);
+	scroll-margin-top: 140px;
+}
+.pdm-pooja__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.pdm-pooja__mr { margin: 0; font-family: var(--pdm-heading); font-size: 1.05rem; color: var(--pdm-saffron); }
+.pdm-pooja__title { margin: 0; font-size: 1.5rem; }
+.pdm-pooja__price { margin: 0; font-family: var(--pdm-heading); font-size: 1.6rem; color: var(--pdm-maroon); white-space: nowrap; }
+.pdm-pooja__desc { margin: 0.5rem 0 0; color: var(--pdm-muted); }
+.pdm-pooja__meta {
+	margin: 0.4rem 0 0;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #8A3510;
+}
+.pdm-pooja__book { margin-top: 1.1rem; }
+.pdm-pooja__book summary {
+	display: inline-flex;
+	padding: 0.55em 1.3em;
+	border: 1.5px solid var(--pdm-saffron);
+	border-radius: 999px;
+	color: var(--pdm-saffron);
+	font-weight: 600;
+	list-style: none;
+	cursor: pointer;
+}
+.pdm-pooja__book summary::-webkit-details-marker { display: none; }
+.pdm-pooja__book summary:hover,
+.pdm-pooja__book[open] summary { background: var(--pdm-saffron); color: #fff; }
+.pdm-pooja__book .pdm-form { margin-top: 1rem; background: var(--pdm-ivory); box-shadow: none; }
+
+/* ---------- WooCommerce checkout, in the theme's look ---------- */
+
+.woocommerce form .form-row label { font-weight: 600; color: var(--pdm-maroon); }
+.woocommerce form .form-row .input-text,
+.woocommerce form .form-row select,
+.woocommerce form .form-row textarea {
+	padding: 0.7rem 0.9rem;
+	border: 1px solid #D9CBB3;
+	border-radius: 10px;
+	background: #FFFDF9;
+	font: inherit;
+}
+.woocommerce-checkout h3,
+.woocommerce-checkout #order_review_heading { font-size: var(--wp--preset--font-size--x-large); }
+.woocommerce table.shop_table {
+	border-color: var(--pdm-border);
+	border-radius: var(--pdm-radius);
+	background: #fff;
+}
+.woocommerce table.shop_table td,
+.woocommerce table.shop_table th { padding: 0.85rem 1rem; border-color: var(--pdm-border); }
+.woocommerce table.shop_table .wc-item-meta,
+.woocommerce table.shop_table dl.variation { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--pdm-muted); }
+.woocommerce table.shop_table dl.variation dt { font-weight: 600; }
+.woocommerce-checkout #payment {
+	border-radius: var(--pdm-radius);
+	background: var(--pdm-sand);
+}
+.woocommerce-checkout #payment div.payment_box { border-radius: var(--pdm-radius-sm); background: #fff; }
+.woocommerce-checkout #payment div.payment_box::before { border-bottom-color: #fff; }
+.woocommerce #payment #place_order,
+.woocommerce .checkout-button { border-radius: 999px; font-size: 1.05rem; }
+.woocommerce-order-overview { padding: 1rem 1.25rem !important; border: 1px solid var(--pdm-border); border-radius: var(--pdm-radius); background: #fff; }
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1024px) {
@@ -654,6 +810,9 @@ img { max-width: 100%; height: auto; }
 	.pdm-brand__en { font-size: 0.6rem; letter-spacing: 0.12em; }
 	.pdm-header__cta .wp-block-button__link { padding: 0.45em 1em; font-size: 0.9rem; }
 	.pdm-fest { grid-template-columns: 72px 1fr; gap: 0.9rem; }
+	.pdm-field-row { grid-template-columns: 1fr; }
+	.pdm-pooja__title { font-size: 1.3rem; }
+	.pdm-chip span { min-width: 0; padding-inline: 0.4rem; }
 	.pdm-about__media::after { inset: 10px -10px -10px 10px; }
 }
 

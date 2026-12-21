@@ -18,7 +18,7 @@
 <h2 class="wp-block-heading">Your offering keeps the seva going</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Every offering, large or small, supports daily pooja, annadaan for devotees, and the care of the temple and its lotus pond.</p>
+<p>Every offering, large or small, supports the daily pooja, festival seva, and the care of the temple and its lotus pond.</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons {"className":"pdm-cta__actions"} -->
 <div class="wp-block-buttons pdm-cta__actions"><!-- wp:button -->

@@ -18,7 +18,7 @@ $cards = array(
 		'icon'  => 'donate',
 		'mr'    => 'देणगी',
 		'title' => 'Donate',
-		'text'  => 'Support daily pooja, annadaan and the upkeep of the temple. Pay securely by UPI, card or netbanking and get an instant receipt.',
+		'text'  => 'Support the daily pooja, festival seva and the upkeep of the temple. Pay securely by UPI, card or netbanking and get an instant receipt.',
 		'cta'   => 'Donate now',
 		'url'   => '/donate/',
 	),

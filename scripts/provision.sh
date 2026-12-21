@@ -44,6 +44,35 @@ wp theme activate padmalaya
 wp plugin activate padmalaya-core
 wp plugin delete akismet hello >/dev/null 2>&1 || true
 
+# Seva: WooCommerce + the official Razorpay gateway
+for plugin in woocommerce woo-razorpay; do
+  wp plugin is-installed "$plugin" || wp plugin install "$plugin"
+done
+wp plugin activate woocommerce woo-razorpay
+
+# A temple, not a shop: INR, no tax, no shipping, no coupons, guest checkout.
+wp option update woocommerce_default_country "IN:MH"
+wp option update woocommerce_store_address "Padmalaya (Mukhpat)"
+wp option update woocommerce_store_city "Erandol"
+wp option update woocommerce_store_postcode "425109"
+wp option update woocommerce_currency "INR"
+wp option update woocommerce_currency_pos "left"
+wp option update woocommerce_price_num_decimals 0
+wp option update woocommerce_calc_taxes "no"
+wp option update woocommerce_enable_coupons "no"
+wp option update woocommerce_ship_to_countries "disabled"
+wp option update woocommerce_enable_guest_checkout "yes"
+wp option update woocommerce_enable_checkout_login_reminder "no"
+wp option update woocommerce_enable_signup_and_login_from_checkout "no"
+wp option update woocommerce_enable_myaccount_registration "no"
+wp option update woocommerce_cart_redirect_after_add "no"
+wp option update woocommerce_coming_soon "no"
+wp option update woocommerce_store_pages_only "no"
+wp option update woocommerce_show_marketplace_suggestions "no"
+wp option update woocommerce_allow_tracking "no"
+wp option update woocommerce_email_from_name "Shri Kshetra Padmalaya"
+wp option update woocommerce_onboarding_profile '{"skipped":true}' --format=json
+
 wp eval-file /scripts/seed.php
 wp rewrite flush --hard
 echo "Provisioning complete."

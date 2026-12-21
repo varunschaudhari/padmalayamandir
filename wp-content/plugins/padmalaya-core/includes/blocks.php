@@ -55,6 +55,30 @@ add_action(
 			)
 		);
 		register_block_type(
+			'padmalaya/donate-form',
+			array_merge(
+				$common,
+				array(
+					'icon'            => 'heart',
+					'title'           => __( 'Donation form', 'padmalaya-core' ),
+					'description'     => __( 'Amount, purpose and continue to payment (needs WooCommerce).', 'padmalaya-core' ),
+					'render_callback' => static fn() => function_exists( 'pdm_render_donate_form' ) ? pdm_render_donate_form() : '',
+				)
+			)
+		);
+		register_block_type(
+			'padmalaya/pooja-list',
+			array_merge(
+				$common,
+				array(
+					'icon'            => 'buddicons-community',
+					'title'           => __( 'Pooja booking list', 'padmalaya-core' ),
+					'description'     => __( 'All bookable poojas with their booking forms (needs WooCommerce).', 'padmalaya-core' ),
+					'render_callback' => static fn() => function_exists( 'pdm_render_pooja_list' ) ? pdm_render_pooja_list() : '',
+				)
+			)
+		);
+		register_block_type(
 			'padmalaya/festivals',
 			$common + array(
 				'title'           => __( 'Upcoming festivals', 'padmalaya-core' ),
