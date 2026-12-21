@@ -1,0 +1,35 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+*.iml
+.idea/
+.metadata
+pubspec.lock
+
+# Generated translations (flutter gen-l10n)
+lib/l10n/app_localizations*.dart
+
+# Android files that `flutter create` generates in CI (only our changes are kept)
+android/*
+!android/app/
+android/app/*
+!android/app/src/
+!android/app/proguard-rules.pro
+android/app/src/*
+!android/app/src/main/
+android/app/src/main/*
+!android/app/src/main/AndroidManifest.xml
+!android/app/src/main/res/
+android/app/src/main/res/*
+!android/app/src/main/res/mipmap-*/
+!android/app/src/main/res/values/
+!android/app/src/main/res/values-mr/
+android/app/src/main/res/values/styles.xml
+!android/demo-signing/
+android/local.properties
+android/key.properties

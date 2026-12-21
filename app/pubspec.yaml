@@ -1,0 +1,45 @@
+name: padmalaya_app
+description: Shri Kshetra Padmalaya, the temple's app for devotees and the temple office.
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+  flutter_secure_storage: ^9.2.2
+  razorpay_flutter: ^1.3.7
+  webview_flutter: ^4.10.0
+  flutter_local_notifications: ^19.0.0
+  timezone: any
+  audioplayers: ^6.1.0
+  url_launcher: ^6.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/images/
+  fonts:
+    - family: Mukta
+      fonts:
+        - asset: assets/fonts/Mukta-Regular.ttf
+        - asset: assets/fonts/Mukta-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Mukta-Bold.ttf
+          weight: 700
+    - family: Tiro
+      fonts:
+        - asset: assets/fonts/TiroDevanagariMarathi-Regular.ttf

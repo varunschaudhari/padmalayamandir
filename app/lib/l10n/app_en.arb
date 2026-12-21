@@ -1,0 +1,289 @@
+{
+  "@@locale": "en",
+  "appName": "Shri Kshetra Padmalaya",
+  "appTagline": "Swayambhu Ganesh temple near Erandol, Jalgaon",
+  "jai": "॥ Ganpati Bappa Morya ॥",
+  "navHome": "Home",
+  "navSeva": "Seva",
+  "navCalendar": "Calendar",
+  "navMore": "More",
+  "retry": "Try again",
+  "errorNetwork": "Could not reach the temple website. Please check your internet connection.",
+  "errorGeneric": "Something went wrong. Please try again.",
+  "tooMany": "Too many attempts. Please wait a few minutes and try again.",
+  "demoNote": "Demo app prepared for the Shri Kshetra Padmalaya temple trust. It is not yet the official temple app, and payments are in test mode only.",
+  "photoCredit": "Photo: Wind Hashira, CC BY-SA 4.0",
+  "mantraPlay": "Play the mantra",
+  "mantraPause": "Pause the mantra",
+  "darshanToday": "Darshan today",
+  "stateOpen": "Open now",
+  "stateBefore": "Opens at {time}",
+  "@stateBefore": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stateAfter": "Closed for today",
+  "nextAarti": "Next aarti",
+  "aartisOver": "Today's aartis are over",
+  "nextSankashti": "Next Sankashti",
+  "inDays": "{count, plural, =0{Today} =1{Tomorrow} other{In {count} days}}",
+  "@inDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moonriseAt": "Moonrise {time}",
+  "@moonriseAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nextAngarkiOn": "Next Angarki: {date}",
+  "@nextAngarkiOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "quickDonate": "Donate",
+  "quickPooja": "Book a pooja",
+  "quickLive": "Live darshan",
+  "quickDarshan": "Darshan & aarti",
+  "quickHistory": "History",
+  "quickVisit": "Plan your visit",
+  "quickGallery": "Gallery",
+  "quickNews": "News",
+  "templeHours": "Temple hours",
+  "dailyAartis": "Daily aartis",
+  "timesIst": "Times are India Standard Time.",
+  "fullDarshanPage": "Daily routine and aarti words",
+  "liveTitle": "Live darshan",
+  "liveWatch": "Watch on YouTube",
+  "liveIntro": "Darshan from the temple, streamed on the temple's YouTube channel.",
+  "liveSoon": "Live darshan will start soon",
+  "liveSoonBody": "Once the temple starts streaming, you can join the aarti from wherever you are.",
+  "sevaTitle": "Seva",
+  "donateTitle": "Donate",
+  "donateIntro": "Your offering supports the daily pooja, festivals and the upkeep of the temple.",
+  "poojasTitle": "Book a pooja",
+  "poojasIntro": "The priests perform the pooja in your family's name, whether you attend or not.",
+  "myReceipts": "My receipts",
+  "paymentsOff": "Online offerings will open once the temple trust has set up payments. You can already see the poojas and their prices.",
+  "sankashtiOnly": "Sankashti only",
+  "bookThisPooja": "Book this pooja",
+  "amount": "Amount",
+  "otherAmount": "Other amount",
+  "purpose": "Purpose",
+  "inTheNameOf": "In the name of (optional)",
+  "inTheNameOfHint": "e.g. in memory of a family member",
+  "amountMin": "Please give at least {amount}.",
+  "@amountMin": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offerAmount": "Offer {amount}",
+  "@offerAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "yourDetails": "Your details",
+  "firstName": "Name",
+  "lastName": "Surname",
+  "phone": "Mobile number",
+  "email": "Email (for the receipt)",
+  "city": "City / village",
+  "required": "Required",
+  "phoneInvalid": "Enter a 10-digit mobile number",
+  "poojaDate": "Date of the pooja",
+  "chooseDate": "Choose a date",
+  "full": "Full",
+  "placesLeft": "{count, plural, =1{1 place left} other{{count} places left}}",
+  "@placesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noDates": "No dates are open for booking right now.",
+  "angarki": "Angarki",
+  "namesForSankalp": "Name(s) for the sankalp",
+  "gotra": "Gotra (optional)",
+  "sankalp": "Occasion / sankalp (optional)",
+  "attendance": "Attendance",
+  "modeAttend": "I will attend",
+  "modeAbsentia": "Perform in my absence",
+  "bookFor": "Book for {amount}",
+  "@bookFor": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pleaseWait": "Please wait…",
+  "testPaymentTitle": "Test payment",
+  "testPaymentBody": "This copy of the website takes test payments only. No money is taken.",
+  "payTest": "Pay (test)",
+  "cancel": "Cancel",
+  "paymentCancelled": "Payment was cancelled.",
+  "paymentFailed": "Payment failed: {reason}",
+  "@paymentFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptTitle": "Receipt",
+  "thankYou": "Your offering has been received",
+  "notPaid": "Payment not received yet",
+  "receiptNo": "Receipt no. {number}",
+  "@receiptNo": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "total": "Total",
+  "paidWith": "Paid with",
+  "transaction": "Transaction",
+  "devotee": "Devotee",
+  "noReceipts": "Receipts for offerings made from this phone will appear here.",
+  "lPoojaDate": "Pooja date",
+  "lNames": "Name(s)",
+  "lGotra": "Gotra",
+  "lSankalp": "Occasion",
+  "lAttendance": "Attendance",
+  "lPurpose": "Purpose",
+  "lOnBehalf": "In the name of",
+  "calendarTitle": "Sankashti & festivals",
+  "filterAll": "All",
+  "filterSankashti": "Sankashti",
+  "filterFestivals": "Festivals",
+  "remindMe": "Remind me",
+  "remindersOn": "On: the morning of each Sankashti and festival, and 30 minutes before moonrise.",
+  "remindersOff": "Get a reminder on the morning of each Sankashti and before moonrise.",
+  "remindersDenied": "Notifications are turned off for this app in the phone settings.",
+  "addToCalendar": "Add all dates to Google Calendar",
+  "reminderChannel": "Sankashti and festivals",
+  "reminderMorningTitle": "{title} today",
+  "@reminderMorningTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderMorningBody": "Moonrise in Jalgaon at {time}. Ganpati Bappa Morya!",
+  "@reminderMorningBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderFestivalBody": "Darshan at Shri Kshetra Padmalaya. Ganpati Bappa Morya!",
+  "reminderMoonTitle": "Moonrise in 30 minutes",
+  "reminderMoonBody": "{title}: moonrise at {time}.",
+  "@reminderMoonBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "moreTitle": "More",
+  "settings": "Settings",
+  "language": "Language",
+  "mantraOnOpen": "Play the mantra when the app opens",
+  "reminders": "Sankashti reminders",
+  "templeOffice": "Temple office",
+  "templeOfficeHint": "For trust staff: pooja list, donations, timings and festivals",
+  "signedInAs": "Signed in as {name}",
+  "@signedInAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "credits": "Credits",
+  "creditsBody": "Temple photo: Wind Hashira, Wikimedia Commons, CC BY-SA 4.0. Fonts: Mukta and Tiro Devanagari Marathi, SIL Open Font License.",
+  "staffSignIn": "Sign in",
+  "username": "Username or email",
+  "password": "Password",
+  "signInHint": "Use your account on the temple website. The app keeps a separate key, never your password.",
+  "wrongLogin": "Wrong username or password.",
+  "noAccess": "This account has no temple office access.",
+  "signOut": "Sign out",
+  "sessionEnded": "Your sign-in has ended. Please sign in again.",
+  "tabBookings": "Poojas",
+  "tabDonations": "Donations",
+  "tabTimings": "Timings",
+  "tabFestivals": "Festivals",
+  "today": "Today",
+  "noBookings": "No poojas booked for this day.",
+  "markDone": "Done",
+  "bookedBy": "By {name}",
+  "@bookedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "thisMonth": "This month",
+  "lastMonth": "Last month",
+  "chooseRange": "Choose dates",
+  "totalReceived": "Total received",
+  "donationsLabel": "Donations",
+  "byPurpose": "By purpose",
+  "noDonations": "No donations in these dates.",
+  "opens": "Opens",
+  "closes": "Closes",
+  "note": "Note for devotees",
+  "aartiName": "Aarti",
+  "addAarti": "Add an aarti",
+  "save": "Save",
+  "saved": "Saved",
+  "addFestival": "Add",
+  "editFestival": "Edit",
+  "festivalName": "Name (in English)",
+  "festivalNameHint": "The Marathi name comes from the website's translations.",
+  "kindSankashti": "Sankashti",
+  "kindFestival": "Festival",
+  "moonriseOptional": "Moonrise (optional)",
+  "noteOptional": "Note (optional)",
+  "delete": "Delete",
+  "deleteConfirm": "Delete {title} on {date}?",
+  "@deleteConfirm": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "clearTime": "Clear"
+}

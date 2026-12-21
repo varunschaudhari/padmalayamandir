@@ -146,6 +146,7 @@ function pdm_api_festival( array $f, string $lang ): array {
 		'title'      => pdm_api_t( html_entity_decode( $f['title'], ENT_QUOTES, 'UTF-8' ), $lang ),
 		'title_en'   => html_entity_decode( $f['title'], ENT_QUOTES, 'UTF-8' ),
 		'excerpt'    => pdm_api_t( $f['excerpt'], $lang ),
+		'excerpt_en' => $f['excerpt'],
 		'date'       => $f['date'],
 		'kind'       => $f['kind'],
 		'is_angarki' => (bool) $f['is_angarki'],
