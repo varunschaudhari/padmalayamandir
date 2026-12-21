@@ -55,6 +55,35 @@ function padmalaya_eyebrow( string $mr, string $en ): string {
 	return '<span lang="mr" data-no-translation>' . esc_html( $mr ) . '</span><span class="pdm-en" data-no-translation> · ' . esc_html( $en ) . '</span>';
 }
 
+/**
+ * Photos used by the theme and their licences (see assets/images/photos/CREDITS.md).
+ * CC BY-SA requires crediting the photographer wherever the photo appears.
+ */
+function padmalaya_photos(): array {
+	return array(
+		'shikhara' => array(
+			'author'      => 'Wind Hashira',
+			'source'      => 'https://commons.wikimedia.org/wiki/File:Temple002.jpg',
+			'license'     => 'CC BY-SA 4.0',
+			'license_url' => 'https://creativecommons.org/licenses/by-sa/4.0/',
+		),
+	);
+}
+
+/** "Photo: Wind Hashira, CC BY-SA 4.0" with both parts linked. */
+function padmalaya_photo_credit( string $key ): string {
+	$p = padmalaya_photos()[ $key ] ?? null;
+	if ( ! $p ) {
+		return '';
+	}
+	return sprintf(
+		/* translators: 1: photographer's name (linked to the photo's source page), 2: licence name (linked) */
+		esc_html__( 'Photo: %1$s, %2$s', 'padmalaya' ),
+		'<a href="' . esc_url( $p['source'] ) . '" rel="noopener" target="_blank" data-no-translation>' . esc_html( $p['author'] ) . '</a>',
+		'<a href="' . esc_url( $p['license_url'] ) . '" rel="license noopener" target="_blank" data-no-translation>' . esc_html( $p['license'] ) . '</a>'
+	);
+}
+
 /** Theme image URL helper for patterns. */
 function padmalaya_image( string $file ): string {
 	return esc_url( get_theme_file_uri( 'assets/images/' . $file ) );

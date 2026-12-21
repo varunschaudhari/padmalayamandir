@@ -27,7 +27,8 @@ $meaning = sprintf( esc_html__( '%1$sPadma%2$s means lotus and %1$salaya%2$s mea
 <div class="wp-block-column" style="flex-basis:42%">
 <!-- wp:html -->
 <figure class="pdm-about__media">
-	<img src="<?php echo padmalaya_image( 'pond-placeholder.svg' ); ?>" alt="<?php esc_attr_e( 'The lotus pond at Padmalaya (illustration)', 'padmalaya' ); ?>" width="800" height="1000" loading="lazy">
+	<img src="<?php echo padmalaya_image( 'photos/padmalaya-shikhara-detail.jpg' ); ?>" alt="<?php esc_attr_e( 'Carved figures and the cornice below the brick spire of the Padmalaya temple', 'padmalaya' ); ?>" width="900" height="1125" loading="lazy">
+	<figcaption class="pdm-photo-credit"><?php echo padmalaya_photo_credit( 'shikhara' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the helper ?></figcaption>
 </figure>
 <!-- /wp:html -->
 </div>

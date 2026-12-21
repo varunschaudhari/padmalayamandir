@@ -26,6 +26,7 @@ Running `setup.sh` again is safe. It re-applies settings and seed data, but neve
 | `scripts/data/seva.json` | Example poojas: names, prices, days, daily limits. |
 | `scripts/data/translations-mr.json` | Marathi for database content, seeded into TranslatePress. |
 | `scripts/i18n.sh` | Rebuilds the `.pot`, `.po`, `.mo` and `.l10n.php` translation files after string changes. |
+| `wp-content/themes/padmalaya/assets/images/photos/` | Temple photos and `CREDITS.md` (source, author, licence for each). `setup.sh` also imports them into the Media Library and the Gallery page. |
 | `docker/php.ini` | Local PHP limits: 512 MB memory (WooCommerce's first install needs more than 128 MB) and 32 MB uploads. |
 
 The theme handles presentation and the plugin handles data, so the trust's data survives a future redesign.
@@ -107,7 +108,7 @@ Staff roles are created by the plugin. **Temple Accountant** and **Pooja Desk** 
 - [ ] The trust reviews the history text in `patterns/about.php` and `patterns/hero.php`. It is drawn from jalgaon.gov.in and press features.
 - [ ] The trust confirms darshan and aarti timings. Only the 7:30 PM closing time is sourced; the rest are placeholders.
 - [ ] The trust confirms which panchang it follows. For 24 Feb 2027, most Marathi panchangs give Wednesday the 24th; some give Tuesday the 23rd, which would make it an Angarki.
-- [ ] Replace the placeholder illustrations in `assets/images/` with real photos.
+- [ ] Add the trust's own photos (idols, lotus pond, bell, festivals). The two photos in use are openly licensed shots of the shikhara from Wikimedia Commons; see `assets/images/photos/CREDITS.md`. CC BY-SA requires the on-image credits, so keep them for as long as these photos are used.
 - [ ] Get the trust's registered name, registration number, contact details and 80G status.
 - [ ] A native Marathi speaker from the trust reviews the Marathi text: the two `.po` files, `woocommerce-mr.php` and `translations-mr.json`. The Marathi spelling of "Mukhpat" also needs confirming; it is left out of the Marathi address for now.
 - [ ] The trust confirms the poojas, prices, daily limits and donation purposes. The seeded ones in `scripts/data/seva.json` are examples.

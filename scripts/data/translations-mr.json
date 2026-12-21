@@ -1,9 +1,7 @@
 {
   "_note": "Marathi for content stored in the database (pages, festivals, poojas, settings). Seeded into TranslatePress, where staff can edit it on the page. Theme and plugin text lives in the .po files instead.",
-
   "Shri Kshetra Padmalaya": "श्री क्षेत्र पद्मालय",
   "Swayambhu Ganesh temple near Erandol, Jalgaon": "एरंडोलजवळील स्वयंभू गणेश मंदिर, जळगाव",
-
   "Home": "मुख्यपृष्ठ",
   "News": "बातम्या",
   "Darshan & Aarti": "दर्शन व आरती",
@@ -18,7 +16,6 @@
   "Checkout": "पेमेंट",
   "Cart": "यादी",
   "My account": "माझे खाते",
-
   "Darshan and aarti timings at Shri Kshetra Padmalaya. Timings may be extended on Sankashti Chaturthi and festival days.": "श्री क्षेत्र पद्मालय येथील दर्शन व आरतीच्या वेळा. संकष्टी चतुर्थी आणि उत्सवांच्या दिवशी वेळा वाढवल्या जाऊ शकतात.",
   "The full history of the kshetra will be published here after review by the temple trust.": "देवस्थानाच्या पडताळणीनंतर क्षेत्राचा संपूर्ण इतिहास येथे प्रकाशित केला जाईल.",
   "Upcoming Sankashti Chaturthi dates and festivals at Padmalaya. Angarki Chaturthi (a Sankashti on a Tuesday) is highlighted.": "पद्मालय येथील आगामी संकष्टी चतुर्थी आणि उत्सवांच्या तारखा. अंगारकी चतुर्थी (मंगळवारी येणारी संकष्टी) वेगळी दाखवली आहे.",
@@ -35,13 +32,11 @@
   "Live darshan of the aarti will be streamed here on Sankashti and festival days.": "संकष्टी आणि उत्सवांच्या दिवशी आरतीचे थेट दर्शन येथे प्रक्षेपित केले जाईल.",
   "Photographs of the temple, the lotus pond and festivals will appear here.": "मंदिर, कमळांचे तळे आणि उत्सवांची छायाचित्रे येथे पाहायला मिळतील.",
   "How to reach Padmalaya, darshan timings, and what to know before you visit.": "पद्मालयला कसे पोहोचाल, दर्शनाच्या वेळा, आणि भेटीपूर्वी जाणून घ्यायच्या गोष्टी.",
-
   "News & announcements": "बातम्या व सूचना",
   "No news yet. Announcements from the temple will appear here.": "अद्याप बातम्या नाहीत. मंदिराच्या सूचना येथे प्रसिद्ध होतील.",
   "Page not found": "पान सापडले नाही",
   "The page you were looking for isn't here. Try the home page, or search below.": "आपण शोधत असलेले पान येथे नाही. मुख्यपृष्ठावर जा, किंवा खाली शोधा.",
   "Search": "शोधा",
-
   "Sankashti Chaturthi": "संकष्टी चतुर्थी",
   "Angarki Sankashti Chaturthi": "अंगारकी संकष्टी चतुर्थी",
   "Maghi Ganesh Jayanti": "माघी गणेश जयंती",
@@ -62,17 +57,14 @@
   "Vighnaraja Sankashti, Bhadrapada Krishna Chaturthi.": "विघ्नराज संकष्टी, भाद्रपद कृष्ण चतुर्थी.",
   "Vakratunda Sankashti, Ashwin Krishna Chaturthi.": "वक्रतुंड संकष्टी, आश्विन कृष्ण चतुर्थी.",
   "Ganadhipa Sankashti, Kartika Krishna Chaturthi.": "गणाधिप संकष्टी, कार्तिक कृष्ण चतुर्थी.",
-
   "Kakad Aarti": "काकड आरती",
   "Mahapuja & Abhishek": "महापूजा व अभिषेक",
   "Madhyan Aarti": "माध्यान्ह आरती",
   "Sandhya Aarti": "सायं आरती",
-
   "Where it is needed most": "जिथे सर्वाधिक गरज आहे तिथे",
   "Daily pooja and naivedya": "नित्य पूजा व नैवेद्य",
   "Festival seva": "उत्सव सेवा",
   "Temple upkeep and the lotus pond": "मंदिर व कमळांच्या तळ्याची देखभाल",
-
   "Donation": "देणगी",
   "Abhishek": "अभिषेक",
   "Modak Naivedya": "मोदक नैवेद्य",
@@ -84,8 +76,14 @@
   "The complete sixteen-step worship of Shri Ganesh, with naivedya.": "नैवेद्यासह श्री गणेशाची संपूर्ण सोळा उपचारांची पूजा.",
   "Special worship on Sankashti Chaturthi, offered in your name on the day of the vrat.": "संकष्टी चतुर्थीला, व्रताच्या दिवशी आपल्या नावे केली जाणारी विशेष पूजा.",
   "One thousand recitations of the Ganapati Atharvashirsha by the temple priests.": "मंदिराच्या पुजाऱ्यांकडून गणपती अथर्वशीर्षाची एक हजार आवर्तने.",
-
   "Your details are used only to process your offering and send your receipt.": "आपली माहिती फक्त आपले अर्पण नोंदवण्यासाठी आणि पावती पाठवण्यासाठी वापरली जाते.",
   "UPI, cards and netbanking (Razorpay)": "UPI, कार्ड आणि नेटबँकिंग (Razorpay)",
-  "Pay securely by UPI, debit or credit card, or netbanking.": "UPI, डेबिट किंवा क्रेडिट कार्ड, किंवा नेटबँकिंगने सुरक्षितपणे पैसे भरा."
+  "Pay securely by UPI, debit or credit card, or netbanking.": "UPI, डेबिट किंवा क्रेडिट कार्ड, किंवा नेटबँकिंगने सुरक्षितपणे पैसे भरा.",
+  "Photographs of Shri Kshetra Padmalaya. More photographs of the temple, the lotus pond and festivals will be added soon.": "श्री क्षेत्र पद्मालयची छायाचित्रे. मंदिर, कमळांचे तळे आणि उत्सवांची आणखी छायाचित्रे लवकरच जोडली जातील.",
+  "Photo: Wind Hashira, CC BY-SA 4.0 (Wikimedia Commons)": "छायाचित्र: Wind Hashira, CC BY-SA 4.0 (Wikimedia Commons)",
+  "Photo credits": "छायाचित्रांचे श्रेय",
+  "Photographs of the shikhara: Wind Hashira, via Wikimedia Commons, licensed CC BY-SA 4.0. Cropped and resized for this website.": "शिखराची छायाचित्रे: Wind Hashira, Wikimedia Commons वरून, CC BY-SA 4.0 परवान्याअंतर्गत. या वेबसाइटसाठी कापून आकार बदलला आहे.",
+  "Original photo": "मूळ छायाचित्र",
+  "Licence": "परवाना",
+  "Do you have photographs of Padmalaya that you would be happy to share? Please contact the temple office.": "आपल्याकडे पद्मालयची छायाचित्रे असतील आणि ती देण्याची आपली इच्छा असेल, तर कृपया मंदिर कार्यालयाशी संपर्क साधा."
 }

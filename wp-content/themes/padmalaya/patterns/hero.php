@@ -5,14 +5,16 @@
  * Categories: padmalaya
  * Inserter: no
  *
- * The background is a placeholder illustration until the temple photos arrive:
- * swap the url/src below (or edit the Cover block in the Site Editor).
+ * Photo of the temple's shikhara (Wikimedia Commons, CC BY-SA 4.0; credited in
+ * the corner). On wide screens it fills the right of the hero and fades into the
+ * dark text panel; on phones it sits behind the text. Swap for the trust's own
+ * photo later by changing the file below or editing the Cover block.
  */
 
-$hero = padmalaya_image( 'hero-placeholder.svg' );
+$hero = padmalaya_image( 'photos/padmalaya-shikhara.jpg' );
 ?>
-<!-- wp:cover {"url":"<?php echo $hero; ?>","dimRatio":0,"minHeight":680,"contentPosition":"bottom left","align":"full","className":"pdm-hero","layout":{"type":"constrained","contentSize":"1200px"}} -->
-<div class="wp-block-cover alignfull has-custom-content-position is-position-bottom-left pdm-hero" style="min-height:680px"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo $hero; ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container">
+<!-- wp:cover {"url":"<?php echo $hero; ?>","dimRatio":0,"minHeight":680,"contentPosition":"bottom left","align":"full","className":"pdm-hero pdm-hero--photo","layout":{"type":"constrained","contentSize":"1200px"}} -->
+<div class="wp-block-cover alignfull has-custom-content-position is-position-bottom-left pdm-hero pdm-hero--photo" style="min-height:680px"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><img class="wp-block-cover__image-background" alt="<?php esc_attr_e( 'The stone shikhara of the Padmalaya temple', 'padmalaya' ); ?>" src="<?php echo $hero; ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container">
 <!-- wp:group {"className":"pdm-hero__content","layout":{"type":"default"}} -->
 <div class="wp-block-group pdm-hero__content">
 <!-- wp:paragraph {"className":"pdm-hero__mantra"} -->
@@ -42,5 +44,9 @@ $hero = padmalaya_image( 'hero-placeholder.svg' );
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"pdm-photo-credit pdm-hero__credit"} -->
+<p class="pdm-photo-credit pdm-hero__credit"><?php echo padmalaya_photo_credit( 'shikhara' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the helper ?></p>
+<!-- /wp:paragraph -->
 </div></div>
 <!-- /wp:cover -->

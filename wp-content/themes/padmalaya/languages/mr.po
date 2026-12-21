@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T18:05:23+00:00\n"
+"PO-Revision-Date: 2026-12-21T18:14:27+00:00\n"
 "POT-Creation-Date: 2026-12-21T18:05:23+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Padmalaya\n"
@@ -28,6 +28,12 @@ msgstr ""
 #: style.css:4
 msgid "Padmalaya website team"
 msgstr ""
+
+#. translators: 1: photographer's name (linked to the photo's source page), 2: licence name (linked)
+#: functions.php:81
+#, php-format
+msgid "Photo: %1$s, %2$s"
+msgstr "छायाचित्र: %1$s, %2$s"
 
 #: patterns/about.php:3
 msgctxt "Pattern title"
@@ -73,18 +79,18 @@ msgid "%1$sPadma%2$s means lotus and %1$salaya%2$s means abode. The kshetra take
 msgstr "%1$sपद्म%2$s म्हणजे कमळ आणि %1$sआलय%2$s म्हणजे निवासस्थान. मंदिराशेजारील कमळांच्या तळ्यावरून या क्षेत्राला हे नाव मिळाले. परंपरेनुसार श्री गणेशाने येथे दोन महान भक्तांना आशीर्वाद दिला: राजा सहस्रार्जुन, आणि पृथ्वी धारण करण्याचे सामर्थ्य लाभलेला शेष."
 
 #: patterns/about.php:30
-msgid "The lotus pond at Padmalaya (illustration)"
-msgstr "पद्मालय येथील कमळांचे तळे (चित्र)"
+msgid "Carved figures and the cornice below the brick spire of the Padmalaya temple"
+msgstr "पद्मालय मंदिराच्या विटांच्या शिखराखालील कोरीव मूर्ती व कठडा"
 
-#: patterns/about.php:42
+#: patterns/about.php:43
 msgid "The abode of the lotus"
 msgstr "कमळांचे निवासस्थान"
 
-#: patterns/about.php:48
+#: patterns/about.php:49
 msgid "The present black-stone temple was restored in the early twentieth century by Sadguru Govind Maharaj, whose padukas stand in front of the shrine. Today devotees from across Khandesh gather here every Sankashti, and in their thousands on Angarki Chaturthi."
 msgstr "सध्याच्या काळ्या दगडी मंदिराचा जीर्णोद्धार विसाव्या शतकाच्या सुरुवातीला सद्गुरू गोविंद महाराजांनी केला; त्यांच्या पादुका मंदिरासमोर आहेत. आज संपूर्ण खानदेशातून भाविक प्रत्येक संकष्टीला येथे येतात, आणि अंगारकी चतुर्थीला तर हजारोंच्या संख्येने."
 
-#: patterns/about.php:59
+#: patterns/about.php:60
 msgid "Read the full history"
 msgstr "संपूर्ण इतिहास वाचा"
 
@@ -108,7 +114,7 @@ msgstr "देणगी द्या"
 
 #: patterns/donate-cta.php:29
 #: patterns/footer.php:18
-#: patterns/hero.php:36
+#: patterns/hero.php:38
 #: patterns/seva.php:30
 msgid "Book a pooja"
 msgstr "पूजा नोंदवा"
@@ -163,7 +169,7 @@ msgstr "बातम्या"
 
 #: patterns/footer.php:17
 #: patterns/header.php:60
-#: patterns/hero.php:32
+#: patterns/hero.php:34
 #: patterns/seva.php:20
 msgid "Donate"
 msgstr "देणगी"
@@ -239,11 +245,15 @@ msgctxt "Pattern title"
 msgid "Home hero"
 msgstr ""
 
-#: patterns/hero.php:27
+#: patterns/hero.php:17
+msgid "The stone shikhara of the Padmalaya temple"
+msgstr "पद्मालय मंदिराचे दगडी शिखर"
+
+#: patterns/hero.php:29
 msgid "The abode of the lotus. A hilltop Ganesh kshetra near Erandol, Jalgaon, where two swayambhu idols of Shri Ganesh, one with the trunk turned right and one turned left, are worshipped side by side."
 msgstr "कमळांचे निवासस्थान. एरंडोलजवळ, जळगाव जिल्ह्यातील टेकडीवरचे गणेश क्षेत्र, जिथे श्री गणेशाच्या दोन स्वयंभू मूर्ती, एक उजव्या सोंडेची आणि एक डाव्या सोंडेची, शेजारी शेजारी पूजल्या जातात."
 
-#: patterns/hero.php:41
+#: patterns/hero.php:43
 msgid "Watch live darshan"
 msgstr "थेट दर्शन पहा"
 

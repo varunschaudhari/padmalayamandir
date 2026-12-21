@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T18:05:21+00:00\n"
+"POT-Creation-Date: 2026-12-21T18:14:25+00:00\n"
 "Project-Id-Version: Padmalaya 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/padmalaya\n"
 "X-Domain: padmalaya\n"
@@ -28,6 +28,12 @@ msgstr ""
 #. Author of the theme
 #: style.css:4
 msgid "Padmalaya website team"
+msgstr ""
+
+#. translators: 1: photographer's name (linked to the photo's source page), 2: licence name (linked)
+#: functions.php:81
+#, php-format
+msgid "Photo: %1$s, %2$s"
 msgstr ""
 
 #: patterns/about.php:3
@@ -74,18 +80,18 @@ msgid "%1$sPadma%2$s means lotus and %1$salaya%2$s means abode. The kshetra take
 msgstr ""
 
 #: patterns/about.php:30
-msgid "The lotus pond at Padmalaya (illustration)"
+msgid "Carved figures and the cornice below the brick spire of the Padmalaya temple"
 msgstr ""
 
-#: patterns/about.php:42
+#: patterns/about.php:43
 msgid "The abode of the lotus"
 msgstr ""
 
-#: patterns/about.php:48
+#: patterns/about.php:49
 msgid "The present black-stone temple was restored in the early twentieth century by Sadguru Govind Maharaj, whose padukas stand in front of the shrine. Today devotees from across Khandesh gather here every Sankashti, and in their thousands on Angarki Chaturthi."
 msgstr ""
 
-#: patterns/about.php:59
+#: patterns/about.php:60
 msgid "Read the full history"
 msgstr ""
 
@@ -109,7 +115,7 @@ msgstr ""
 
 #: patterns/donate-cta.php:29
 #: patterns/footer.php:18
-#: patterns/hero.php:36
+#: patterns/hero.php:38
 #: patterns/seva.php:30
 msgid "Book a pooja"
 msgstr ""
@@ -164,7 +170,7 @@ msgstr ""
 
 #: patterns/footer.php:17
 #: patterns/header.php:60
-#: patterns/hero.php:32
+#: patterns/hero.php:34
 #: patterns/seva.php:20
 msgid "Donate"
 msgstr ""
@@ -240,11 +246,15 @@ msgctxt "Pattern title"
 msgid "Home hero"
 msgstr ""
 
-#: patterns/hero.php:27
+#: patterns/hero.php:17
+msgid "The stone shikhara of the Padmalaya temple"
+msgstr ""
+
+#: patterns/hero.php:29
 msgid "The abode of the lotus. A hilltop Ganesh kshetra near Erandol, Jalgaon, where two swayambhu idols of Shri Ganesh, one with the trunk turned right and one turned left, are worshipped side by side."
 msgstr ""
 
-#: patterns/hero.php:41
+#: patterns/hero.php:43
 msgid "Watch live darshan"
 msgstr ""
 

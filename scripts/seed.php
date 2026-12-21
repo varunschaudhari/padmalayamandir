@@ -124,6 +124,61 @@ if ( is_readable( $file ) ) {
 	WP_CLI::log( 'Festival calendar: ' . count( (array) $rows ) . ' entries.' );
 }
 
+/* ---------- Photos: Media Library + Gallery page ---------- */
+
+require_once ABSPATH . 'wp-admin/includes/image.php';
+require_once ABSPATH . 'wp-admin/includes/file.php';
+require_once ABSPATH . 'wp-admin/includes/media.php';
+
+// Openly licensed photos shipped with the theme (see assets/images/photos/CREDITS.md).
+$photo_credit = 'Photo: Wind Hashira, CC BY-SA 4.0 (Wikimedia Commons)';
+$photos       = array(
+	'shikhara'        => array( 'padmalaya-shikhara.jpg', 'The shikhara of Shri Kshetra Padmalaya', 'The stone shikhara of the Padmalaya temple against a cloudy sky' ),
+	'shikhara-detail' => array( 'padmalaya-shikhara-detail.jpg', 'Carved figures below the spire', 'Carved figures and the cornice below the brick spire of the Padmalaya temple' ),
+);
+$photo_ids    = array();
+foreach ( $photos as $key => [ $file, $title, $alt ] ) {
+	$found = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'meta_key' => '_pdm_photo', 'meta_value' => $key, 'fields' => 'ids', 'numberposts' => 1 ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	if ( $found ) {
+		$photo_ids[ $key ] = $found[0];
+		continue;
+	}
+	$tmp = wp_tempnam( $file );
+	copy( get_theme_file_path( 'assets/images/photos/' . $file ), $tmp );
+	$id = media_handle_sideload( array( 'name' => $file, 'tmp_name' => $tmp ), 0, $title, array( 'post_excerpt' => $photo_credit ) );
+	if ( is_wp_error( $id ) ) {
+		WP_CLI::warning( "Could not import {$file}: " . $id->get_error_message() );
+		continue;
+	}
+	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+	update_post_meta( $id, '_pdm_photo', $key );
+	$photo_ids[ $key ] = $id;
+	WP_CLI::log( "Imported photo into the Media Library: {$file}" );
+}
+
+$gallery = get_page_by_path( 'gallery', OBJECT, 'page' );
+if ( $gallery && $photo_ids && ! str_contains( $gallery->post_content, 'wp:gallery' ) && $gallery->post_modified_gmt === $gallery->post_date_gmt ) {
+	$images = '';
+	foreach ( $photo_ids as $id ) {
+		$images .= sprintf(
+			"\n<!-- wp:image {\"id\":%1\$d,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"%2\$s\" alt=\"%3\$s\" class=\"wp-image-%1\$d\"/><figcaption class=\"wp-element-caption\">%4\$s</figcaption></figure>\n<!-- /wp:image -->\n",
+			$id,
+			esc_url( wp_get_attachment_image_url( $id, 'large' ) ),
+			esc_attr( get_post_meta( $id, '_wp_attachment_image_alt', true ) ),
+			esc_html( wp_get_attachment_caption( $id ) )
+		);
+	}
+	$content = $p( 'Photographs of Shri Kshetra Padmalaya. More photographs of the temple, the lotus pond and festivals will be added soon.' )
+		. "\n\n<!-- wp:gallery {\"columns\":2,\"linkTo\":\"none\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped\">{$images}</figure>\n<!-- /wp:gallery -->\n\n"
+		. "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\" id=\"photo-credits\">Photo credits</h2>\n<!-- /wp:heading -->\n\n"
+		. $p( 'Photographs of the shikhara: Wind Hashira, via Wikimedia Commons, licensed CC BY-SA 4.0. Cropped and resized for this website.' )
+		. "\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li><a href=\"https://commons.wikimedia.org/wiki/File:Temple002.jpg\">Original photo</a></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">Licence</a></li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->\n\n"
+		. $p( 'Do you have photographs of Padmalaya that you would be happy to share? Please contact the temple office.' );
+	wp_update_post( array( 'ID' => $gallery->ID, 'post_content' => $content ) );
+	$wpdb->update( $wpdb->posts, array( 'post_modified_gmt' => $gallery->post_date_gmt, 'post_modified' => $gallery->post_date ), array( 'ID' => $gallery->ID ) );
+	WP_CLI::log( 'Gallery page: added the photos and credits.' );
+}
+
 /* ---------- Seva: WooCommerce pages, products, payment gateways ---------- */
 
 if ( ! class_exists( 'WooCommerce' ) ) {

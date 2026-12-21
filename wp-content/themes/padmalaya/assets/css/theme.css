@@ -209,7 +209,8 @@ img { max-width: 100%; height: auto; }
 	padding-top: clamp(5rem, 12vw, 8rem);
 	padding-bottom: clamp(8rem, 13vw, 10rem);
 }
-.pdm-hero .wp-block-cover__background.wp-block-cover__background {
+/* Doubled class: core's .has-background-dim-0 { opacity: 0 } is equally specific and loads later. */
+.pdm-hero.pdm-hero .wp-block-cover__background.wp-block-cover__background {
 	opacity: 1;
 	background:
 		linear-gradient(90deg, rgba(20, 9, 5, 0.82) 0%, rgba(20, 9, 5, 0.5) 42%, rgba(20, 9, 5, 0) 72%),
@@ -259,6 +260,53 @@ img { max-width: 100%; height: auto; }
 }
 @keyframes pdm-pulse {
 	50% { box-shadow: 0 0 0 7px rgba(240, 90, 95, 0); }
+}
+
+/* Hero with the temple photograph: text on a dark panel, the shikhara on the right. */
+.pdm-hero--photo.pdm-hero--photo { background: radial-gradient(ellipse at 15% 70%, #4A1E14 0%, var(--pdm-night) 65%); }
+.pdm-hero--photo .wp-block-cover__image-background { object-position: 50% 0%; }
+@media (min-width: 901px) {
+	.pdm-hero--photo .wp-block-cover__image-background {
+		left: auto;
+		right: 0;
+		width: 56%;
+		-webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+		mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+	}
+	.pdm-hero--photo.pdm-hero--photo .wp-block-cover__background.wp-block-cover__background {
+		background: linear-gradient(0deg, rgba(20, 9, 5, 0.55) 0%, rgba(20, 9, 5, 0) 32%);
+	}
+}
+@media (max-width: 900px) {
+	.pdm-hero--photo.pdm-hero--photo .wp-block-cover__background.wp-block-cover__background {
+		/* Dark behind the text (lower ~75%), lighter at the top so the spire still shows. */
+		background: linear-gradient(0deg, rgba(20, 9, 5, 0.95) 0%, rgba(20, 9, 5, 0.86) 60%, rgba(20, 9, 5, 0.72) 76%, rgba(20, 9, 5, 0.15) 100%);
+	}
+	.pdm-hero--photo .pdm-hero__content { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45); }
+}
+
+/* Photo credits (CC BY-SA requires them next to the photo). */
+.pdm-photo-credit {
+	display: inline-block;
+	margin: 0;
+	padding: 0.2rem 0.65rem;
+	border-radius: 999px;
+	background: rgba(20, 9, 5, 0.6);
+	color: rgba(255, 255, 255, 0.85);
+	font-size: 0.72rem;
+	line-height: 1.5;
+}
+.pdm-photo-credit a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.4); }
+.pdm-photo-credit a:hover { color: #fff; }
+.pdm-hero__credit.pdm-hero__credit { position: absolute; right: 0; bottom: -3rem; margin: 0; max-width: none; }
+.pdm-about__media figcaption { position: absolute; left: 12px; bottom: 12px; }
+
+/* Gallery page */
+.wp-block-gallery.has-nested-images figure.wp-block-image { border-radius: var(--pdm-radius-sm); overflow: hidden; }
+.wp-block-gallery.has-nested-images figure.wp-block-image figcaption { font-size: 0.75rem; padding-block: 1.5rem 0.5rem; }
+.wp-block-gallery + .wp-block-heading { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+@media (max-width: 640px) {
+	.wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image) { width: 100%; }
 }
 
 /* ---------- Today at the temple (overlaps the hero) ---------- */
@@ -816,8 +864,6 @@ html:lang(mr) body { line-height: 1.8; }
 }
 
 @media (max-width: 900px) {
-	/* Keep the temple (right of centre in the placeholder) in frame on narrow screens. */
-	.pdm-hero .wp-block-cover__image-background { object-position: 68% center; }
 	.pdm-today { grid-template-columns: 1fr; }
 	.pdm-today-wrap.pdm-today-wrap { margin-top: -4rem; }
 }
