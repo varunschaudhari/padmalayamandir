@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T19:42:31+00:00\n"
+"POT-Creation-Date: 2026-12-21T21:03:51+00:00\n"
 "Project-Id-Version: Padmalaya Core 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/padmalaya-core\n"
 "X-Domain: padmalaya-core\n"
@@ -133,6 +133,55 @@ msgstr ""
 
 #: includes/admin.php:131
 msgid "Turn this off only after the temple trust has approved the site and live payments are set up."
+msgstr ""
+
+#: includes/api.php:326
+msgid "This pooja is not available."
+msgstr ""
+
+#: includes/api.php:377
+msgid "Online seva is not available right now."
+msgstr ""
+
+#: includes/api.php:381
+msgid "Online payments are not set up yet. Please give your offering at the temple office."
+msgstr ""
+
+#: includes/api.php:384
+msgid "Too many attempts. Please wait a few minutes and try again."
+msgstr ""
+
+#: includes/api.php:390
+msgid "This seva is not available."
+msgstr ""
+
+#: includes/api.php:403
+msgid "Please enter your name."
+msgstr ""
+
+#: includes/api.php:406
+msgid "Please enter a 10-digit mobile number."
+msgstr ""
+
+#: includes/api.php:409
+msgid "Please check your email address."
+msgstr ""
+
+#: includes/api.php:517
+msgid "The payment service did not respond. Please try again."
+msgstr ""
+
+#: includes/api.php:552
+#: includes/api.php:584
+msgid "Receipt not found."
+msgstr ""
+
+#: includes/api.php:560
+msgid "Test payments only work on a local copy of the site."
+msgstr ""
+
+#: includes/api.php:574
+msgid "We could not confirm this payment. If money was taken, it will be refunded automatically; please contact the temple office."
 msgstr ""
 
 #: includes/blocks.php:36

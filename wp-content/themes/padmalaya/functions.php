@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const PADMALAYA_VERSION = '0.1.1';
+const PADMALAYA_VERSION = '0.1.2';
 
 add_action(
 	'after_setup_theme',
@@ -139,7 +139,7 @@ add_action(
 	'wp_footer',
 	static function () {
 		$file = 'assets/audio/mantra.mp3';
-		if ( ! is_front_page() || ! file_exists( get_theme_file_path( $file ) ) ) {
+		if ( ! is_front_page() || padmalaya_in_app() || ! file_exists( get_theme_file_path( $file ) ) ) {
 			return;
 		}
 		$play  = __( 'Play the mantra', 'padmalaya' );
@@ -151,5 +151,23 @@ add_action(
 			'ॐ गं गणपतये नमः', // The mantra itself, in Devanagari on both sites.
 			esc_url( add_query_arg( 'ver', PADMALAYA_VERSION, get_theme_file_uri( $file ) ) )
 		);
+	}
+);
+
+/**
+ * Page shown inside the Padmalaya app (?pdm_app=1): the app has its own
+ * header, navigation and mantra player, so the site's are hidden.
+ */
+function padmalaya_in_app(): bool {
+	return isset( $_GET['pdm_app'] ); // phpcs:ignore WordPress.Security.NonceVerification
+}
+
+add_filter(
+	'body_class',
+	static function ( array $classes ): array {
+		if ( padmalaya_in_app() ) {
+			$classes[] = 'pdm-in-app';
+		}
+		return $classes;
 	}
 );

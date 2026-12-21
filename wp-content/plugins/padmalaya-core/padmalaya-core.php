@@ -27,6 +27,7 @@ require_once PDM_CORE_DIR . 'includes/blocks.php';
 require_once PDM_CORE_DIR . 'includes/demo-mode.php';
 require_once PDM_CORE_DIR . 'includes/admin.php';
 require_once PDM_CORE_DIR . 'includes/roles.php';
+require_once PDM_CORE_DIR . 'includes/api.php';
 
 // Donations and pooja bookings need WooCommerce (which is loaded by now: it boots when included).
 add_action(

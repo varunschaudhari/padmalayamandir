@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T19:42:32+00:00\n"
+"PO-Revision-Date: 2026-12-21T21:03:53+00:00\n"
 "POT-Creation-Date: 2026-12-21T18:05:23+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Padmalaya\n"
@@ -35,11 +35,11 @@ msgstr ""
 msgid "Photo: %1$s, %2$s"
 msgstr "छायाचित्र: %1$s, %2$s"
 
-#: functions.php:144
+#: functions.php:145
 msgid "Play the mantra"
 msgstr "मंत्र ऐका"
 
-#: functions.php:145
+#: functions.php:146
 msgid "Pause the mantra"
 msgstr "मंत्र थांबवा"
 

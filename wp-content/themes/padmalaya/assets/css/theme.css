@@ -1193,3 +1193,9 @@ html:lang(mr) body { line-height: 1.8; }
 	.pdm-mantra__label { font-size: 0.85rem; }
 }
 @media print { .pdm-mantra { display: none; } }
+
+/* ---------- Inside the Padmalaya app (?pdm_app=1) ---------- */
+.pdm-in-app .pdm-site-header,
+.pdm-in-app .wp-site-blocks > footer,
+.pdm-in-app .pdm-demo-banner,
+.pdm-in-app .pdm-mantra { display: none !important; }
