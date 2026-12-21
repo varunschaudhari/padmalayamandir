@@ -1,0 +1,70 @@
+<?php
+/**
+ * Dynamic blocks wrapping the shortcode renderers, for use in theme templates
+ * and the Site Editor (shown there with a live server-side preview).
+ *
+ *   <!-- wp:padmalaya/status /-->
+ *   <!-- wp:padmalaya/today /-->
+ *   <!-- wp:padmalaya/timings /-->
+ *   <!-- wp:padmalaya/festivals {"count":4,"kind":"sankashti"} /-->
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action(
+	'init',
+	static function () {
+		wp_register_script(
+			'pdm-blocks-editor',
+			PDM_CORE_URL . 'assets/blocks-editor.js',
+			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render', 'wp-i18n' ),
+			PDM_CORE_VERSION,
+			true
+		);
+
+		$common = array(
+			'api_version'   => 3,
+			'category'      => 'widgets',
+			'icon'          => 'calendar-alt',
+			'editor_script_handles' => array( 'pdm-blocks-editor' ),
+			'supports'      => array( 'html' => false, 'reusable' => false ),
+		);
+
+		register_block_type(
+			'padmalaya/status',
+			$common + array(
+				'title'           => __( 'Darshan status', 'padmalaya-core' ),
+				'description'     => __( 'Open now / closed, with today\'s hours.', 'padmalaya-core' ),
+				'render_callback' => static fn() => pdm_shortcode_status(),
+			)
+		);
+		register_block_type(
+			'padmalaya/today',
+			$common + array(
+				'title'           => __( 'Today at the temple', 'padmalaya-core' ),
+				'description'     => __( 'Darshan today, next aarti and next Sankashti.', 'padmalaya-core' ),
+				'render_callback' => static fn() => pdm_shortcode_today(),
+			)
+		);
+		register_block_type(
+			'padmalaya/timings',
+			$common + array(
+				'title'           => __( 'Darshan & aarti timings', 'padmalaya-core' ),
+				'description'     => __( 'Full darshan hours and daily aarti table.', 'padmalaya-core' ),
+				'render_callback' => static fn() => pdm_shortcode_timings(),
+			)
+		);
+		register_block_type(
+			'padmalaya/festivals',
+			$common + array(
+				'title'           => __( 'Upcoming festivals', 'padmalaya-core' ),
+				'description'     => __( 'Upcoming festivals and Sankashti dates from the calendar.', 'padmalaya-core' ),
+				'attributes'      => array(
+					'count' => array( 'type' => 'number', 'default' => 4 ),
+					'kind'  => array( 'type' => 'string', 'default' => '' ),
+				),
+				'render_callback' => static fn( $attrs ) => pdm_shortcode_festivals( $attrs ),
+			)
+		);
+	}
+);

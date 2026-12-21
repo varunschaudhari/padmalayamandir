@@ -1,0 +1,49 @@
+<!-- wp:template-part {"slug":"header","area":"header","tagName":"header","className":"pdm-site-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"pdm-main","layout":{"type":"default"}} -->
+<main class="wp-block-group pdm-main">
+<!-- wp:group {"align":"full","className":"pdm-page-head","layout":{"type":"constrained","contentSize":"1200px"}} -->
+<div class="wp-block-group alignfull pdm-page-head">
+<!-- wp:paragraph {"className":"pdm-eyebrow"} -->
+<p class="pdm-eyebrow"><span lang="mr">बातम्या</span> · News</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">News &amp; announcements</h1>
+<!-- /wp:heading -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"pdm-section pdm-section--page","layout":{"type":"constrained","contentSize":"1200px"}} -->
+<div class="wp-block-group alignfull pdm-section pdm-section--page">
+<!-- wp:query {"queryId":1,"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true}} -->
+<div class="wp-block-query">
+<!-- wp:post-template {"className":"pdm-post-grid","layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:group {"className":"pdm-card","layout":{"type":"default"}} -->
+<div class="wp-block-group pdm-card">
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","style":{"border":{"radius":"12px"}}} /-->
+<!-- wp:post-date {"className":"pdm-card__mr"} /-->
+<!-- wp:post-title {"level":3,"isLink":true,"className":"pdm-card__title"} /-->
+<!-- wp:post-excerpt {"excerptLength":24} /-->
+</div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>No news yet. Announcements from the temple will appear here.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results -->
+</div>
+<!-- /wp:query -->
+</div>
+<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","area":"footer","tagName":"footer"} /-->
