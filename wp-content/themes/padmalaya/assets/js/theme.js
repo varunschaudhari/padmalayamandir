@@ -25,9 +25,11 @@
 })();
 
 /**
- * Home page mantra button: tap to play softly on a loop (fades in), tap
- * again to stop (fades out). iPhones ignore volume changes, so there it
- * simply starts and stops.
+ * Home page mantra: starts by itself when the page opens and fades in. If
+ * the browser blocks sound until the visitor interacts, it starts on their
+ * first tap, click or key press anywhere. The ॐ button stops and restarts
+ * it; turning it off is remembered on this device. iPhones ignore volume
+ * changes, so there it simply starts and stops.
  */
 (function () {
 	'use strict';
@@ -38,7 +40,21 @@
 	var button = root.querySelector('.pdm-mantra__btn');
 	var audio = root.querySelector('audio');
 	var VOLUME = 0.45;
+	var KEY = 'pdm-mantra';
 	var timer = null;
+	// Events browsers accept as permission to play sound (a tap, a click, a key).
+	var GESTURES = ['click', 'touchend', 'keydown'];
+
+	function remember(value) {
+		try {
+			if (value) localStorage.setItem(KEY, value);
+			else localStorage.removeItem(KEY);
+		} catch (e) { /* private mode: nothing to remember */ }
+	}
+
+	function turnedOff() {
+		try { return localStorage.getItem(KEY) === 'off'; } catch (e) { return false; }
+	}
 
 	function fade(to, ms, done) {
 		clearInterval(timer);
@@ -57,32 +73,65 @@
 	function show(on) {
 		var label = button.getAttribute(on ? 'data-pause' : 'data-play');
 		root.classList.toggle('is-playing', on);
+		root.classList.remove('is-waiting');
 		button.setAttribute('aria-pressed', on ? 'true' : 'false');
 		button.setAttribute('aria-label', label);
 		button.title = label;
 	}
 
-	button.addEventListener('click', function () {
-		if (button.getAttribute('aria-pressed') === 'true') {
-			show(false);
-			fade(0, 700, function () { audio.pause(); });
-			return;
-		}
+	function disarm() {
+		GESTURES.forEach(function (type) { document.removeEventListener(type, onGesture, true); });
+	}
+
+	function arm() {
+		root.classList.add('is-waiting');
+		GESTURES.forEach(function (type) { document.addEventListener(type, onGesture, true); });
+	}
+
+	// First interaction anywhere starts the mantra (the button handles its own clicks).
+	function onGesture(event) {
+		if (button.contains(event.target)) return;
+		disarm();
+		play(true);
+	}
+
+	// waitIfBlocked: if the browser refuses sound, try again on the next interaction.
+	function play(waitIfBlocked) {
 		show(true);
 		if (audio.paused) {
 			audio.volume = 0;
-			root.classList.add('is-loading');
 			var playing = audio.play();
 			if (playing && playing.catch) {
-				playing.catch(function () { show(false); });
+				playing.catch(function () {
+					show(false);
+					if (waitIfBlocked && !audio.error) arm();
+				});
 			}
 		}
-		fade(VOLUME, 1800);
+		fade(VOLUME, 2000);
+	}
+
+	function stop() {
+		show(false);
+		fade(0, 700, function () { audio.pause(); });
+	}
+
+	button.addEventListener('click', function () {
+		disarm();
+		if (button.getAttribute('aria-pressed') === 'true') {
+			stop();
+			remember('off');
+		} else {
+			remember(null);
+			play(false);
+		}
 	});
 
-	audio.addEventListener('playing', function () { root.classList.remove('is-loading'); });
 	audio.addEventListener('error', function () {
-		root.classList.remove('is-loading');
+		disarm();
 		show(false);
+		root.classList.remove('is-waiting');
 	});
+
+	if (!turnedOff()) play(true);
 })();
