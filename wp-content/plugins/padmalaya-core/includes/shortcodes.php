@@ -88,7 +88,7 @@ function pdm_render_countdown( array $festival ): string {
 		'days'     => esc_html( sprintf( __( 'In %d days', 'padmalaya-core' ), max( 2, $days ) ) ),
 	);
 	return sprintf(
-		'<span class="pdm-countdown" data-pdm-countdown data-date="%1$s">%2$s</span>',
+		'<span class="pdm-countdown" data-pdm-countdown data-date="%1$s" data-no-translation>%2$s</span>',
 		esc_attr( $festival['date'] ),
 		pdm_states( 'data-pdm-when', $states, $active )
 	);
@@ -104,9 +104,9 @@ function pdm_shortcode_today(): string {
 
 	// Card 1: darshan today.
 	$card_status = sprintf(
-		'<a class="pdm-today__card" href="%1$s"><span class="pdm-eyebrow"><span lang="mr">आजचे दर्शन</span> · %2$s</span><span class="pdm-today__big">%3$s</span><span class="pdm-today__meta">%4$s</span></a>',
+		'<a class="pdm-today__card" href="%1$s"><span class="pdm-eyebrow">%2$s</span><span class="pdm-today__big">%3$s</span><span class="pdm-today__meta">%4$s</span></a>',
 		esc_url( $darshan ),
-		esc_html__( 'Darshan today', 'padmalaya-core' ),
+		pdm_eyebrow( 'आजचे दर्शन', 'Darshan today' ),
 		pdm_render_status( $t ),
 		esc_html( pdm_format_time( $t['open'] ) . ' – ' . pdm_format_time( $t['close'] ) )
 	);
@@ -125,9 +125,9 @@ function pdm_shortcode_today(): string {
 		);
 	}
 	$card_aarti = $t['aartis'] ? sprintf(
-		'<a class="pdm-today__card" href="%1$s"><span class="pdm-eyebrow"><span lang="mr">पुढील आरती</span> · %2$s</span><span class="pdm-aartis" data-pdm-aartis>%3$s<span class="pdm-today__note" data-pdm-aarti-tomorrow%4$s>%5$s</span></span></a>',
+		'<a class="pdm-today__card" href="%1$s"><span class="pdm-eyebrow">%2$s</span><span class="pdm-aartis" data-pdm-aartis>%3$s<span class="pdm-today__note" data-pdm-aarti-tomorrow%4$s>%5$s</span></span></a>',
 		esc_url( $darshan ),
-		esc_html__( 'Next aarti', 'padmalaya-core' ),
+		pdm_eyebrow( 'पुढील आरती', 'Next aarti' ),
 		$items,
 		null === $next ? '' : ' hidden',
 		esc_html__( 'Tomorrow morning', 'padmalaya-core' )
@@ -152,9 +152,9 @@ function pdm_shortcode_today(): string {
 			$extra = '<span class="pdm-today__note">' . esc_html( sprintf( __( 'Next Angarki: %s', 'padmalaya-core' ), wp_date( 'j M Y', $angarki['timestamp'] ) ) ) . '</span>';
 		}
 		$card_moon = sprintf(
-			'<a class="pdm-today__card" href="%1$s"><span class="pdm-eyebrow"><span lang="mr">पुढील संकष्टी</span> · %2$s</span><span class="pdm-today__big"><time datetime="%3$s">%4$s</time></span><span class="pdm-today__meta">%5$s</span>%6$s</a>',
+			'<a class="pdm-today__card" href="%1$s"><span class="pdm-eyebrow">%2$s</span><span class="pdm-today__big"><time datetime="%3$s" data-no-translation>%4$s</time></span><span class="pdm-today__meta">%5$s</span>%6$s</a>',
 			esc_url( $calendar ),
-			esc_html__( 'Next Sankashti', 'padmalaya-core' ),
+			pdm_eyebrow( 'पुढील संकष्टी', 'Next Sankashti' ),
 			esc_attr( $s['date'] ),
 			esc_html( wp_date( 'l, j F', $s['timestamp'] ) ),
 			$meta,
@@ -220,7 +220,7 @@ function pdm_shortcode_festivals( $atts ): string {
 		}
 
 		$items .= sprintf(
-			'<li class="pdm-fest%1$s"><time class="pdm-fest__date" datetime="%2$s"><span class="pdm-fest__day">%3$s</span><span class="pdm-fest__month">%4$s</span><span class="pdm-fest__weekday">%5$s</span></time><div class="pdm-fest__body">%6$s<h3 class="pdm-fest__title"><a href="%7$s">%8$s</a></h3><p class="pdm-fest__meta">%9$s</p>%10$s</div></li>',
+			'<li class="pdm-fest%1$s"><time class="pdm-fest__date" datetime="%2$s" data-no-translation><span class="pdm-fest__day">%3$s</span><span class="pdm-fest__month">%4$s</span><span class="pdm-fest__weekday">%5$s</span></time><div class="pdm-fest__body">%6$s<h3 class="pdm-fest__title"><a href="%7$s">%8$s</a></h3><p class="pdm-fest__meta">%9$s</p>%10$s</div></li>',
 			$f['is_angarki'] ? ' is-angarki' : '',
 			esc_attr( $f['date'] ),
 			esc_html( wp_date( 'j', $f['timestamp'] ) ),

@@ -783,6 +783,31 @@ img { max-width: 100%; height: auto; }
 .woocommerce .checkout-button { border-radius: 999px; font-size: 1.05rem; }
 .woocommerce-order-overview { padding: 1rem 1.25rem !important; border: 1px solid var(--pdm-border); border-radius: var(--pdm-radius); background: #fff; }
 
+/* ---------- Language switch + Marathi pages ---------- */
+
+.pdm-topbar__end { gap: 0.5rem 1.25rem; }
+.pdm-lang { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.875rem; }
+.pdm-lang span { color: rgba(235, 221, 198, 0.45); }
+.pdm-lang a { color: #EBDDC6; text-decoration: none; padding: 0.1rem 0.15rem; border-bottom: 1px solid transparent; }
+.pdm-lang a:hover { color: #fff; border-bottom-color: var(--pdm-gold); }
+.pdm-lang a.is-current { color: var(--pdm-gold-light); font-weight: 600; }
+.pdm-lang a[lang="mr"] { font-family: var(--pdm-heading); font-size: 1rem; }
+
+/* Bilingual labels: on Marathi pages show only the Marathi half. */
+html:lang(mr) .pdm-en,
+html:lang(mr) .pdm-card__mr,
+html:lang(mr) .pdm-pooja__mr { display: none; }
+
+/* Letter-spacing and capitals break Devanagari (and capitals don't exist in it). */
+html:lang(mr) :is(.pdm-eyebrow, .pdm-badge, .pdm-fest__month, .pdm-pooja__meta, .pdm-footer__heading, .pdm-timings__table thead th) {
+	letter-spacing: 0;
+	text-transform: none;
+}
+html:lang(mr) .pdm-eyebrow { font-size: 0.95rem; }
+html:lang(mr) .pdm-badge { font-size: 0.8rem; }
+html:lang(mr) .pdm-fest__month { font-size: 0.8rem; }
+html:lang(mr) body { line-height: 1.8; }
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1024px) {
@@ -801,7 +826,7 @@ img { max-width: 100%; height: auto; }
 	.pdm-grid--4, .pdm-grid--2, .pdm-about__facts { grid-template-columns: 1fr; }
 	.pdm-footer__grid { grid-template-columns: 1fr; gap: 2rem; }
 	.pdm-topbar__mantra { display: none; }
-	.pdm-topbar__inner { justify-content: center !important; }
+	.pdm-topbar__inner, .pdm-topbar__end { justify-content: center !important; }
 	.pdm-header__inner { min-height: 64px; gap: 0.75rem; }
 	.pdm-header__actions { gap: 0.75rem; }
 	.pdm-brand { gap: 0.55rem; }

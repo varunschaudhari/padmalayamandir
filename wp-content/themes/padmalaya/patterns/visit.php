@@ -15,10 +15,10 @@ $svg = static fn( string $paths ) => '<span class="pdm-icon" aria-hidden="true">
 
 // Distances are road estimates from the temple (Plus Code 7JGQV99W+R6V); have the trust confirm.
 $reach = array(
-	array( $pin, 'Padmalaya (Mukhpat), Taluka Erandol', 'District Jalgaon, Maharashtra 425109. The temple stands on a hilltop.' ),
-	array( $car, 'By road', '11 km from Erandol on NH-53, about 32 km from Jalgaon. Buses run from Jalgaon, Erandol and Parola.' ),
-	array( $rail, 'By rail', 'Jalgaon Junction is 33 km away. Mhasavad station is closer (about 7 km), but fewer trains stop there.' ),
-	array( $air, 'By air', 'Jalgaon airport is about 38 km away.' ),
+	array( $pin, __( 'Padmalaya (Mukhpat), Taluka Erandol', 'padmalaya' ), __( 'District Jalgaon, Maharashtra 425109. The temple stands on a hilltop.', 'padmalaya' ) ),
+	array( $car, __( 'By road', 'padmalaya' ), __( '11 km from Erandol on NH-53, about 32 km from Jalgaon. Buses run from Jalgaon, Erandol and Parola.', 'padmalaya' ) ),
+	array( $rail, __( 'By rail', 'padmalaya' ), __( 'Jalgaon Junction is 33 km away. Mhasavad station is closer (about 7 km), but fewer trains stop there.', 'padmalaya' ) ),
+	array( $air, __( 'By air', 'padmalaya' ), __( 'Jalgaon airport is about 38 km away.', 'padmalaya' ) ),
 );
 $latlng     = '20.86961,75.39555';
 $maps_embed = 'https://maps.google.com/maps?q=' . rawurlencode( $latlng ) . '&z=12&output=embed';
@@ -31,10 +31,10 @@ $maps_dir   = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlenco
 <!-- wp:column {"width":"45%"} -->
 <div class="wp-block-column" style="flex-basis:45%">
 <!-- wp:paragraph {"className":"pdm-eyebrow"} -->
-<p class="pdm-eyebrow"><span lang="mr">भेट</span> · Plan your visit</p>
+<p class="pdm-eyebrow"><?php echo padmalaya_eyebrow( 'भेट', 'Plan your visit' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Getting to Padmalaya</h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Getting to Padmalaya', 'padmalaya' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:html -->
 <ul class="pdm-reach">
@@ -45,11 +45,11 @@ $maps_dir   = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlenco
 <!-- /wp:html -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $maps_dir ); ?>" target="_blank" rel="noreferrer noopener">Get directions</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $maps_dir ); ?>" target="_blank" rel="noreferrer noopener"><?php esc_html_e( 'Get directions', 'padmalaya' ); ?></a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"pdm-btn-outline"} -->
-<div class="wp-block-button pdm-btn-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/visit/' ) ); ?>">Visitor guide</a></div>
+<div class="wp-block-button pdm-btn-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/visit/' ) ); ?>"><?php esc_html_e( 'Visitor guide', 'padmalaya' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 </div>
@@ -58,14 +58,14 @@ $maps_dir   = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlenco
 <!-- wp:column {"width":"55%"} -->
 <div class="wp-block-column" style="flex-basis:55%">
 <!-- wp:html -->
-<div class="pdm-visit__map" data-pdm-map data-src="<?php echo esc_url( $maps_embed ); ?>" data-title="Map showing Padmalaya Ganesh Temple near Erandol">
+<div class="pdm-visit__map" data-pdm-map data-src="<?php echo esc_url( $maps_embed ); ?>" data-title="<?php esc_attr_e( 'Map showing Padmalaya Ganesh Temple near Erandol', 'padmalaya' ); ?>">
 	<div class="pdm-map-facade">
 		<span class="pdm-map-facade__pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><?php echo $pin; // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG ?></svg></span>
-		<p class="pdm-map-facade__title">Shri Kshetra Padmalaya</p>
-		<p class="pdm-map-facade__text">Mukhpat, Taluka Erandol, District Jalgaon<br>20.8696° N, 75.3956° E</p>
+		<p class="pdm-map-facade__title"><?php esc_html_e( 'Shri Kshetra Padmalaya', 'padmalaya' ); ?></p>
+		<p class="pdm-map-facade__text"><?php esc_html_e( 'Mukhpat, Taluka Erandol, District Jalgaon', 'padmalaya' ); ?><br><span data-no-translation>20.8696° N, 75.3956° E</span></p>
 		<p class="pdm-map-facade__actions">
-			<button type="button" class="pdm-map-facade__btn">Show map</button>
-			<a href="<?php echo esc_url( $maps_dir ); ?>" target="_blank" rel="noreferrer noopener">Open in Google Maps</a>
+			<button type="button" class="pdm-map-facade__btn"><?php esc_html_e( 'Show map', 'padmalaya' ); ?></button>
+			<a href="<?php echo esc_url( $maps_dir ); ?>" target="_blank" rel="noreferrer noopener"><?php esc_html_e( 'Open in Google Maps', 'padmalaya' ); ?></a>
 		</p>
 	</div>
 </div>

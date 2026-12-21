@@ -214,3 +214,76 @@ if ( $key_id && $key_secret ) {
 $rzp['order_success_message'] = 'Thank you. Your offering has been received.';
 update_option( 'woocommerce_razorpay_settings', $rzp );
 update_option( 'woocommerce_gateway_order', array( 'razorpay' => 0, 'pdm_test' => 1 ) );
+
+/* ---------- Marathi: TranslatePress (English at /, Marathi at /mr/) ---------- */
+
+if ( ! class_exists( 'TRP_Translate_Press' ) ) {
+	WP_CLI::warning( 'TranslatePress is not active: skipping Marathi setup.' );
+	return;
+}
+
+update_option(
+	'trp_settings',
+	array_merge(
+		(array) get_option( 'trp_settings', array() ),
+		array(
+			'default-language'                     => 'en_US',
+			'translation-languages'                => array( 'en_US', 'mr' ),
+			'publish-languages'                    => array( 'en_US', 'mr' ),
+			'url-slugs'                            => array( 'en_US' => 'en', 'mr' => 'mr' ),
+			'add-subdirectory-to-default-language' => 'no',
+			'native_or_english_name'               => 'native_name',
+			'trp-ls-floater'                       => 'no', // The theme header has its own English | मराठी switch.
+		)
+	)
+);
+
+// TranslatePress 3.x keeps its floating switcher in a separate option; the header has our own switch.
+$switcher                       = (array) get_option( 'trp_language_switcher_settings', array() );
+$switcher['floater']            = array_merge( (array) ( $switcher['floater'] ?? array() ), array( 'enabled' => false ) );
+update_option( 'trp_language_switcher_settings', $switcher );
+
+// Same table set-up TranslatePress runs when its settings page is saved.
+$trp_query = TRP_Translate_Press::get_trp_instance()->get_component( 'query' );
+$trp_query->check_table( 'en_US', 'mr' );
+$gettext_tables = $trp_query->get_query_component( 'gettext_table_creation' );
+foreach ( array( 'en_US', 'mr' ) as $lang ) {
+	$gettext_tables->check_gettext_table( $lang );
+}
+$trp_query->check_original_table();
+$trp_query->check_original_meta_table();
+$gettext_tables->check_gettext_original_table();
+$gettext_tables->check_gettext_original_meta_table();
+
+// Visit the Marathi pages once so TranslatePress registers their strings exactly as rendered.
+$internal = rtrim( (string) ( getenv( 'PDM_INTERNAL_URL' ) ?: home_url() ), '/' );
+foreach ( array( '/', '/darshan/', '/history/', '/festivals/', '/seva/', '/donate/', '/book-pooja/', '/live-darshan/', '/gallery/', '/visit/', '/news/', '/cart/', '/no-such-page/' ) as $path ) {
+	wp_remote_get( $internal . '/mr' . $path, array( 'timeout' => 60 ) );
+}
+
+// Apply translations, matching on the decoded text; register any string not seen yet.
+$dictionary = $trp_query->get_table_name( 'mr' );
+$map        = array_filter( (array) json_decode( (string) file_get_contents( __DIR__ . '/data/translations-mr.json' ), true ), static fn( $k ) => '_' !== $k[0], ARRAY_FILTER_USE_KEY );
+// WordPress turns ' and " into curly quotes on output, so compare with straight quotes.
+$decode     = static fn( string $s ) => trim( str_replace( array( '‘', '’', '“', '”' ), array( "'", "'", '"', '"' ), html_entity_decode( $s, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
+$ids_for    = static function () use ( $wpdb, $dictionary, $decode ): array {
+	$by = array();
+	foreach ( $wpdb->get_results( "SELECT id, original FROM `{$dictionary}`" ) as $row ) { // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$by[ $decode( $row->original ) ][] = (int) $row->id;
+	}
+	return $by;
+};
+$ids     = $ids_for();
+$missing = array_diff_key( $map, $ids );
+if ( $missing ) {
+	$trp_query->insert_strings( array_map( 'esc_html', array_keys( $missing ) ), 'mr' );
+	$ids = $ids_for();
+}
+$matched = 0;
+foreach ( $map as $en => $mr ) {
+	foreach ( $ids[ $en ] ?? array() as $id ) {
+		$wpdb->update( $dictionary, array( 'translated' => $mr, 'status' => 2 ), array( 'id' => $id ) );
+		++$matched;
+	}
+}
+WP_CLI::log( sprintf( 'Marathi: %d of %d dictionary strings matched and translated.', count( array_intersect_key( $map, $ids ) ), count( $map ) ) );

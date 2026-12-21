@@ -16,29 +16,29 @@ $hero = padmalaya_image( 'hero-placeholder.svg' );
 <!-- wp:group {"className":"pdm-hero__content","layout":{"type":"default"}} -->
 <div class="wp-block-group pdm-hero__content">
 <!-- wp:paragraph {"className":"pdm-hero__mantra"} -->
-<p class="pdm-hero__mantra"><span lang="mr">॥ गणपती बाप्पा मोरया ॥</span></p>
+<p class="pdm-hero__mantra"><span lang="mr" data-no-translation>॥ गणपती बाप्पा मोरया ॥</span></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"pdm-hero__title"} -->
-<h1 class="wp-block-heading pdm-hero__title"><span lang="mr">श्री क्षेत्र पद्मालय</span></h1>
+<h1 class="wp-block-heading pdm-hero__title"><span lang="mr" data-no-translation>श्री क्षेत्र पद्मालय</span></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"pdm-hero__lead"} -->
-<p class="pdm-hero__lead">The abode of the lotus. A hilltop Ganesh kshetra near Erandol, Jalgaon, where two swayambhu idols of Shri Ganesh, one with the trunk turned right and one turned left, are worshipped side by side.</p>
+<p class="pdm-hero__lead"><?php esc_html_e( 'The abode of the lotus. A hilltop Ganesh kshetra near Erandol, Jalgaon, where two swayambhu idols of Shri Ganesh, one with the trunk turned right and one turned left, are worshipped side by side.', 'padmalaya' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"className":"pdm-hero__actions"} -->
 <div class="wp-block-buttons pdm-hero__actions"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/donate/' ) ); ?>">Donate</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/donate/' ) ); ?>"><?php esc_html_e( 'Donate', 'padmalaya' ); ?></a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"pdm-btn-ghost"} -->
-<div class="wp-block-button pdm-btn-ghost"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/book-pooja/' ) ); ?>">Book a pooja</a></div>
+<div class="wp-block-button pdm-btn-ghost"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/book-pooja/' ) ); ?>"><?php esc_html_e( 'Book a pooja', 'padmalaya' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 
 <!-- wp:paragraph {"className":"pdm-hero__live"} -->
-<p class="pdm-hero__live"><a href="<?php echo esc_url( home_url( '/live-darshan/' ) ); ?>">Watch live darshan</a></p>
+<p class="pdm-hero__live"><a href="<?php echo esc_url( home_url( '/live-darshan/' ) ); ?>"><?php esc_html_e( 'Watch live darshan', 'padmalaya' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

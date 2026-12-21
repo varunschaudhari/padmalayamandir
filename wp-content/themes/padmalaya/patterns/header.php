@@ -7,12 +7,12 @@
  */
 
 $links = array(
-	array( 'Darshan', '/darshan/' ),
-	array( 'History', '/history/' ),
-	array( 'Festivals', '/festivals/' ),
-	array( 'Seva', '/seva/' ),
-	array( 'Gallery', '/gallery/' ),
-	array( 'Visit', '/visit/' ),
+	array( __( 'Darshan', 'padmalaya' ), '/darshan/' ),
+	array( __( 'History', 'padmalaya' ), '/history/' ),
+	array( __( 'Festivals', 'padmalaya' ), '/festivals/' ),
+	array( __( 'Seva', 'padmalaya' ), '/seva/' ),
+	array( __( 'Gallery', 'padmalaya' ), '/gallery/' ),
+	array( __( 'Visit', 'padmalaya' ), '/visit/' ),
 );
 ?>
 <!-- wp:group {"className":"pdm-topbar","layout":{"type":"constrained","contentSize":"1200px"}} -->
@@ -20,9 +20,14 @@ $links = array(
 <!-- wp:group {"className":"pdm-topbar__inner","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group pdm-topbar__inner">
 <!-- wp:paragraph {"className":"pdm-topbar__mantra"} -->
-<p class="pdm-topbar__mantra"><span lang="mr">॥ श्री गणेशाय नमः ॥</span></p>
+<p class="pdm-topbar__mantra"><span lang="mr" data-no-translation>॥ श्री गणेशाय नमः ॥</span></p>
 <!-- /wp:paragraph -->
+<!-- wp:group {"className":"pdm-topbar__end","layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group pdm-topbar__end">
 <!-- wp:padmalaya/status /-->
+<!-- wp:padmalaya/language-switch /-->
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
 </div>
@@ -33,11 +38,11 @@ $links = array(
 <!-- wp:group {"className":"pdm-header__inner","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group pdm-header__inner">
 <!-- wp:html -->
-<a class="pdm-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+<a class="pdm-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" data-no-translation>
 	<img class="pdm-brand__mark" src="<?php echo padmalaya_image( 'logo-mark.svg' ); ?>" alt="" width="48" height="48">
 	<span class="pdm-brand__text">
 		<span class="pdm-brand__mr" lang="mr">श्री क्षेत्र पद्मालय</span>
-		<span class="pdm-brand__en">Shri Kshetra Padmalaya</span>
+		<span class="pdm-brand__en" lang="en">Shri Kshetra Padmalaya</span>
 	</span>
 </a>
 <!-- /wp:html -->
@@ -52,7 +57,7 @@ $links = array(
 
 <!-- wp:buttons {"className":"pdm-header__cta"} -->
 <div class="wp-block-buttons pdm-header__cta"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/donate/' ) ); ?>">Donate</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/donate/' ) ); ?>"><?php esc_html_e( 'Donate', 'padmalaya' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 </div>

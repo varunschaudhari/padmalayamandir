@@ -24,6 +24,8 @@ Running `setup.sh` again is safe. It re-applies settings and seed data, but neve
 | `scripts/setup.sh`, `provision.sh`, `seed.php` | Local install and seeding. |
 | `scripts/data/festivals.json` | The 2026–27 Sankashti and festival calendar, with Jalgaon moonrise times. |
 | `scripts/data/seva.json` | Example poojas: names, prices, days, daily limits. |
+| `scripts/data/translations-mr.json` | Marathi for database content, seeded into TranslatePress. |
+| `scripts/i18n.sh` | Rebuilds the `.pot`, `.po`, `.mo` and `.l10n.php` translation files after string changes. |
 | `docker/php.ini` | Local PHP limits: 512 MB memory (WooCommerce's first install needs more than 128 MB) and 32 MB uploads. |
 
 The theme handles presentation and the plugin handles data, so the trust's data survives a future redesign.
@@ -68,6 +70,23 @@ These use WooCommerce with the official Razorpay plugin. `setup.sh` installs bot
 | `padmalaya/donate-form` | `[padmalaya_donate_form]` | The donation form |
 | `padmalaya/pooja-list` | `[padmalaya_pooja_list]` | All bookable poojas with their booking forms |
 
+## Marathi and English
+
+English is at `/` and Marathi at `/mr/` (for example http://localhost:8080/mr/donate/). The **English | मराठी** switch in the top bar keeps the visitor on the same page. TranslatePress (free) handles the switching, and `setup.sh` installs and configures it.
+
+| What | Where its Marathi lives | How to change it |
+|---|---|---|
+| Theme and plugin text (headings, buttons, forms, errors, status lines) | `wp-content/themes/padmalaya/languages/mr.po`, `wp-content/plugins/padmalaya-core/languages/padmalaya-core-mr.po` | Edit the `.po` file (Poedit works well), then run `bash scripts/i18n.sh` |
+| WooCommerce checkout and receipt text (WooCommerce has no Marathi pack) | `wp-content/plugins/padmalaya-core/languages/woocommerce-mr.php` | Edit the file. `woocommerce-en.php` replaces shop wording in English ("Product" → "Offering") |
+| Content staff write: pages, festival names, poojas, aarti names, donation purposes | TranslatePress dictionary, seeded from `scripts/data/translations-mr.json` | Staff click **Translate Site** in the admin bar and edit on the page |
+| Day and month names | WordPress's Marathi language pack | Nothing to do |
+
+Notes:
+- When you add or change a translatable string in PHP, run `bash scripts/i18n.sh`, fill in the new empty `msgstr` lines, and run it again.
+- **Bilingual labels** such as "सेवा · Seva" show only the Marathi half on Marathi pages. Text that is already Marathi (mantras, the logo) is marked `data-no-translation` so TranslatePress leaves it alone.
+- On Marathi pages, pooja names come from each product's *Name in Marathi* field.
+- **Digits:** Marathi pages use Western digits (5:00 AM, ₹501), as most Marathi websites do. This also keeps the live countdown working.
+
 ## What trust staff edit
 
 | Where | What | Who |
@@ -90,6 +109,7 @@ Staff roles are created by the plugin. **Temple Accountant** and **Pooja Desk** 
 - [ ] The trust confirms which panchang it follows. For 24 Feb 2027, most Marathi panchangs give Wednesday the 24th; some give Tuesday the 23rd, which would make it an Angarki.
 - [ ] Replace the placeholder illustrations in `assets/images/` with real photos.
 - [ ] Get the trust's registered name, registration number, contact details and 80G status.
+- [ ] A native Marathi speaker from the trust reviews the Marathi text: the two `.po` files, `woocommerce-mr.php` and `translations-mr.json`. The Marathi spelling of "Mukhpat" also needs confirming; it is left out of the Marathi address for now.
 - [ ] The trust confirms the poojas, prices, daily limits and donation purposes. The seeded ones in `scripts/data/seva.json` are examples.
 - [ ] The trust opens its own Razorpay account (KYC in the trust's name and bank account). Switch from test keys to live keys only after the trust approves the site.
 - [ ] If the trust has 80G registration, add PAN collection and 80G receipts (Phase 2).

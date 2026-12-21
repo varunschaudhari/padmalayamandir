@@ -82,7 +82,7 @@ function pdm_parse_seva_request( string $kind, int $product_id ): array {
 				$errors[] = sprintf(
 					/* translators: 1: pooja name, 2: date */
 					__( 'Sorry, %1$s is fully booked on %2$s. Please choose another date.', 'padmalaya-core' ),
-					$product->get_name(),
+					pdm_pooja_name( $product ),
 					pdm_format_ymd( $date )
 				);
 			}

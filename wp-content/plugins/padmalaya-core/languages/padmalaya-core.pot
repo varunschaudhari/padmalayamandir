@@ -1,0 +1,725 @@
+# Copyright (C) 2026 Padmalaya website team
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-21T18:05:22+00:00\n"
+"Project-Id-Version: Padmalaya Core 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/padmalaya-core\n"
+"X-Domain: padmalaya-core\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: padmalaya-core.php:3
+msgid "Padmalaya Core"
+msgstr ""
+
+#. Description of the plugin
+#: padmalaya-core.php:4
+msgid "Temple data for Shri Kshetra Padmalaya: darshan and aarti timings, the festival and Sankashti calendar, and the shortcodes the Padmalaya theme uses to show them."
+msgstr ""
+
+#. Author of the plugin
+#: padmalaya-core.php:8
+msgid "Padmalaya website team"
+msgstr ""
+
+#: includes/admin.php:34
+msgid "Padmalaya"
+msgstr ""
+
+#: includes/admin.php:35
+#: includes/admin.php:47
+msgid "Darshan Timings"
+msgstr ""
+
+#: includes/admin.php:48
+msgid "These timings appear on the home page, the Darshan page and in the header. Times are India Standard Time."
+msgstr ""
+
+#: includes/admin.php:53
+msgid "Temple opens"
+msgstr ""
+
+#: includes/admin.php:57
+msgid "Temple closes"
+msgstr ""
+
+#: includes/admin.php:61
+msgid "Daily aartis"
+msgstr ""
+
+#: includes/admin.php:64
+msgid "Name"
+msgstr ""
+
+#: includes/admin.php:64
+#: includes/shortcodes.php:180
+msgid "Time"
+msgstr ""
+
+#: includes/admin.php:68
+msgid "Aarti name"
+msgstr ""
+
+#: includes/admin.php:69
+msgid "Aarti time"
+msgstr ""
+
+#: includes/admin.php:74
+msgid "Leave a row empty to remove it. Rows are sorted by time automatically."
+msgstr ""
+
+#: includes/admin.php:78
+msgid "Note for devotees"
+msgstr ""
+
+#: includes/admin.php:79
+msgid "e.g. Timings are extended on Sankashti and festival days."
+msgstr ""
+
+#: includes/admin.php:82
+msgid "Demo mode"
+msgstr ""
+
+#: includes/admin.php:84
+msgid "Show the \"demo website\" banner and keep search engines out"
+msgstr ""
+
+#: includes/admin.php:85
+msgid "Turn this off only after the temple trust has approved the site and live payments are set up."
+msgstr ""
+
+#: includes/blocks.php:36
+msgid "Darshan status"
+msgstr ""
+
+#: includes/blocks.php:37
+msgid "Open now / closed, with today's hours."
+msgstr ""
+
+#: includes/blocks.php:44
+msgid "Today at the temple"
+msgstr ""
+
+#: includes/blocks.php:45
+msgid "Darshan today, next aarti and next Sankashti."
+msgstr ""
+
+#: includes/blocks.php:52
+msgid "Darshan & aarti timings"
+msgstr ""
+
+#: includes/blocks.php:53
+msgid "Full darshan hours and daily aarti table."
+msgstr ""
+
+#: includes/blocks.php:63
+msgid "Language switch"
+msgstr ""
+
+#: includes/blocks.php:64
+msgid "English | मराठी links for the current page (needs TranslatePress)."
+msgstr ""
+
+#: includes/blocks.php:75
+msgid "Donation form"
+msgstr ""
+
+#: includes/blocks.php:76
+msgid "Amount, purpose and continue to payment (needs WooCommerce)."
+msgstr ""
+
+#: includes/blocks.php:87
+msgid "Pooja booking list"
+msgstr ""
+
+#: includes/blocks.php:88
+msgid "All bookable poojas with their booking forms (needs WooCommerce)."
+msgstr ""
+
+#: includes/blocks.php:96
+msgid "Upcoming festivals"
+msgstr ""
+
+#: includes/blocks.php:97
+msgid "Upcoming festivals and Sankashti dates from the calendar."
+msgstr ""
+
+#: includes/demo-mode.php:23
+msgid "Demo website prepared for the Shri Kshetra Padmalaya temple trust. It is not yet the official temple website, and payments are in test mode only."
+msgstr ""
+
+#: includes/festivals.php:19
+#: includes/festivals.php:24
+#: assets/blocks-editor.js:38
+msgid "Festivals"
+msgstr ""
+
+#: includes/festivals.php:20
+#: includes/festivals.php:204
+msgid "Festival"
+msgstr ""
+
+#: includes/festivals.php:21
+msgid "Add festival"
+msgstr ""
+
+#: includes/festivals.php:22
+msgid "Add festival or Sankashti"
+msgstr ""
+
+#: includes/festivals.php:23
+msgid "Edit festival"
+msgstr ""
+
+#: includes/festivals.php:25
+msgid "Search festivals"
+msgstr ""
+
+#: includes/festivals.php:26
+msgid "No festivals yet."
+msgstr ""
+
+#: includes/festivals.php:27
+msgid "No festivals in the bin."
+msgstr ""
+
+#: includes/festivals.php:131
+msgid "Date & type"
+msgstr ""
+
+#: includes/festivals.php:140
+#: includes/festivals.php:247
+#: includes/seva/admin-reports.php:279
+#: includes/seva/forms.php:158
+msgid "Date"
+msgstr ""
+
+#: includes/festivals.php:144
+#: includes/festivals.php:186
+msgid "Type"
+msgstr ""
+
+#: includes/festivals.php:146
+msgid "Sankashti Chaturthi"
+msgstr ""
+
+#: includes/festivals.php:147
+msgid "Festival / Utsav"
+msgstr ""
+
+#: includes/festivals.php:151
+msgid "Moonrise (chandrodaya)"
+msgstr ""
+
+#: includes/festivals.php:153
+msgid "For Sankashti: when devotees can break the fast. Leave empty if not known."
+msgstr ""
+
+#: includes/festivals.php:156
+msgid "This is an Angarki Chaturthi (falls on a Tuesday)."
+msgstr ""
+
+#: includes/festivals.php:185
+msgid "Festival date"
+msgstr ""
+
+#: includes/festivals.php:202
+msgid "Angarki Sankashti"
+msgstr ""
+
+#: includes/festivals.php:202
+#: includes/shortcodes.php:211
+msgid "Sankashti"
+msgstr ""
+
+#: includes/festivals.php:249
+msgid "Moonrise"
+msgstr ""
+
+#: includes/festivals.php:252
+msgid "Angarki Chaturthi: a Sankashti that falls on a Tuesday, especially auspicious for Ganesh devotees."
+msgstr ""
+
+#: includes/seva/admin-reports.php:14
+#: includes/seva/admin-reports.php:85
+msgid "Pooja Bookings"
+msgstr ""
+
+#: includes/seva/admin-reports.php:15
+#: includes/seva/admin-reports.php:259
+#: includes/seva/admin-reports.php:271
+msgid "Donations"
+msgstr ""
+
+#: includes/seva/admin-reports.php:16
+#: includes/seva/admin-reports.php:353
+msgid "Seva Settings"
+msgstr ""
+
+#: includes/seva/admin-reports.php:98
+#: includes/shortcodes.php:85
+msgid "Today"
+msgstr ""
+
+#: includes/seva/admin-reports.php:107
+msgid "Previous day"
+msgstr ""
+
+#: includes/seva/admin-reports.php:109
+#: includes/seva/admin-reports.php:264
+#: assets/blocks-editor.js:47
+msgid "Show"
+msgstr ""
+
+#: includes/seva/admin-reports.php:110
+msgid "Next day"
+msgstr ""
+
+#: includes/seva/admin-reports.php:112
+msgid "Print list"
+msgstr ""
+
+#: includes/seva/admin-reports.php:113
+#: includes/seva/admin-reports.php:266
+msgid "Download CSV"
+msgstr ""
+
+#: includes/seva/admin-reports.php:126
+msgid "Pooja"
+msgstr ""
+
+#: includes/seva/admin-reports.php:127
+#: includes/seva/cart.php:161
+msgid "Name(s)"
+msgstr ""
+
+#: includes/seva/admin-reports.php:128
+#: includes/seva/cart.php:162
+msgid "Gotra"
+msgstr ""
+
+#: includes/seva/admin-reports.php:129
+msgid "Occasion"
+msgstr ""
+
+#: includes/seva/admin-reports.php:130
+#: includes/seva/cart.php:164
+msgid "Attendance"
+msgstr ""
+
+#: includes/seva/admin-reports.php:131
+msgid "Booked by"
+msgstr ""
+
+#: includes/seva/admin-reports.php:132
+#: includes/seva/admin-reports.php:280
+msgid "Receipt"
+msgstr ""
+
+#: includes/seva/admin-reports.php:133
+msgid "Done"
+msgstr ""
+
+#: includes/seva/admin-reports.php:137
+msgid "No poojas are booked for this day."
+msgstr ""
+
+#: includes/seva/admin-reports.php:154
+msgid "Undo"
+msgstr ""
+
+#: includes/seva/admin-reports.php:154
+msgid "Mark done"
+msgstr ""
+
+#: includes/seva/admin-reports.php:170
+#: includes/seva/admin-reports.php:187
+#: includes/seva/admin-reports.php:312
+msgid "You are not allowed to do that."
+msgstr ""
+
+#: includes/seva/admin-reports.php:262
+msgid "From"
+msgstr ""
+
+#: includes/seva/admin-reports.php:263
+msgid "To"
+msgstr ""
+
+#: includes/seva/admin-reports.php:270
+msgid "Total received"
+msgstr ""
+
+#: includes/seva/admin-reports.php:281
+msgid "Donor"
+msgstr ""
+
+#: includes/seva/admin-reports.php:282
+msgid "Contact"
+msgstr ""
+
+#: includes/seva/admin-reports.php:283
+#: includes/seva/cart.php:153
+#: includes/seva/forms.php:93
+msgid "Purpose"
+msgstr ""
+
+#: includes/seva/admin-reports.php:284
+msgid "Amount"
+msgstr ""
+
+#: includes/seva/admin-reports.php:285
+msgid "Paid by"
+msgstr ""
+
+#: includes/seva/admin-reports.php:289
+msgid "No donations in this period."
+msgstr ""
+
+#. translators: %s: link to WooCommerce products
+#: includes/seva/admin-reports.php:358
+#, php-format
+msgid "Poojas, their prices and daily limits are managed under %s (look for the \"Padmalaya seva\" box on each product)."
+msgstr ""
+
+#: includes/seva/admin-reports.php:359
+msgid "Products"
+msgstr ""
+
+#: includes/seva/admin-reports.php:367
+msgid "Suggested donation amounts (₹)"
+msgstr ""
+
+#: includes/seva/admin-reports.php:369
+msgid "Separate with commas, e.g. 101, 251, 501, 1001"
+msgstr ""
+
+#: includes/seva/admin-reports.php:372
+msgid "Donation purposes"
+msgstr ""
+
+#: includes/seva/admin-reports.php:374
+msgid "One per line. The first is selected by default."
+msgstr ""
+
+#: includes/seva/admin-reports.php:377
+msgid "Minimum donation (₹)"
+msgstr ""
+
+#. translators: %s: minimum amount, e.g. ₹11
+#: includes/seva/cart.php:38
+#, php-format
+msgid "Please choose or enter an amount of at least %s."
+msgstr ""
+
+#. translators: %s: maximum amount
+#: includes/seva/cart.php:41
+#, php-format
+msgid "Online donations are limited to %s per payment. Please contact the temple office for larger offerings."
+msgstr ""
+
+#: includes/seva/cart.php:60
+msgid "Please choose a date for the pooja."
+msgstr ""
+
+#: includes/seva/cart.php:63
+msgid "This pooja can only be booked on an upcoming Sankashti Chaturthi. Please choose one of the dates listed."
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/seva/cart.php:67
+#, php-format
+msgid "Please choose a date between tomorrow and %d days from today."
+msgstr ""
+
+#: includes/seva/cart.php:71
+msgid "Please enter the name or names for the sankalp."
+msgstr ""
+
+#. translators: 1: pooja name, 2: date
+#: includes/seva/cart.php:84
+#, php-format
+msgid "Sorry, %1$s is fully booked on %2$s. Please choose another date."
+msgstr ""
+
+#: includes/seva/cart.php:154
+msgid "In the name of"
+msgstr ""
+
+#: includes/seva/cart.php:160
+msgid "Pooja date"
+msgstr ""
+
+#: includes/seva/cart.php:163
+msgid "Sankalp"
+msgstr ""
+
+#: includes/seva/cart.php:227
+msgid "First name"
+msgstr ""
+
+#: includes/seva/cart.php:228
+msgid "Surname"
+msgstr ""
+
+#: includes/seva/cart.php:231
+msgid "Mobile number"
+msgstr ""
+
+#: includes/seva/cart.php:235
+msgid "Email (for your receipt)"
+msgstr ""
+
+#: includes/seva/cart.php:240
+msgid "Town / village"
+msgstr ""
+
+#: includes/seva/cart.php:244
+msgid "Message for the temple office (optional)"
+msgstr ""
+
+#: includes/seva/cart.php:265
+msgid "Almost done. Enter your details below and complete the payment."
+msgstr ""
+
+#: includes/seva/cart.php:275
+msgid "Back to seva"
+msgstr ""
+
+#. translators: %s: receipt (order) number
+#: includes/seva/cart.php:289
+#, php-format
+msgid "Thank you. Your offering has been received. Your receipt number is %s; please keep it for your records."
+msgstr ""
+
+#: includes/seva/common.php:123
+#: includes/shortcodes.php:149
+msgid "Angarki"
+msgstr ""
+
+#: includes/seva/common.php:138
+msgid "Perform in my absence"
+msgstr ""
+
+#: includes/seva/common.php:139
+msgid "I will attend"
+msgstr ""
+
+#: includes/seva/forms.php:42
+msgid "Demo: payments are in test mode, and the offerings and prices shown are examples until the temple trust confirms them."
+msgstr ""
+
+#: includes/seva/forms.php:46
+msgid "Online seva is not available right now. Please contact the temple office."
+msgstr ""
+
+#: includes/seva/forms.php:86
+msgid "Choose an amount"
+msgstr ""
+
+#: includes/seva/forms.php:88
+msgid "Or enter another amount (₹)"
+msgstr ""
+
+#: includes/seva/forms.php:89
+msgid "e.g. 1100"
+msgstr ""
+
+#: includes/seva/forms.php:98
+msgid "In the name of (optional)"
+msgstr ""
+
+#: includes/seva/forms.php:99
+msgid "e.g. In memory of a family member"
+msgstr ""
+
+#: includes/seva/forms.php:100
+msgid "Leave empty to donate in your own name. You will enter your contact details on the next step."
+msgstr ""
+
+#: includes/seva/forms.php:103
+msgid "Continue to payment"
+msgstr ""
+
+#: includes/seva/forms.php:104
+msgid "Secure payment by UPI, debit or credit card, or netbanking via Razorpay. You receive a receipt immediately."
+msgstr ""
+
+#: includes/seva/forms.php:119
+msgid "Pooja bookings will open soon."
+msgstr ""
+
+#: includes/seva/forms.php:149
+msgid "On Sankashti Chaturthi only"
+msgstr ""
+
+#: includes/seva/forms.php:149
+#: includes/seva/product-admin.php:41
+msgid "Any day"
+msgstr ""
+
+#: includes/seva/forms.php:153
+msgid "Book this pooja"
+msgstr ""
+
+#: includes/seva/forms.php:167
+msgid "The next Sankashti dates will be published soon."
+msgstr ""
+
+#: includes/seva/forms.php:175
+msgid "Name(s) for the sankalp"
+msgstr ""
+
+#: includes/seva/forms.php:176
+msgid "e.g. Ramesh and Sunita Patil"
+msgstr ""
+
+#: includes/seva/forms.php:181
+msgid "Gotra (optional)"
+msgstr ""
+
+#: includes/seva/forms.php:185
+msgid "Occasion or prayer (optional)"
+msgstr ""
+
+#: includes/seva/forms.php:186
+msgid "e.g. Birthday, good health"
+msgstr ""
+
+#: includes/seva/forms.php:191
+msgid "Will you attend?"
+msgstr ""
+
+#. translators: %s: price
+#: includes/seva/forms.php:202
+#, php-format
+msgid "Continue to payment · %s"
+msgstr ""
+
+#: includes/seva/product-admin.php:13
+msgid "Padmalaya seva"
+msgstr ""
+
+#: includes/seva/product-admin.php:27
+msgid "This is the donation product used by the Donate page. Devotees choose the amount; the price here is ignored."
+msgstr ""
+
+#: includes/seva/product-admin.php:32
+msgid "List on the Book a Pooja page"
+msgstr ""
+
+#: includes/seva/product-admin.php:35
+msgid "Name in Marathi"
+msgstr ""
+
+#: includes/seva/product-admin.php:39
+msgid "Can be booked on"
+msgstr ""
+
+#: includes/seva/product-admin.php:42
+msgid "Sankashti Chaturthi only"
+msgstr ""
+
+#: includes/seva/product-admin.php:46
+msgid "Bookings allowed per day"
+msgstr ""
+
+#: includes/seva/product-admin.php:48
+msgid "0 = no limit."
+msgstr ""
+
+#: includes/seva/product-admin.php:50
+msgid "Price: set it under Product data → General. Description: use the short description."
+msgstr ""
+
+#. translators: %s: closing time, e.g. 7:30 PM
+#: includes/shortcodes.php:53
+#, php-format
+msgid "Open now · closes at %s"
+msgstr ""
+
+#. translators: %s: opening time, e.g. 5:00 AM
+#: includes/shortcodes.php:55
+#, php-format
+msgid "Closed now · opens at %s"
+msgstr ""
+
+#. translators: %s: opening time, e.g. 5:00 AM
+#: includes/shortcodes.php:57
+#, php-format
+msgid "Closed now · opens tomorrow at %s"
+msgstr ""
+
+#: includes/shortcodes.php:86
+msgid "Tomorrow"
+msgstr ""
+
+#. translators: %d: number of days (always 2 or more)
+#: includes/shortcodes.php:88
+#, php-format
+msgid "In %d days"
+msgstr ""
+
+#: includes/shortcodes.php:133
+msgid "Tomorrow morning"
+msgstr ""
+
+#. translators: %s: moonrise time
+#: includes/shortcodes.php:145
+#: includes/shortcodes.php:219
+#, php-format
+msgid "Moonrise %s"
+msgstr ""
+
+#. translators: %s: date of the next Angarki Chaturthi
+#: includes/shortcodes.php:152
+#, php-format
+msgid "Next Angarki: %s"
+msgstr ""
+
+#: includes/shortcodes.php:178
+msgid "Daily aarti schedule"
+msgstr ""
+
+#: includes/shortcodes.php:179
+msgid "Aarti"
+msgstr ""
+
+#: includes/shortcodes.php:186
+msgid "Darshan hours"
+msgstr ""
+
+#: includes/shortcodes.php:202
+msgid "The festival calendar will be updated soon."
+msgstr ""
+
+#: includes/shortcodes.php:209
+msgid "Angarki Chaturthi"
+msgstr ""
+
+#: includes/shortcodes.php:213
+msgid "Utsav"
+msgstr ""
+
+#: assets/blocks-editor.js:40
+msgid "How many to show"
+msgstr ""
+
+#: assets/blocks-editor.js:50
+msgid "Everything"
+msgstr ""
+
+#: assets/blocks-editor.js:51
+msgid "Sankashti only"
+msgstr ""
+
+#: assets/blocks-editor.js:52
+msgid "Festivals only"
+msgstr ""

@@ -17,33 +17,33 @@ $cards = array(
 	array(
 		'icon'  => 'donate',
 		'mr'    => 'देणगी',
-		'title' => 'Donate',
-		'text'  => 'Support the daily pooja, festival seva and the upkeep of the temple. Pay securely by UPI, card or netbanking and get an instant receipt.',
-		'cta'   => 'Donate now',
+		'title' => __( 'Donate', 'padmalaya' ),
+		'text'  => __( 'Support the daily pooja, festival seva and the upkeep of the temple. Pay securely by UPI, card or netbanking and get an instant receipt.', 'padmalaya' ),
+		'cta'   => __( 'Donate now', 'padmalaya' ),
 		'url'   => '/donate/',
 	),
 	array(
 		'icon'  => 'pooja',
 		'mr'    => 'पूजा व अभिषेक',
-		'title' => 'Pooja & abhishek',
-		'text'  => 'Book an abhishek or pooja for a date of your choice, performed in your family\'s name.',
-		'cta'   => 'Book a pooja',
+		'title' => __( 'Pooja & abhishek', 'padmalaya' ),
+		'text'  => __( 'Book an abhishek or pooja for a date of your choice, performed in your family\'s name.', 'padmalaya' ),
+		'cta'   => __( 'Book a pooja', 'padmalaya' ),
 		'url'   => '/book-pooja/',
 	),
 	array(
 		'icon'  => 'live',
 		'mr'    => 'थेट दर्शन',
-		'title' => 'Live darshan',
-		'text'  => 'Join the aarti from wherever you are, streamed live on Sankashti and festival days.',
-		'cta'   => 'Watch live',
+		'title' => __( 'Live darshan', 'padmalaya' ),
+		'text'  => __( 'Join the aarti from wherever you are, streamed live on Sankashti and festival days.', 'padmalaya' ),
+		'cta'   => __( 'Watch live', 'padmalaya' ),
 		'url'   => '/live-darshan/',
 	),
 	array(
 		'icon'  => 'prasad',
 		'mr'    => 'प्रसाद व निवास',
-		'title' => 'Prasad & stay',
-		'text'  => 'Order prasad by post, or find a place to stay for your visit to the kshetra.',
-		'cta'   => 'Coming soon',
+		'title' => __( 'Prasad & stay', 'padmalaya' ),
+		'text'  => __( 'Order prasad by post, or find a place to stay for your visit to the kshetra.', 'padmalaya' ),
+		'cta'   => __( 'Coming soon', 'padmalaya' ),
 		'url'   => '/seva/',
 	),
 );
@@ -53,13 +53,13 @@ $cards = array(
 <!-- wp:group {"className":"pdm-section__head","layout":{"type":"default"}} -->
 <div class="wp-block-group pdm-section__head">
 <!-- wp:paragraph {"className":"pdm-eyebrow"} -->
-<p class="pdm-eyebrow"><span lang="mr">सेवा</span> · Seva</p>
+<p class="pdm-eyebrow"><?php echo padmalaya_eyebrow( 'सेवा', 'Seva' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Offer your seva</h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Offer your seva', 'padmalaya' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"pdm-section__lede"} -->
-<p class="pdm-section__lede">Whether you are at the temple or far away, there are many ways to take part in the daily worship of Shri Ganesh at Padmalaya.</p>
+<p class="pdm-section__lede"><?php esc_html_e( 'Whether you are at the temple or far away, there are many ways to take part in the daily worship of Shri Ganesh at Padmalaya.', 'padmalaya' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -73,7 +73,7 @@ $cards = array(
 <span class="pdm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><?php echo $icons[ $c['icon'] ]; // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG ?></svg></span>
 <!-- /wp:html -->
 <!-- wp:paragraph {"className":"pdm-card__mr"} -->
-<p class="pdm-card__mr"><span lang="mr"><?php echo esc_html( $c['mr'] ); ?></span></p>
+<p class="pdm-card__mr"><span lang="mr" data-no-translation><?php echo esc_html( $c['mr'] ); ?></span></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":3,"className":"pdm-card__title"} -->
 <h3 class="wp-block-heading pdm-card__title"><?php echo esc_html( $c['title'] ); ?></h3>

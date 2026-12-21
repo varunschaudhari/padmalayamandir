@@ -136,9 +136,9 @@ function pdm_render_pooja_list(): string {
 			<div class="pdm-pooja__head">
 				<div>
 					<?php if ( $cfg['mr'] ) : ?>
-						<p class="pdm-pooja__mr" lang="mr"><?php echo esc_html( $cfg['mr'] ); ?></p>
+						<p class="pdm-pooja__mr" lang="mr" data-no-translation><?php echo esc_html( $cfg['mr'] ); ?></p>
 					<?php endif; ?>
-					<h3 class="pdm-pooja__title"><?php echo esc_html( $p->get_name() ); ?></h3>
+					<h3 class="pdm-pooja__title"<?php echo pdm_is_marathi() && $cfg['mr'] ? ' lang="mr" data-no-translation' : ''; ?>><?php echo esc_html( pdm_pooja_name( $p ) ); ?></h3>
 				</div>
 				<p class="pdm-pooja__price"><?php echo esc_html( $price ); ?></p>
 			</div>

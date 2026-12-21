@@ -45,10 +45,14 @@ wp plugin activate padmalaya-core
 wp plugin delete akismet hello >/dev/null 2>&1 || true
 
 # Seva: WooCommerce + the official Razorpay gateway
-for plugin in woocommerce woo-razorpay; do
+for plugin in woocommerce woo-razorpay translatepress-multilingual; do
   wp plugin is-installed "$plugin" || wp plugin install "$plugin"
 done
-wp plugin activate woocommerce woo-razorpay
+wp plugin activate woocommerce woo-razorpay translatepress-multilingual
+
+# Marathi: WordPress's own strings (day and month names etc.). WooCommerce has no Marathi pack;
+# padmalaya-core covers the checkout strings devotees see.
+wp language core install mr >/dev/null 2>&1 || wp language core update >/dev/null 2>&1 || true
 
 # A temple, not a shop: INR, no tax, no shipping, no coupons, guest checkout.
 wp option update woocommerce_default_country "IN:MH"
@@ -72,6 +76,7 @@ wp option update woocommerce_show_marketplace_suggestions "no"
 wp option update woocommerce_allow_tracking "no"
 wp option update woocommerce_email_from_name "Shri Kshetra Padmalaya"
 wp option update woocommerce_onboarding_profile '{"skipped":true}' --format=json
+wp option update woocommerce_checkout_privacy_policy_text "Your details are used only to process your offering and send your receipt."
 
 wp eval-file /scripts/seed.php
 wp rewrite flush --hard

@@ -55,6 +55,18 @@ add_action(
 			)
 		);
 		register_block_type(
+			'padmalaya/language-switch',
+			array_merge(
+				$common,
+				array(
+					'icon'            => 'translation',
+					'title'           => __( 'Language switch', 'padmalaya-core' ),
+					'description'     => __( 'English | मराठी links for the current page (needs TranslatePress).', 'padmalaya-core' ),
+					'render_callback' => static fn() => pdm_render_language_switch(),
+				)
+			)
+		);
+		register_block_type(
 			'padmalaya/donate-form',
 			array_merge(
 				$common,

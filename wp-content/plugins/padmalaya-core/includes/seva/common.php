@@ -90,6 +90,12 @@ function pdm_pooja_products(): array {
 	return array_values( array_filter( array_map( 'wc_get_product', $ids ) ) );
 }
 
+/** Pooja name in the page language: the Marathi name from the product on Marathi pages. */
+function pdm_pooja_name( WC_Product $p ): string {
+	$mr = (string) $p->get_meta( '_pdm_mr_name' );
+	return ( $mr && pdm_is_marathi() ) ? $mr : $p->get_name();
+}
+
 /** Pooja settings stored on the product. */
 function pdm_pooja_config( WC_Product $p ): array {
 	return array(

@@ -73,6 +73,7 @@ services:
       WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL:-admin@example.com}
       RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
       RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      PDM_INTERNAL_URL: http://wordpress   # how the cli container reaches the site (for TranslatePress warm-up)
     volumes:
       - wp_data:/var/www/html
       - ./wp-content/themes/padmalaya:/var/www/html/wp-content/themes/padmalaya

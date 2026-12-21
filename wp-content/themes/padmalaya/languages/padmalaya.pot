@@ -1,0 +1,360 @@
+# Copyright (C) 2026 Padmalaya website team
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-21T18:05:21+00:00\n"
+"Project-Id-Version: Padmalaya 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/padmalaya\n"
+"X-Domain: padmalaya\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+#: functions.php:30
+msgid "Padmalaya"
+msgstr ""
+
+#. Description of the theme
+#: style.css:3
+msgid "Custom block theme for Shri Kshetra Padmalaya, the swayambhu Ganesh temple near Erandol, Jalgaon. Bilingual-ready (Marathi + English), fast on mobile, no page builder."
+msgstr ""
+
+#. Author of the theme
+#: style.css:4
+msgid "Padmalaya website team"
+msgstr ""
+
+#: patterns/about.php:3
+msgctxt "Pattern title"
+msgid "About the kshetra"
+msgstr ""
+
+#: patterns/about.php:13
+msgid "Two swayambhu idols"
+msgstr ""
+
+#: patterns/about.php:13
+msgid "Aamod and Pramod: one trunk turned right, one turned left, on a single pedestal"
+msgstr ""
+
+#: patterns/about.php:14
+msgid "The lotus pond"
+msgstr ""
+
+#: patterns/about.php:14
+msgid "The kund beside the temple that gives Padmalaya its name"
+msgstr ""
+
+#: patterns/about.php:15
+msgid "The great bell"
+msgstr ""
+
+#: patterns/about.php:15
+msgid "A panchadhatu bell of about 440 kg, cast in Kashi"
+msgstr ""
+
+#: patterns/about.php:16
+msgid "Bhimkund"
+msgstr ""
+
+#: patterns/about.php:16
+msgid "Where, in legend, Bhima struck the earth after defeating Bakasura"
+msgstr ""
+
+#. translators: %1$s and %2$s wrap a Sanskrit word in <em>…</em>.
+#: patterns/about.php:20
+#, php-format
+msgid "%1$sPadma%2$s means lotus and %1$salaya%2$s means abode. The kshetra takes its name from the lotus pond beside the temple. Tradition holds that Shri Ganesh blessed two great devotees here: King Sahasrarjuna, and Shesha, who was given the strength to bear the earth."
+msgstr ""
+
+#: patterns/about.php:30
+msgid "The lotus pond at Padmalaya (illustration)"
+msgstr ""
+
+#: patterns/about.php:42
+msgid "The abode of the lotus"
+msgstr ""
+
+#: patterns/about.php:48
+msgid "The present black-stone temple was restored in the early twentieth century by Sadguru Govind Maharaj, whose padukas stand in front of the shrine. Today devotees from across Khandesh gather here every Sankashti, and in their thousands on Angarki Chaturthi."
+msgstr ""
+
+#: patterns/about.php:59
+msgid "Read the full history"
+msgstr ""
+
+#: patterns/donate-cta.php:3
+msgctxt "Pattern title"
+msgid "Donation call to action"
+msgstr ""
+
+#: patterns/donate-cta.php:18
+msgid "Your offering keeps the seva going"
+msgstr ""
+
+#: patterns/donate-cta.php:21
+msgid "Every offering, large or small, supports the daily pooja, festival seva, and the care of the temple and its lotus pond."
+msgstr ""
+
+#: patterns/donate-cta.php:25
+#: patterns/seva.php:22
+msgid "Donate now"
+msgstr ""
+
+#: patterns/donate-cta.php:29
+#: patterns/footer.php:18
+#: patterns/hero.php:36
+#: patterns/seva.php:30
+msgid "Book a pooja"
+msgstr ""
+
+#: patterns/donate-cta.php:33
+msgid "Secure payments by UPI, card and netbanking via Razorpay."
+msgstr ""
+
+#: patterns/festivals.php:3
+msgctxt "Pattern title"
+msgid "Upcoming festivals"
+msgstr ""
+
+#: patterns/festivals.php:19
+msgid "Sankashti & festival calendar"
+msgstr ""
+
+#: patterns/festivals.php:22
+msgid "Every Sankashti Chaturthi devotees fast through the day and break it after moonrise with darshan of Shri Ganesh. When it falls on a Tuesday, it is Angarki Chaturthi, the most auspicious of all."
+msgstr ""
+
+#: patterns/festivals.php:26
+msgid "Full calendar"
+msgstr ""
+
+#: patterns/footer.php:3
+msgctxt "Pattern title"
+msgid "Site footer"
+msgstr ""
+
+#: patterns/footer.php:10
+msgid "Darshan & aarti"
+msgstr ""
+
+#: patterns/footer.php:11
+#: patterns/header.php:11
+msgid "History"
+msgstr ""
+
+#: patterns/footer.php:12
+msgid "Festival calendar"
+msgstr ""
+
+#: patterns/footer.php:13
+#: patterns/header.php:14
+msgid "Gallery"
+msgstr ""
+
+#: patterns/footer.php:14
+msgid "News"
+msgstr ""
+
+#: patterns/footer.php:17
+#: patterns/header.php:60
+#: patterns/hero.php:32
+#: patterns/seva.php:20
+msgid "Donate"
+msgstr ""
+
+#: patterns/footer.php:19
+#: patterns/seva.php:36
+msgid "Live darshan"
+msgstr ""
+
+#: patterns/footer.php:20
+msgid "Volunteer"
+msgstr ""
+
+#: patterns/footer.php:21
+msgid "Plan your visit"
+msgstr ""
+
+#: patterns/footer.php:47
+#: patterns/header.php:15
+msgid "Visit"
+msgstr ""
+
+#: patterns/footer.php:49
+#: patterns/visit.php:18
+msgid "Padmalaya (Mukhpat), Taluka Erandol"
+msgstr ""
+
+#: patterns/footer.php:50
+msgid "District Jalgaon, Maharashtra 425109"
+msgstr ""
+
+#: patterns/footer.php:53
+#: patterns/visit.php:48
+msgid "Get directions"
+msgstr ""
+
+#: patterns/footer.php:55
+#: patterns/footer.php:56
+msgid "Explore"
+msgstr ""
+
+#: patterns/footer.php:59
+#: patterns/footer.php:60
+#: patterns/header.php:13
+msgid "Seva"
+msgstr ""
+
+#. translators: %s: year
+#: patterns/footer.php:65
+#, php-format
+msgid "© %s Shri Kshetra Padmalaya"
+msgstr ""
+
+#: patterns/footer.php:66
+msgid "Darshan hours are India Standard Time. Timings may change on festival days."
+msgstr ""
+
+#: patterns/header.php:3
+msgctxt "Pattern title"
+msgid "Site header"
+msgstr ""
+
+#: patterns/header.php:10
+msgid "Darshan"
+msgstr ""
+
+#: patterns/header.php:12
+msgid "Festivals"
+msgstr ""
+
+#: patterns/hero.php:3
+msgctxt "Pattern title"
+msgid "Home hero"
+msgstr ""
+
+#: patterns/hero.php:27
+msgid "The abode of the lotus. A hilltop Ganesh kshetra near Erandol, Jalgaon, where two swayambhu idols of Shri Ganesh, one with the trunk turned right and one turned left, are worshipped side by side."
+msgstr ""
+
+#: patterns/hero.php:41
+msgid "Watch live darshan"
+msgstr ""
+
+#: patterns/seva.php:3
+msgctxt "Pattern title"
+msgid "Seva (devotee services)"
+msgstr ""
+
+#: patterns/seva.php:21
+msgid "Support the daily pooja, festival seva and the upkeep of the temple. Pay securely by UPI, card or netbanking and get an instant receipt."
+msgstr ""
+
+#: patterns/seva.php:28
+msgid "Pooja & abhishek"
+msgstr ""
+
+#: patterns/seva.php:29
+msgid "Book an abhishek or pooja for a date of your choice, performed in your family's name."
+msgstr ""
+
+#: patterns/seva.php:37
+msgid "Join the aarti from wherever you are, streamed live on Sankashti and festival days."
+msgstr ""
+
+#: patterns/seva.php:38
+msgid "Watch live"
+msgstr ""
+
+#: patterns/seva.php:44
+msgid "Prasad & stay"
+msgstr ""
+
+#: patterns/seva.php:45
+msgid "Order prasad by post, or find a place to stay for your visit to the kshetra."
+msgstr ""
+
+#: patterns/seva.php:46
+msgid "Coming soon"
+msgstr ""
+
+#: patterns/seva.php:59
+msgid "Offer your seva"
+msgstr ""
+
+#: patterns/seva.php:62
+msgid "Whether you are at the temple or far away, there are many ways to take part in the daily worship of Shri Ganesh at Padmalaya."
+msgstr ""
+
+#: patterns/today.php:3
+msgctxt "Pattern title"
+msgid "Today at the temple"
+msgstr ""
+
+#: patterns/visit.php:3
+msgctxt "Pattern title"
+msgid "Plan your visit"
+msgstr ""
+
+#: patterns/visit.php:18
+msgid "District Jalgaon, Maharashtra 425109. The temple stands on a hilltop."
+msgstr ""
+
+#: patterns/visit.php:19
+msgid "By road"
+msgstr ""
+
+#: patterns/visit.php:19
+msgid "11 km from Erandol on NH-53, about 32 km from Jalgaon. Buses run from Jalgaon, Erandol and Parola."
+msgstr ""
+
+#: patterns/visit.php:20
+msgid "By rail"
+msgstr ""
+
+#: patterns/visit.php:20
+msgid "Jalgaon Junction is 33 km away. Mhasavad station is closer (about 7 km), but fewer trains stop there."
+msgstr ""
+
+#: patterns/visit.php:21
+msgid "By air"
+msgstr ""
+
+#: patterns/visit.php:21
+msgid "Jalgaon airport is about 38 km away."
+msgstr ""
+
+#: patterns/visit.php:37
+msgid "Getting to Padmalaya"
+msgstr ""
+
+#: patterns/visit.php:52
+msgid "Visitor guide"
+msgstr ""
+
+#: patterns/visit.php:61
+msgid "Map showing Padmalaya Ganesh Temple near Erandol"
+msgstr ""
+
+#: patterns/visit.php:64
+msgid "Shri Kshetra Padmalaya"
+msgstr ""
+
+#: patterns/visit.php:65
+msgid "Mukhpat, Taluka Erandol, District Jalgaon"
+msgstr ""
+
+#: patterns/visit.php:67
+msgid "Show map"
+msgstr ""
+
+#: patterns/visit.php:68
+msgid "Open in Google Maps"
+msgstr ""

@@ -10,6 +10,7 @@ const PADMALAYA_VERSION = '0.1.0';
 add_action(
 	'after_setup_theme',
 	static function () {
+		load_theme_textdomain( 'padmalaya', get_template_directory() . '/languages' );
 		add_theme_support( 'editor-styles' );
 		add_editor_style( 'assets/css/theme.css' );
 	}
@@ -43,6 +44,16 @@ add_action(
 	},
 	1
 );
+
+/**
+ * Bilingual section label: "सेवा · Seva". The Marathi half is shown in both
+ * languages; the English half is hidden on Marathi pages (see theme.css).
+ * Both halves are excluded from TranslatePress, which would otherwise
+ * offer to "translate" them.
+ */
+function padmalaya_eyebrow( string $mr, string $en ): string {
+	return '<span lang="mr" data-no-translation>' . esc_html( $mr ) . '</span><span class="pdm-en" data-no-translation> · ' . esc_html( $en ) . '</span>';
+}
 
 /** Theme image URL helper for patterns. */
 function padmalaya_image( string $file ): string {

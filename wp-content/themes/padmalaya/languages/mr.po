@@ -1,0 +1,359 @@
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mr\n"
+"Language-Team: \n"
+"Last-Translator: \n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-21T18:05:23+00:00\n"
+"POT-Creation-Date: 2026-12-21T18:05:23+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: Padmalaya\n"
+"Report-Msgid-Bugs-To: \n"
+"X-Domain: padmalaya\n"
+
+#. Theme Name of the theme
+#: style.css:2
+#: functions.php:30
+msgid "Padmalaya"
+msgstr ""
+
+#. Description of the theme
+#: style.css:3
+msgid "Custom block theme for Shri Kshetra Padmalaya, the swayambhu Ganesh temple near Erandol, Jalgaon. Bilingual-ready (Marathi + English), fast on mobile, no page builder."
+msgstr ""
+
+#. Author of the theme
+#: style.css:4
+msgid "Padmalaya website team"
+msgstr ""
+
+#: patterns/about.php:3
+msgctxt "Pattern title"
+msgid "About the kshetra"
+msgstr ""
+
+#: patterns/about.php:13
+msgid "Two swayambhu idols"
+msgstr "दोन स्वयंभू मूर्ती"
+
+#: patterns/about.php:13
+msgid "Aamod and Pramod: one trunk turned right, one turned left, on a single pedestal"
+msgstr "आमोद आणि प्रमोद: एक उजव्या सोंडेची, एक डाव्या सोंडेची, एकाच पीठावर"
+
+#: patterns/about.php:14
+msgid "The lotus pond"
+msgstr "कमळांचे तळे"
+
+#: patterns/about.php:14
+msgid "The kund beside the temple that gives Padmalaya its name"
+msgstr "मंदिराशेजारील कुंड, ज्यावरून पद्मालय हे नाव पडले"
+
+#: patterns/about.php:15
+msgid "The great bell"
+msgstr "भव्य घंटा"
+
+#: patterns/about.php:15
+msgid "A panchadhatu bell of about 440 kg, cast in Kashi"
+msgstr "काशीत घडवलेली, सुमारे 440 किलो वजनाची पंचधातूची घंटा"
+
+#: patterns/about.php:16
+msgid "Bhimkund"
+msgstr "भीमकुंड"
+
+#: patterns/about.php:16
+msgid "Where, in legend, Bhima struck the earth after defeating Bakasura"
+msgstr "आख्यायिकेनुसार, बकासुराचा वध केल्यानंतर भीमाने जिथे जमिनीवर प्रहार केला ते स्थान"
+
+#. translators: %1$s and %2$s wrap a Sanskrit word in <em>…</em>.
+#: patterns/about.php:20
+#, php-format
+msgid "%1$sPadma%2$s means lotus and %1$salaya%2$s means abode. The kshetra takes its name from the lotus pond beside the temple. Tradition holds that Shri Ganesh blessed two great devotees here: King Sahasrarjuna, and Shesha, who was given the strength to bear the earth."
+msgstr "%1$sपद्म%2$s म्हणजे कमळ आणि %1$sआलय%2$s म्हणजे निवासस्थान. मंदिराशेजारील कमळांच्या तळ्यावरून या क्षेत्राला हे नाव मिळाले. परंपरेनुसार श्री गणेशाने येथे दोन महान भक्तांना आशीर्वाद दिला: राजा सहस्रार्जुन, आणि पृथ्वी धारण करण्याचे सामर्थ्य लाभलेला शेष."
+
+#: patterns/about.php:30
+msgid "The lotus pond at Padmalaya (illustration)"
+msgstr "पद्मालय येथील कमळांचे तळे (चित्र)"
+
+#: patterns/about.php:42
+msgid "The abode of the lotus"
+msgstr "कमळांचे निवासस्थान"
+
+#: patterns/about.php:48
+msgid "The present black-stone temple was restored in the early twentieth century by Sadguru Govind Maharaj, whose padukas stand in front of the shrine. Today devotees from across Khandesh gather here every Sankashti, and in their thousands on Angarki Chaturthi."
+msgstr "सध्याच्या काळ्या दगडी मंदिराचा जीर्णोद्धार विसाव्या शतकाच्या सुरुवातीला सद्गुरू गोविंद महाराजांनी केला; त्यांच्या पादुका मंदिरासमोर आहेत. आज संपूर्ण खानदेशातून भाविक प्रत्येक संकष्टीला येथे येतात, आणि अंगारकी चतुर्थीला तर हजारोंच्या संख्येने."
+
+#: patterns/about.php:59
+msgid "Read the full history"
+msgstr "संपूर्ण इतिहास वाचा"
+
+#: patterns/donate-cta.php:3
+msgctxt "Pattern title"
+msgid "Donation call to action"
+msgstr ""
+
+#: patterns/donate-cta.php:18
+msgid "Your offering keeps the seva going"
+msgstr "आपल्या अर्पणानेच सेवा अखंड चालते"
+
+#: patterns/donate-cta.php:21
+msgid "Every offering, large or small, supports the daily pooja, festival seva, and the care of the temple and its lotus pond."
+msgstr "लहान असो वा मोठे, प्रत्येक अर्पण नित्य पूजा, उत्सव सेवा आणि मंदिर व कमळांच्या तळ्याच्या देखभालीसाठी उपयोगी पडते."
+
+#: patterns/donate-cta.php:25
+#: patterns/seva.php:22
+msgid "Donate now"
+msgstr "देणगी द्या"
+
+#: patterns/donate-cta.php:29
+#: patterns/footer.php:18
+#: patterns/hero.php:36
+#: patterns/seva.php:30
+msgid "Book a pooja"
+msgstr "पूजा नोंदवा"
+
+#: patterns/donate-cta.php:33
+msgid "Secure payments by UPI, card and netbanking via Razorpay."
+msgstr "Razorpay द्वारे UPI, कार्ड आणि नेटबँकिंगने सुरक्षित पेमेंट."
+
+#: patterns/festivals.php:3
+msgctxt "Pattern title"
+msgid "Upcoming festivals"
+msgstr ""
+
+#: patterns/festivals.php:19
+msgid "Sankashti & festival calendar"
+msgstr "संकष्टी व उत्सव दिनदर्शिका"
+
+#: patterns/festivals.php:22
+msgid "Every Sankashti Chaturthi devotees fast through the day and break it after moonrise with darshan of Shri Ganesh. When it falls on a Tuesday, it is Angarki Chaturthi, the most auspicious of all."
+msgstr "प्रत्येक संकष्टी चतुर्थीला भाविक दिवसभर उपवास करतात आणि चंद्रोदयानंतर श्री गणेशाचे दर्शन घेऊन तो सोडतात. संकष्टी मंगळवारी आल्यास ती अंगारकी चतुर्थी असते, जी सर्वांत शुभ मानली जाते."
+
+#: patterns/festivals.php:26
+msgid "Full calendar"
+msgstr "संपूर्ण दिनदर्शिका"
+
+#: patterns/footer.php:3
+msgctxt "Pattern title"
+msgid "Site footer"
+msgstr ""
+
+#: patterns/footer.php:10
+msgid "Darshan & aarti"
+msgstr "दर्शन व आरती"
+
+#: patterns/footer.php:11
+#: patterns/header.php:11
+msgid "History"
+msgstr "इतिहास"
+
+#: patterns/footer.php:12
+msgid "Festival calendar"
+msgstr "उत्सव दिनदर्शिका"
+
+#: patterns/footer.php:13
+#: patterns/header.php:14
+msgid "Gallery"
+msgstr "छायाचित्रे"
+
+#: patterns/footer.php:14
+msgid "News"
+msgstr "बातम्या"
+
+#: patterns/footer.php:17
+#: patterns/header.php:60
+#: patterns/hero.php:32
+#: patterns/seva.php:20
+msgid "Donate"
+msgstr "देणगी"
+
+#: patterns/footer.php:19
+#: patterns/seva.php:36
+msgid "Live darshan"
+msgstr "थेट दर्शन"
+
+#: patterns/footer.php:20
+msgid "Volunteer"
+msgstr "स्वयंसेवा"
+
+#: patterns/footer.php:21
+msgid "Plan your visit"
+msgstr "भेटीचे नियोजन"
+
+#: patterns/footer.php:47
+#: patterns/header.php:15
+msgid "Visit"
+msgstr "भेट"
+
+#: patterns/footer.php:49
+#: patterns/visit.php:18
+msgid "Padmalaya (Mukhpat), Taluka Erandol"
+msgstr "पद्मालय, ता. एरंडोल"
+
+#: patterns/footer.php:50
+msgid "District Jalgaon, Maharashtra 425109"
+msgstr "जि. जळगाव, महाराष्ट्र 425109"
+
+#: patterns/footer.php:53
+#: patterns/visit.php:48
+msgid "Get directions"
+msgstr "मार्ग पहा"
+
+#: patterns/footer.php:55
+#: patterns/footer.php:56
+msgid "Explore"
+msgstr "अधिक जाणून घ्या"
+
+#: patterns/footer.php:59
+#: patterns/footer.php:60
+#: patterns/header.php:13
+msgid "Seva"
+msgstr "सेवा"
+
+#. translators: %s: year
+#: patterns/footer.php:65
+#, php-format
+msgid "© %s Shri Kshetra Padmalaya"
+msgstr "© %s श्री क्षेत्र पद्मालय"
+
+#: patterns/footer.php:66
+msgid "Darshan hours are India Standard Time. Timings may change on festival days."
+msgstr "दर्शनाच्या वेळा भारतीय प्रमाणवेळेनुसार आहेत. उत्सवाच्या दिवशी वेळांमध्ये बदल होऊ शकतो."
+
+#: patterns/header.php:3
+msgctxt "Pattern title"
+msgid "Site header"
+msgstr ""
+
+#: patterns/header.php:10
+msgid "Darshan"
+msgstr "दर्शन"
+
+#: patterns/header.php:12
+msgid "Festivals"
+msgstr "उत्सव"
+
+#: patterns/hero.php:3
+msgctxt "Pattern title"
+msgid "Home hero"
+msgstr ""
+
+#: patterns/hero.php:27
+msgid "The abode of the lotus. A hilltop Ganesh kshetra near Erandol, Jalgaon, where two swayambhu idols of Shri Ganesh, one with the trunk turned right and one turned left, are worshipped side by side."
+msgstr "कमळांचे निवासस्थान. एरंडोलजवळ, जळगाव जिल्ह्यातील टेकडीवरचे गणेश क्षेत्र, जिथे श्री गणेशाच्या दोन स्वयंभू मूर्ती, एक उजव्या सोंडेची आणि एक डाव्या सोंडेची, शेजारी शेजारी पूजल्या जातात."
+
+#: patterns/hero.php:41
+msgid "Watch live darshan"
+msgstr "थेट दर्शन पहा"
+
+#: patterns/seva.php:3
+msgctxt "Pattern title"
+msgid "Seva (devotee services)"
+msgstr ""
+
+#: patterns/seva.php:21
+msgid "Support the daily pooja, festival seva and the upkeep of the temple. Pay securely by UPI, card or netbanking and get an instant receipt."
+msgstr "नित्य पूजा, उत्सव सेवा आणि मंदिराच्या देखभालीसाठी हातभार लावा. UPI, कार्ड किंवा नेटबँकिंगने सुरक्षितपणे पैसे भरा आणि लगेच पावती मिळवा."
+
+#: patterns/seva.php:28
+msgid "Pooja & abhishek"
+msgstr "पूजा व अभिषेक"
+
+#: patterns/seva.php:29
+msgid "Book an abhishek or pooja for a date of your choice, performed in your family's name."
+msgstr "आपल्या पसंतीच्या दिवशी, आपल्या कुटुंबाच्या नावे अभिषेक किंवा पूजा नोंदवा."
+
+#: patterns/seva.php:37
+msgid "Join the aarti from wherever you are, streamed live on Sankashti and festival days."
+msgstr "संकष्टी आणि उत्सवांच्या दिवशी होणाऱ्या थेट प्रक्षेपणातून, आपण जिथे असाल तिथून आरतीत सहभागी व्हा."
+
+#: patterns/seva.php:38
+msgid "Watch live"
+msgstr "थेट पहा"
+
+#: patterns/seva.php:44
+msgid "Prasad & stay"
+msgstr "प्रसाद व निवास"
+
+#: patterns/seva.php:45
+msgid "Order prasad by post, or find a place to stay for your visit to the kshetra."
+msgstr "प्रसाद पोस्टाने मागवा, किंवा क्षेत्राच्या भेटीसाठी राहण्याची सोय शोधा."
+
+#: patterns/seva.php:46
+msgid "Coming soon"
+msgstr "लवकरच"
+
+#: patterns/seva.php:59
+msgid "Offer your seva"
+msgstr "आपली सेवा अर्पण करा"
+
+#: patterns/seva.php:62
+msgid "Whether you are at the temple or far away, there are many ways to take part in the daily worship of Shri Ganesh at Padmalaya."
+msgstr "आपण मंदिरात असा वा दूर, पद्मालयातील श्री गणेशाच्या नित्य पूजेत सहभागी होण्याचे अनेक मार्ग आहेत."
+
+#: patterns/today.php:3
+msgctxt "Pattern title"
+msgid "Today at the temple"
+msgstr ""
+
+#: patterns/visit.php:3
+msgctxt "Pattern title"
+msgid "Plan your visit"
+msgstr "भेटीचे नियोजन"
+
+#: patterns/visit.php:18
+msgid "District Jalgaon, Maharashtra 425109. The temple stands on a hilltop."
+msgstr "जि. जळगाव, महाराष्ट्र 425109. मंदिर टेकडीवर आहे."
+
+#: patterns/visit.php:19
+msgid "By road"
+msgstr "रस्त्याने"
+
+#: patterns/visit.php:19
+msgid "11 km from Erandol on NH-53, about 32 km from Jalgaon. Buses run from Jalgaon, Erandol and Parola."
+msgstr "राष्ट्रीय महामार्ग 53 वरील एरंडोलपासून 11 किमी, जळगावपासून सुमारे 32 किमी. जळगाव, एरंडोल आणि पारोळा येथून बसेस आहेत."
+
+#: patterns/visit.php:20
+msgid "By rail"
+msgstr "रेल्वेने"
+
+#: patterns/visit.php:20
+msgid "Jalgaon Junction is 33 km away. Mhasavad station is closer (about 7 km), but fewer trains stop there."
+msgstr "जळगाव जंक्शन 33 किमी अंतरावर आहे. म्हसावद स्थानक जवळ आहे (सुमारे 7 किमी), पण तिथे कमी गाड्या थांबतात."
+
+#: patterns/visit.php:21
+msgid "By air"
+msgstr "विमानाने"
+
+#: patterns/visit.php:21
+msgid "Jalgaon airport is about 38 km away."
+msgstr "जळगाव विमानतळ सुमारे 38 किमी अंतरावर आहे."
+
+#: patterns/visit.php:37
+msgid "Getting to Padmalaya"
+msgstr "पद्मालयला कसे पोहोचाल"
+
+#: patterns/visit.php:52
+msgid "Visitor guide"
+msgstr "भाविकांसाठी माहिती"
+
+#: patterns/visit.php:61
+msgid "Map showing Padmalaya Ganesh Temple near Erandol"
+msgstr "एरंडोलजवळील पद्मालय गणेश मंदिराचा नकाशा"
+
+#: patterns/visit.php:64
+msgid "Shri Kshetra Padmalaya"
+msgstr "श्री क्षेत्र पद्मालय"
+
+#: patterns/visit.php:65
+msgid "Mukhpat, Taluka Erandol, District Jalgaon"
+msgstr "ता. एरंडोल, जि. जळगाव"
+
+#: patterns/visit.php:67
+msgid "Show map"
+msgstr "नकाशा दाखवा"
+
+#: patterns/visit.php:68
+msgid "Open in Google Maps"
+msgstr "Google Maps मध्ये उघडा"

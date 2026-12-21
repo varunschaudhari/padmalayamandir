@@ -7,18 +7,18 @@
  */
 
 $explore = array(
-	array( 'Darshan & aarti', '/darshan/' ),
-	array( 'History', '/history/' ),
-	array( 'Festival calendar', '/festivals/' ),
-	array( 'Gallery', '/gallery/' ),
-	array( 'News', '/news/' ),
+	array( __( 'Darshan & aarti', 'padmalaya' ), '/darshan/' ),
+	array( __( 'History', 'padmalaya' ), '/history/' ),
+	array( __( 'Festival calendar', 'padmalaya' ), '/festivals/' ),
+	array( __( 'Gallery', 'padmalaya' ), '/gallery/' ),
+	array( __( 'News', 'padmalaya' ), '/news/' ),
 );
 $seva    = array(
-	array( 'Donate', '/donate/' ),
-	array( 'Book a pooja', '/book-pooja/' ),
-	array( 'Live darshan', '/live-darshan/' ),
-	array( 'Volunteer', '/seva/' ),
-	array( 'Plan your visit', '/visit/' ),
+	array( __( 'Donate', 'padmalaya' ), '/donate/' ),
+	array( __( 'Book a pooja', 'padmalaya' ), '/book-pooja/' ),
+	array( __( 'Live darshan', 'padmalaya' ), '/live-darshan/' ),
+	array( __( 'Volunteer', 'padmalaya' ), '/seva/' ),
+	array( __( 'Plan your visit', 'padmalaya' ), '/visit/' ),
 );
 
 $list = static function ( array $items ): string {
@@ -34,36 +34,36 @@ $list = static function ( array $items ): string {
 <!-- wp:html -->
 <div class="pdm-footer__grid">
 	<div class="pdm-footer__brand">
-		<a class="pdm-brand pdm-brand--light" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+		<a class="pdm-brand pdm-brand--light" href="<?php echo esc_url( home_url( '/' ) ); ?>" data-no-translation>
 			<img class="pdm-brand__mark" src="<?php echo padmalaya_image( 'logo-mark.svg' ); ?>" alt="" width="48" height="48">
 			<span class="pdm-brand__text">
 				<span class="pdm-brand__mr" lang="mr">श्री क्षेत्र पद्मालय</span>
-				<span class="pdm-brand__en">Shri Kshetra Padmalaya</span>
+				<span class="pdm-brand__en" lang="en">Shri Kshetra Padmalaya</span>
 			</span>
 		</a>
-		<p class="pdm-footer__mantra" lang="mr">॥ गणपती बाप्पा मोरया ॥</p>
+		<p class="pdm-footer__mantra" lang="mr" data-no-translation>॥ गणपती बाप्पा मोरया ॥</p>
 	</div>
 	<div>
-		<h2 class="pdm-footer__heading">Visit</h2>
+		<h2 class="pdm-footer__heading"><?php esc_html_e( 'Visit', 'padmalaya' ); ?></h2>
 		<address class="pdm-footer__address">
-			Padmalaya (Mukhpat), Taluka Erandol<br>
-			District Jalgaon, Maharashtra 425109<br>
-			Plus Code: V99W+R6V
+			<?php esc_html_e( 'Padmalaya (Mukhpat), Taluka Erandol', 'padmalaya' ); ?><br>
+			<?php esc_html_e( 'District Jalgaon, Maharashtra 425109', 'padmalaya' ); ?><br>
+			<span data-no-translation>Plus Code: V99W+R6V</span>
 		</address>
-		<p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=20.86961%2C75.39555" rel="noopener" target="_blank">Get directions</a></p>
+		<p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=20.86961%2C75.39555" rel="noopener" target="_blank"><?php esc_html_e( 'Get directions', 'padmalaya' ); ?></a></p>
 	</div>
-	<nav aria-label="Explore">
-		<h2 class="pdm-footer__heading">Explore</h2>
+	<nav aria-label="<?php esc_attr_e( 'Explore', 'padmalaya' ); ?>">
+		<h2 class="pdm-footer__heading"><?php esc_html_e( 'Explore', 'padmalaya' ); ?></h2>
 		<ul class="pdm-footer__links"><?php echo $list( $explore ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in $list ?></ul>
 	</nav>
-	<nav aria-label="Seva">
-		<h2 class="pdm-footer__heading">Seva</h2>
+	<nav aria-label="<?php esc_attr_e( 'Seva', 'padmalaya' ); ?>">
+		<h2 class="pdm-footer__heading"><?php esc_html_e( 'Seva', 'padmalaya' ); ?></h2>
 		<ul class="pdm-footer__links"><?php echo $list( $seva ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in $list ?></ul>
 	</nav>
 </div>
 <div class="pdm-footer__base">
-	<p>© <?php echo esc_html( wp_date( 'Y' ) ); ?> Shri Kshetra Padmalaya</p>
-	<p>Darshan hours are India Standard Time. Timings may change on festival days.</p>
+	<p><?php /* translators: %s: year */ echo esc_html( sprintf( __( '© %s Shri Kshetra Padmalaya', 'padmalaya' ), wp_date( 'Y' ) ) ); ?></p>
+	<p><?php esc_html_e( 'Darshan hours are India Standard Time. Timings may change on festival days.', 'padmalaya' ); ?></p>
 </div>
 <!-- /wp:html -->
 </div>

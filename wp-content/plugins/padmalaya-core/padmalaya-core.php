@@ -17,6 +17,7 @@ define( 'PDM_CORE_FILE', __FILE__ );
 define( 'PDM_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PDM_CORE_URL', plugin_dir_url( __FILE__ ) );
 
+require_once PDM_CORE_DIR . 'includes/i18n.php';
 require_once PDM_CORE_DIR . 'includes/timings.php';
 require_once PDM_CORE_DIR . 'includes/festivals.php';
 require_once PDM_CORE_DIR . 'includes/shortcodes.php';
