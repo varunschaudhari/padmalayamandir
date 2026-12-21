@@ -156,7 +156,7 @@ img { max-width: 100%; height: auto; }
 	text-decoration: none;
 	color: var(--pdm-maroon);
 }
-.pdm-brand__mark { flex: none; width: 46px; height: 46px; }
+.pdm-brand__mark { flex: none; width: 56px; height: 56px; }
 .pdm-brand__text { display: flex; flex-direction: column; line-height: 1.2; }
 .pdm-brand__mr { font-family: var(--pdm-heading); font-size: 1.4rem; color: var(--pdm-maroon); }
 .pdm-brand__en {
@@ -622,7 +622,7 @@ img { max-width: 100%; height: auto; }
 .pdm-cta p { margin-inline: auto; max-width: 36em; }
 .pdm-cta .pdm-eyebrow { justify-content: center; color: var(--pdm-gold-light); }
 .pdm-cta .pdm-eyebrow::after { content: ""; width: 28px; height: 1px; background: var(--pdm-gold); }
-.pdm-cta__mark { display: block; width: 64px; height: 64px; margin: 0 auto 1.25rem; }
+.pdm-cta__mark { display: block; width: 96px; height: 96px; margin: 0 auto 1.25rem; }
 .pdm-cta__actions { justify-content: center; gap: 0.75rem; margin-top: 2rem !important; }
 .pdm-cta__note { font-size: 0.875rem; color: #CDBBA5; }
 
@@ -1087,7 +1087,7 @@ html:lang(mr) body { line-height: 1.8; }
 	.pdm-header__inner { min-height: 64px; gap: 0.75rem; }
 	.pdm-header__actions { gap: 0.75rem; }
 	.pdm-brand { gap: 0.55rem; }
-	.pdm-brand__mark { width: 38px; height: 38px; }
+	.pdm-brand__mark { width: 44px; height: 44px; }
 	.pdm-brand__mr { font-size: 1.15rem; }
 	.pdm-brand__en { font-size: 0.6rem; letter-spacing: 0.12em; }
 	.pdm-header__cta .wp-block-button__link { padding: 0.45em 1em; font-size: 0.9rem; }
@@ -1101,3 +1101,90 @@ html:lang(mr) body { line-height: 1.8; }
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Home page mantra button ---------- */
+.pdm-mantra {
+	position: fixed;
+	left: clamp(0.75rem, 2vw, 1.5rem);
+	bottom: clamp(0.75rem, 2vw, 1.5rem);
+	z-index: 50;
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	pointer-events: none;
+}
+.pdm-mantra__btn {
+	pointer-events: auto;
+	position: relative;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	border: 2px solid var(--pdm-gold);
+	background: radial-gradient(circle at 35% 30%, #7A2A18, var(--pdm-maroon) 70%);
+	color: var(--pdm-gold-light);
+	box-shadow: 0 0 0 4px rgba(251, 247, 240, 0.85), var(--pdm-shadow-lg);
+	cursor: pointer;
+	display: grid;
+	place-items: center;
+	padding: 0;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pdm-mantra__btn:hover { transform: translateY(-2px); }
+.pdm-mantra__om {
+	font-family: var(--pdm-heading);
+	font-size: 1.9rem;
+	line-height: 1;
+	transform: translateY(2px);
+}
+.pdm-mantra__bars {
+	position: absolute;
+	right: -4px;
+	bottom: -4px;
+	display: none;
+	align-items: flex-end;
+	gap: 2px;
+	height: 18px;
+	padding: 3px 4px;
+	border-radius: 9px;
+	background: var(--pdm-saffron);
+	box-shadow: 0 0 0 2px var(--pdm-ivory);
+}
+.pdm-mantra__bars i {
+	width: 3px;
+	height: 100%;
+	border-radius: 2px;
+	background: #fff;
+	animation: pdm-mantra-bar 1.1s ease-in-out infinite;
+	transform-origin: bottom;
+}
+.pdm-mantra__bars i:nth-child(2) { animation-delay: -0.35s; }
+.pdm-mantra__bars i:nth-child(3) { animation-delay: -0.7s; }
+@keyframes pdm-mantra-bar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.pdm-mantra.is-playing .pdm-mantra__bars { display: flex; }
+.pdm-mantra.is-loading .pdm-mantra__bars i { animation-duration: 0.5s; }
+.pdm-mantra.is-playing .pdm-mantra__btn {
+	box-shadow: 0 0 0 4px rgba(251, 247, 240, 0.85), 0 0 0 9px rgba(201, 162, 74, 0.35), var(--pdm-shadow-lg);
+}
+.pdm-mantra__label {
+	font-family: var(--pdm-heading);
+	font-size: 0.95rem;
+	color: var(--pdm-maroon);
+	background: rgba(251, 247, 240, 0.94);
+	border: 1px solid var(--pdm-border);
+	border-radius: 999px;
+	padding: 0.3rem 0.85rem;
+	box-shadow: var(--pdm-shadow);
+	white-space: nowrap;
+	opacity: 0;
+	transform: translateX(-6px);
+	transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.pdm-mantra.is-playing .pdm-mantra__label,
+.pdm-mantra__btn:hover + .pdm-mantra__label,
+.pdm-mantra__btn:focus-visible + .pdm-mantra__label { opacity: 1; transform: none; }
+@media (max-width: 600px) {
+	.pdm-mantra__btn { width: 48px; height: 48px; }
+	.pdm-mantra__om { font-size: 1.6rem; }
+	.pdm-mantra__label { font-size: 0.85rem; }
+}
+@media print { .pdm-mantra { display: none; } }

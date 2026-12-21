@@ -31,6 +31,20 @@ add_action(
 	}
 );
 
+/** Favicon and home-screen icon (Ganesh), unless a Site Icon is set in the Customizer. */
+add_action(
+	'wp_head',
+	static function () {
+		if ( has_site_icon() ) {
+			return;
+		}
+		printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( get_theme_file_uri( 'assets/images/favicon.svg' ) ) );
+		printf( '<link rel="icon" href="%s" sizes="32x32" type="image/png">' . "\n", esc_url( get_theme_file_uri( 'assets/images/favicon-32.png' ) ) );
+		printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( get_theme_file_uri( 'assets/images/apple-touch-icon.png' ) ) );
+	},
+	2
+);
+
 /** Preload the two fonts used above the fold so the hero text doesn't reflow. */
 add_action(
 	'wp_head',
@@ -113,3 +127,28 @@ function padmalaya_icon( string $name, int $size = 22 ): string {
 function padmalaya_image( string $file ): string {
 	return esc_url( get_theme_file_uri( 'assets/images/' . $file ) );
 }
+
+/**
+ * Home page mantra: a round ॐ button in the bottom corner that plays the
+ * mantra softly on a loop. It stays off until the visitor taps it (browsers
+ * block sound before that anyway), and the file is only downloaded then.
+ * To use a different recording, replace assets/audio/mantra.mp3.
+ */
+add_action(
+	'wp_footer',
+	static function () {
+		$file = 'assets/audio/mantra.mp3';
+		if ( ! is_front_page() || ! file_exists( get_theme_file_path( $file ) ) ) {
+			return;
+		}
+		$play  = __( 'Play the mantra', 'padmalaya' );
+		$pause = __( 'Pause the mantra', 'padmalaya' );
+		printf(
+			'<div class="pdm-mantra" data-no-translation><button type="button" class="pdm-mantra__btn" aria-pressed="false" aria-label="%1$s" title="%1$s" data-play="%1$s" data-pause="%2$s"><span class="pdm-mantra__om" aria-hidden="true">ॐ</span><span class="pdm-mantra__bars" aria-hidden="true"><i></i><i></i><i></i></span></button><span class="pdm-mantra__label" lang="sa">%3$s</span><audio src="%4$s" preload="none" loop></audio></div>' . "\n",
+			esc_attr( $play ),
+			esc_attr( $pause ),
+			'ॐ गं गणपतये नमः', // The mantra itself, in Devanagari on both sites.
+			esc_url( add_query_arg( 'ver', PADMALAYA_VERSION, get_theme_file_uri( $file ) ) )
+		);
+	}
+);

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Shri Ganesh rising from a lotus">
+  <defs>
+    <radialGradient id="halo" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#FCE7B8"/>
+      <stop offset="0.65" stop-color="#F8E2B6" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#FBF3E6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="360">
+      <stop offset="0" stop-color="#F29A45"/>
+      <stop offset="1" stop-color="#E07A2E"/>
+    </linearGradient>
+    <linearGradient id="ear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D2602A"/>
+      <stop offset="1" stop-color="#B8481A"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0CF7A"/>
+      <stop offset="1" stop-color="#C9A24A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ring -->
+  <circle cx="256" cy="256" r="244" fill="#FBF3E6" stroke="#C9A24A" stroke-width="12"/>
+  <circle cx="256" cy="256" r="224" fill="none" stroke="#E7CF94" stroke-width="3"/>
+  <circle cx="256" cy="214" r="150" fill="url(#halo)"/>
+
+  <!-- Ears -->
+  <path d="M206 176 C168 146 104 156 92 210 C84 244 104 256 96 284 C90 310 120 328 148 316 C172 334 202 316 216 288 Z" fill="url(#ear)" stroke="#A8401A" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M306 176 C344 146 408 156 420 210 C428 244 408 256 416 284 C422 310 392 328 364 316 C340 334 310 316 296 288 Z" fill="url(#ear)" stroke="#A8401A" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M202 192 C172 174 126 184 118 222 C114 246 128 256 124 276 C122 294 142 304 160 298 C178 308 198 296 208 278 Z" fill="#E8873A" opacity="0.85"/>
+  <path d="M310 192 C340 174 386 184 394 222 C398 246 384 256 388 276 C390 294 370 304 352 298 C334 308 314 296 304 278 Z" fill="#E8873A" opacity="0.85"/>
+
+  <!-- Lotus -->
+  <path d="M256 422 C198 414 148 384 124 330 C174 328 226 360 256 422 Z" fill="#E68E96" stroke="#C9646E" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M256 422 C314 414 364 384 388 330 C338 328 286 360 256 422 Z" fill="#E68E96" stroke="#C9646E" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M256 422 C214 398 180 352 172 300 C214 312 246 360 256 422 Z" fill="#F2B3B4" stroke="#C9646E" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M256 422 C298 398 332 352 340 300 C298 312 266 360 256 422 Z" fill="#F2B3B4" stroke="#C9646E" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M256 424 C228 386 226 334 256 296 C286 334 284 386 256 424 Z" fill="#F8D2CD" stroke="#C9646E" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Head -->
+  <path d="M194 214 C194 166 224 140 256 140 C288 140 318 166 318 214 C318 250 302 274 282 288 L230 288 C210 274 194 250 194 214 Z" fill="url(#face)"/>
+
+  <!-- Crown (mukut) -->
+  <path d="M206 158 C192 152 184 138 186 122 C198 130 206 140 212 152 Z" fill="url(#gold)" stroke="#A7832F" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M306 158 C320 152 328 138 326 122 C314 130 306 140 300 152 Z" fill="url(#gold)" stroke="#A7832F" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M212 152 C213 134 220 124 230 118 L282 118 C292 124 299 134 300 152 Z" fill="url(#gold)" stroke="#A7832F" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M228 120 C232 104 242 94 256 86 C270 94 280 104 284 120 Z" fill="url(#gold)" stroke="#A7832F" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="224" y="114" width="64" height="8" rx="4" fill="#B8913E"/>
+  <path d="M256 56 L263 76 L249 76 Z" fill="#C9A24A"/>
+  <circle cx="256" cy="80" r="8" fill="#E0B95A" stroke="#A7832F" stroke-width="2.5"/>
+  <circle cx="256" cy="135" r="9" fill="#B4471A" stroke="#F6E3B6" stroke-width="3"/>
+  <circle cx="256" cy="102" r="5" fill="#B4471A"/>
+  <rect x="200" y="148" width="112" height="20" rx="8" fill="url(#gold)" stroke="#A7832F" stroke-width="3"/>
+  <circle cx="220" cy="158" r="4" fill="#B4471A"/>
+  <circle cx="238" cy="158" r="4" fill="#B4471A"/>
+  <circle cx="256" cy="158" r="4" fill="#B4471A"/>
+  <circle cx="274" cy="158" r="4" fill="#B4471A"/>
+  <circle cx="292" cy="158" r="4" fill="#B4471A"/>
+
+  <!-- Tilak and eyes -->
+  <rect x="251" y="174" width="10" height="24" rx="5" fill="#9E2A14"/>
+  <path d="M214 198 Q231 188 248 197" fill="none" stroke="#8A3A1A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M264 197 Q281 188 298 198" fill="none" stroke="#8A3A1A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M218 210 Q231 199 244 210 Q231 218 218 210 Z" fill="#4A1E14"/>
+  <path d="M268 210 Q281 199 294 210 Q281 218 268 210 Z" fill="#4A1E14"/>
+
+  <!-- Tusk -->
+  <path d="M234 252 C220 262 212 282 216 300 C226 290 236 274 242 262 Z" fill="#FFF4E0" stroke="#A7832F" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Trunk, curling to the side: filled from under the eyes, outlined only along its sides -->
+  <path d="M234 214 C232 270 238 314 260 338 C280 358 312 354 320 332 C327 314 312 300 298 306 C288 310 288 322 298 324 C302 330 292 338 280 330 C266 318 266 272 278 214 Z" fill="url(#face)"/>
+  <path d="M236 236 C234 276 240 314 260 338 C280 358 312 354 320 332 C327 314 312 300 298 306 C288 310 288 322 298 324 C302 330 292 338 280 330 C266 318 266 272 274 236" fill="none" stroke="#C4501A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M240 262 Q256 268 272 262" fill="none" stroke="#F8C27E" stroke-width="3" stroke-linecap="round"/>
+  <path d="M242 286 Q257 292 271 286" fill="none" stroke="#F8C27E" stroke-width="3" stroke-linecap="round"/>
+  <path d="M248 308 Q259 313 268 308" fill="none" stroke="#F8C27E" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Water line -->
+  <path d="M150 440 Q256 462 362 440" fill="none" stroke="#C9A24A" stroke-width="6" stroke-linecap="round"/>
+</svg>

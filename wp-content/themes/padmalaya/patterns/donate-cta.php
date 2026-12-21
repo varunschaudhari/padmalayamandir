@@ -9,7 +9,7 @@
 <!-- wp:group {"align":"full","className":"pdm-cta","layout":{"type":"constrained","contentSize":"820px"}} -->
 <div class="wp-block-group alignfull pdm-cta">
 <!-- wp:html -->
-<img class="pdm-cta__mark" src="<?php echo padmalaya_image( 'logo-mark.svg' ); ?>" alt="" width="64" height="64">
+<img class="pdm-cta__mark" src="<?php echo padmalaya_image( 'logo-ganesh.svg' ); ?>" alt="" width="64" height="64">
 <!-- /wp:html -->
 <!-- wp:paragraph {"className":"pdm-eyebrow"} -->
 <p class="pdm-eyebrow"><?php echo padmalaya_eyebrow( 'देणगी', 'Donate' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>

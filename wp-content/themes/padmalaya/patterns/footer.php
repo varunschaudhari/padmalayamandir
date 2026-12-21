@@ -35,7 +35,7 @@ $list = static function ( array $items ): string {
 <div class="pdm-footer__grid">
 	<div class="pdm-footer__brand">
 		<a class="pdm-brand pdm-brand--light" href="<?php echo esc_url( home_url( '/' ) ); ?>" data-no-translation>
-			<img class="pdm-brand__mark" src="<?php echo padmalaya_image( 'logo-mark.svg' ); ?>" alt="" width="48" height="48">
+			<img class="pdm-brand__mark" src="<?php echo padmalaya_image( 'logo-ganesh.svg' ); ?>" alt="" width="48" height="48">
 			<span class="pdm-brand__text">
 				<span class="pdm-brand__mr" lang="mr">श्री क्षेत्र पद्मालय</span>
 				<span class="pdm-brand__en" lang="en">Shri Kshetra Padmalaya</span>

@@ -138,6 +138,10 @@ Notes:
 
 Staff roles are created by the plugin. **Temple Accountant** and **Pooja Desk** see only their own screens; use the core **Editor** role for content staff. CSV files include a byte-order mark so Excel shows Marathi text correctly.
 
+## Putting it on a server
+
+`scripts/package.sh <site URL>` builds one bundle from the local site, with test orders, devotees' details and staff accounts removed. `scripts/deploy.sh` copies it to a host over SSH and installs it behind a preview password. To rehearse on a throwaway host first, run `scripts/test-deploy.sh`. Hosts without SSH, the manual route, updates and rollback are covered in [docs/DEPLOY.md](docs/DEPLOY.md).
+
 ## Before going live
 
 - [ ] The trust reviews the history text in `patterns/about.php` and `patterns/hero.php`. It is drawn from jalgaon.gov.in and press features.
@@ -152,8 +156,9 @@ Staff roles are created by the plugin. **Temple Accountant** and **Pooja Desk** 
 - [ ] The trust confirms the poojas, prices, daily limits and donation purposes. The seeded ones in `scripts/data/seva.json` are examples.
 - [ ] The trust opens its own Razorpay account (KYC in the trust's name and bank account). Switch from test keys to live keys only after the trust approves the site.
 - [ ] If the trust has 80G registration, add PAN collection and 80G receipts (Phase 2).
+- [ ] Replace the home page mantra, `assets/audio/mantra.mp3`. It is a placeholder of unknown origin, so it must not go public. Use the trust's own recording, or a licensed one such as [*Om Gam Ganapataye* by SergeQuadrado](https://pixabay.com/music/meditationspiritual-om-gam-ganapataye-300574/) (Pixabay Content License, free to use, no credit needed).
 - [ ] Turn demo mode off under **Padmalaya → Darshan Timings**, and set *Settings → Reading → Search engine visibility* to allow indexing.
 
 ## Credits
 
-Fonts are Mukta and Tiro Devanagari Marathi, both under the SIL Open Font License and self-hosted in `assets/fonts/`. The plane icon is from Lucide (ISC licence).
+Fonts are Mukta and Tiro Devanagari Marathi, both under the SIL Open Font License and self-hosted in `assets/fonts/`. The plane icon is from Lucide (ISC licence). The Ganesh-in-a-lotus logo (`assets/images/logo-ganesh.svg`) and the favicons made from it were drawn for this site.

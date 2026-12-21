@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T18:58:19+00:00\n"
+"POT-Creation-Date: 2026-12-21T19:42:31+00:00\n"
 "Project-Id-Version: Padmalaya Core 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/padmalaya-core\n"
 "X-Domain: padmalaya-core\n"
@@ -29,85 +29,109 @@ msgstr ""
 msgid "Padmalaya website team"
 msgstr ""
 
-#: includes/admin.php:34
+#: includes/admin.php:50
 msgid "Padmalaya"
 msgstr ""
 
-#: includes/admin.php:35
-#: includes/admin.php:47
+#: includes/admin.php:51
+#: includes/admin.php:63
 msgid "Darshan Timings"
 msgstr ""
 
-#: includes/admin.php:48
+#: includes/admin.php:64
 msgid "These timings appear on the home page, the Darshan page and in the header. Times are India Standard Time."
 msgstr ""
 
-#: includes/admin.php:53
+#: includes/admin.php:69
 msgid "Temple opens"
 msgstr ""
 
-#: includes/admin.php:57
+#: includes/admin.php:73
 msgid "Temple closes"
 msgstr ""
 
-#: includes/admin.php:61
+#: includes/admin.php:77
 msgid "Daily aartis"
 msgstr ""
 
-#: includes/admin.php:64
+#: includes/admin.php:80
 msgid "Name"
 msgstr ""
 
-#: includes/admin.php:64
+#: includes/admin.php:80
 #: includes/shortcodes.php:188
 msgid "Time"
 msgstr ""
 
-#: includes/admin.php:68
+#: includes/admin.php:84
 msgid "Aarti name"
 msgstr ""
 
-#: includes/admin.php:69
+#: includes/admin.php:85
 msgid "Aarti time"
 msgstr ""
 
-#: includes/admin.php:74
+#: includes/admin.php:90
 msgid "Leave a row empty to remove it. Rows are sorted by time automatically."
 msgstr ""
 
-#: includes/admin.php:78
+#: includes/admin.php:94
 msgid "Note for devotees"
 msgstr ""
 
-#: includes/admin.php:79
+#: includes/admin.php:95
 msgid "e.g. Timings are extended on Sankashti and festival days."
 msgstr ""
 
-#: includes/admin.php:83
+#: includes/admin.php:99
 msgid "Live darshan: YouTube channel ID"
 msgstr ""
 
-#: includes/admin.php:86
+#: includes/admin.php:102
 msgid "Starts with UC. Signed in to the temple's channel, find it at youtube.com/account_advanced. The Live Darshan page then shows whatever the channel is streaming."
 msgstr ""
 
-#: includes/admin.php:90
+#: includes/admin.php:106
 msgid "Live darshan: specific video (optional)"
 msgstr ""
 
-#: includes/admin.php:93
+#: includes/admin.php:109
 msgid "Paste a link to show one stream or recording instead, for example a scheduled festival stream. Leave empty to follow the channel."
 msgstr ""
 
-#: includes/admin.php:97
+#: includes/admin.php:113
+msgid "Preview password"
+msgstr ""
+
+#: includes/admin.php:116
+msgid "On: visitors must enter a password to see the site."
+msgstr ""
+
+#: includes/admin.php:118
+msgid "Off: anyone with the address can see the site."
+msgstr ""
+
+#: includes/admin.php:120
+msgid "New password"
+msgstr ""
+
+#: includes/admin.php:122
+msgid "Turn the password off (make the site visible to everyone)"
+msgstr ""
+
+#: includes/admin.php:124
+msgid "Share this password with the temple trust while the site is a proposal. You stay signed in, so you are never asked for it. Leave the box empty to keep the current password."
+msgstr ""
+
+#: includes/admin.php:128
 msgid "Demo mode"
 msgstr ""
 
-#: includes/admin.php:99
+#: includes/admin.php:130
 msgid "Show the \"demo website\" banner and keep search engines out"
 msgstr ""
 
-#: includes/admin.php:100
+#: includes/admin.php:131
 msgid "Turn this off only after the temple trust has approved the site and live payments are set up."
 msgstr ""
 
@@ -415,12 +439,12 @@ msgid "Pooja"
 msgstr ""
 
 #: includes/seva/admin-reports.php:127
-#: includes/seva/cart.php:161
+#: includes/seva/cart.php:204
 msgid "Name(s)"
 msgstr ""
 
 #: includes/seva/admin-reports.php:128
-#: includes/seva/cart.php:162
+#: includes/seva/cart.php:205
 msgid "Gotra"
 msgstr ""
 
@@ -429,7 +453,7 @@ msgid "Occasion"
 msgstr ""
 
 #: includes/seva/admin-reports.php:130
-#: includes/seva/cart.php:164
+#: includes/seva/cart.php:207
 msgid "Attendance"
 msgstr ""
 
@@ -485,7 +509,7 @@ msgid "Contact"
 msgstr ""
 
 #: includes/seva/admin-reports.php:283
-#: includes/seva/cart.php:153
+#: includes/seva/cart.php:196
 #: includes/seva/forms.php:93
 msgid "Purpose"
 msgstr ""
@@ -568,52 +592,52 @@ msgstr ""
 msgid "Sorry, %1$s is fully booked on %2$s. Please choose another date."
 msgstr ""
 
-#: includes/seva/cart.php:154
+#: includes/seva/cart.php:197
 msgid "In the name of"
 msgstr ""
 
-#: includes/seva/cart.php:160
+#: includes/seva/cart.php:203
 msgid "Pooja date"
 msgstr ""
 
-#: includes/seva/cart.php:163
+#: includes/seva/cart.php:206
 msgid "Sankalp"
 msgstr ""
 
-#: includes/seva/cart.php:227
+#: includes/seva/cart.php:270
 msgid "First name"
 msgstr ""
 
-#: includes/seva/cart.php:228
+#: includes/seva/cart.php:271
 msgid "Surname"
 msgstr ""
 
-#: includes/seva/cart.php:231
+#: includes/seva/cart.php:274
 msgid "Mobile number"
 msgstr ""
 
-#: includes/seva/cart.php:235
+#: includes/seva/cart.php:278
 msgid "Email (for your receipt)"
 msgstr ""
 
-#: includes/seva/cart.php:240
+#: includes/seva/cart.php:283
 msgid "Town / village"
 msgstr ""
 
-#: includes/seva/cart.php:244
+#: includes/seva/cart.php:287
 msgid "Message for the temple office (optional)"
 msgstr ""
 
-#: includes/seva/cart.php:265
+#: includes/seva/cart.php:308
 msgid "Almost done. Enter your details below and complete the payment."
 msgstr ""
 
-#: includes/seva/cart.php:275
+#: includes/seva/cart.php:318
 msgid "Back to seva"
 msgstr ""
 
 #. translators: %s: receipt (order) number
-#: includes/seva/cart.php:289
+#: includes/seva/cart.php:332
 #, php-format
 msgid "Thank you. Your offering has been received. Your receipt number is %s; please keep it for your records."
 msgstr ""

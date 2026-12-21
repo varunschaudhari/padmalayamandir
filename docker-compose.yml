@@ -79,6 +79,7 @@ services:
       - ./wp-content/themes/padmalaya:/var/www/html/wp-content/themes/padmalaya
       - ./wp-content/plugins/padmalaya-core:/var/www/html/wp-content/plugins/padmalaya-core
       - ./scripts:/scripts:ro
+      - ./dist:/dist   # deployment bundles (scripts/package.sh)
       - ./docker/php.ini:/usr/local/etc/php/conf.d/zz-padmalaya.ini:ro
 
 volumes:
