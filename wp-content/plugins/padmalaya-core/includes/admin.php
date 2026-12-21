@@ -78,6 +78,21 @@ function pdm_render_settings_page(): void {
 					<th scope="row"><label for="pdm_note"><?php esc_html_e( 'Note for devotees', 'padmalaya-core' ); ?></label></th>
 					<td><input type="text" class="large-text" id="pdm_note" name="pdm_timings[note]" value="<?php echo esc_attr( $t['note'] ); ?>" placeholder="<?php esc_attr_e( 'e.g. Timings are extended on Sankashti and festival days.', 'padmalaya-core' ); ?>"></td>
 				</tr>
+				<?php $live = pdm_get_live(); ?>
+				<tr>
+					<th scope="row"><label for="pdm_live_channel"><?php esc_html_e( 'Live darshan: YouTube channel ID', 'padmalaya-core' ); ?></label></th>
+					<td>
+						<input type="text" class="regular-text code" id="pdm_live_channel" name="pdm_live[channel]" value="<?php echo esc_attr( $live['channel'] ); ?>" placeholder="UCxxxxxxxxxxxxxxxxxxxxxx">
+						<p class="description"><?php esc_html_e( 'Starts with UC. Signed in to the temple\'s channel, find it at youtube.com/account_advanced. The Live Darshan page then shows whatever the channel is streaming.', 'padmalaya-core' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="pdm_live_video"><?php esc_html_e( 'Live darshan: specific video (optional)', 'padmalaya-core' ); ?></label></th>
+					<td>
+						<input type="url" class="regular-text" id="pdm_live_video" name="pdm_live[video]" value="<?php echo $live['video'] ? esc_attr( 'https://www.youtube.com/watch?v=' . $live['video'] ) : ''; ?>" placeholder="https://www.youtube.com/live/…">
+						<p class="description"><?php esc_html_e( 'Paste a link to show one stream or recording instead, for example a scheduled festival stream. Leave empty to follow the channel.', 'padmalaya-core' ); ?></p>
+					</td>
+				</tr>
 				<tr>
 					<th scope="row"><?php esc_html_e( 'Demo mode', 'padmalaya-core' ); ?></th>
 					<td>

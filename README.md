@@ -24,6 +24,7 @@ Running `setup.sh` again is safe. It re-applies settings and seed data, but neve
 | `scripts/setup.sh`, `provision.sh`, `seed.php` | Local install and seeding. |
 | `scripts/data/festivals.json` | The 2026–27 Sankashti and festival calendar, with Jalgaon moonrise times. |
 | `scripts/data/seva.json` | Example poojas: names, prices, days, daily limits. |
+| `scripts/data/pages/*.html` | Starting content (block markup) for the History, Plan Your Visit and Live Darshan pages. Seeded once; after that, staff edit the pages in WordPress. |
 | `scripts/data/translations-mr.json` | Marathi for database content, seeded into TranslatePress. |
 | `scripts/i18n.sh` | Rebuilds the `.pot`, `.po`, `.mo` and `.l10n.php` translation files after string changes. |
 | `wp-content/themes/padmalaya/assets/images/photos/` | Temple photos and `CREDITS.md` (source, author, licence for each). `setup.sh` also imports them into the Media Library and the Gallery page. |
@@ -71,6 +72,25 @@ These use WooCommerce with the official Razorpay plugin. `setup.sh` installs bot
 | `padmalaya/donate-form` | `[padmalaya_donate_form]` | The donation form |
 | `padmalaya/pooja-list` | `[padmalaya_pooja_list]` | All bookable poojas with their booking forms |
 
+## Inner pages
+
+| Page | What's on it |
+|---|---|
+| **History** (`/history/`) | The name, the two swayambhu idols, three legends (Sahasrarjuna, Shesha, Bhima and Bakasura), the restoration by Govind Maharaj, the great bell, and festivals. Ends with a note that the trust will review it. |
+| **Plan Your Visit** (`/visit/`) | Darshan timings (live from the settings), how to get here with the map, when to visit, what to see, temple etiquette, where to stay, and a short FAQ. |
+| **Live Darshan** (`/live-darshan/`) | The YouTube player, the daily aarti times, and the next Sankashti and festival dates. |
+
+All three are ordinary pages made of blocks, so staff can edit them in WordPress. Running `setup.sh` again only replaces a page's content if nobody has edited that page since it was seeded.
+
+**Sources and wording.** The History text follows the research done for this site: mainly the Jalgaon district administration's page and press features. Legends are presented as tradition, and uncertain details are worded cautiously ("said to", "according to"). The "2½ Ganesh peeth" claim is left out because sources disagree. Erandol's "Pandav Wada" is not mentioned because it is the subject of a court case.
+
+### Live darshan
+
+- **Until the temple has a YouTube channel,** the player shows a "coming soon" panel with the next Sankashti date.
+- **To switch it on,** enter the channel ID under **Padmalaya → Darshan Timings**. The ID starts with `UC`; signed in to the temple's channel, it's at youtube.com/account_advanced. You can also paste the channel URL.
+- **What it plays:** whatever the channel is streaming live. To show one particular stream or recording instead, paste its link in the "specific video" field.
+- **Loading:** YouTube loads only when the visitor taps **Watch live darshan**, which saves mobile data.
+
 ## Marathi and English
 
 English is at `/` and Marathi at `/mr/` (for example http://localhost:8080/mr/donate/). The **English | मराठी** switch in the top bar keeps the visitor on the same page. TranslatePress (free) handles the switching, and `setup.sh` installs and configures it.
@@ -92,7 +112,7 @@ Notes:
 
 | Where | What | Who |
 |---|---|---|
-| Padmalaya → Darshan Timings | Opening hours, aartis, a note for devotees, demo mode switch | Editor, Administrator |
+| Padmalaya → Darshan Timings | Opening hours, aartis, a note for devotees, the live darshan YouTube channel, demo mode switch | Editor, Administrator |
 | Padmalaya → Festivals | One entry per Sankashti or utsav: date, type, moonrise. A Sankashti on a Tuesday is marked Angarki automatically. | Editor, Administrator |
 | Padmalaya → Pooja Bookings | The day's list for the priests: the next 7 days at a glance, *Mark done*, print, CSV | Pooja Desk, Accountant, Administrator |
 | Padmalaya → Donations | By date range, totals by purpose, CSV for the accounts | Accountant, Administrator |
@@ -107,6 +127,8 @@ Staff roles are created by the plugin. **Temple Accountant** and **Pooja Desk** 
 
 - [ ] The trust reviews the history text in `patterns/about.php` and `patterns/hero.php`. It is drawn from jalgaon.gov.in and press features.
 - [ ] The trust confirms darshan and aarti timings. Only the 7:30 PM closing time is sourced; the rest are placeholders.
+- [ ] The trust reviews the History and Plan Your Visit pages: legends, restoration details, the bell, temple etiquette, and the distances and travel times.
+- [ ] The trust sets up a YouTube channel for live darshan and enters its ID under **Padmalaya → Darshan Timings**.
 - [ ] The trust confirms which panchang it follows. For 24 Feb 2027, most Marathi panchangs give Wednesday the 24th; some give Tuesday the 23rd, which would make it an Angarki.
 - [ ] Add the trust's own photos (idols, lotus pond, bell, festivals). The two photos in use are openly licensed shots of the shikhara from Wikimedia Commons; see `assets/images/photos/CREDITS.md`. CC BY-SA requires the on-image credits, so keep them for as long as these photos are used.
 - [ ] Get the trust's registered name, registration number, contact details and 80G status.

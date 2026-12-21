@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T18:14:25+00:00\n"
+"POT-Creation-Date: 2026-12-21T18:39:31+00:00\n"
 "Project-Id-Version: Padmalaya 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/padmalaya\n"
 "X-Domain: padmalaya\n"
@@ -194,7 +194,7 @@ msgid "Visit"
 msgstr ""
 
 #: patterns/footer.php:49
-#: patterns/visit.php:18
+#: patterns/reach.php:13
 msgid "Padmalaya (Mukhpat), Taluka Erandol"
 msgstr ""
 
@@ -203,7 +203,7 @@ msgid "District Jalgaon, Maharashtra 425109"
 msgstr ""
 
 #: patterns/footer.php:53
-#: patterns/visit.php:48
+#: patterns/visit.php:26
 msgid "Get directions"
 msgstr ""
 
@@ -256,6 +256,64 @@ msgstr ""
 
 #: patterns/hero.php:43
 msgid "Watch live darshan"
+msgstr ""
+
+#: patterns/map.php:3
+msgctxt "Pattern title"
+msgid "Temple map (loads on tap)"
+msgstr ""
+
+#: patterns/map.php:15
+msgid "Map showing Padmalaya Ganesh Temple near Erandol"
+msgstr ""
+
+#: patterns/map.php:18
+msgid "Shri Kshetra Padmalaya"
+msgstr ""
+
+#: patterns/map.php:19
+msgid "Mukhpat, Taluka Erandol, District Jalgaon"
+msgstr ""
+
+#: patterns/map.php:21
+msgid "Show map"
+msgstr ""
+
+#: patterns/map.php:22
+msgid "Open in Google Maps"
+msgstr ""
+
+#: patterns/reach.php:3
+msgctxt "Pattern title"
+msgid "How to reach Padmalaya (list)"
+msgstr ""
+
+#: patterns/reach.php:13
+msgid "District Jalgaon, Maharashtra 425109. The temple stands on a hilltop."
+msgstr ""
+
+#: patterns/reach.php:14
+msgid "By road"
+msgstr ""
+
+#: patterns/reach.php:14
+msgid "11 km from Erandol on NH-53, about 32 km from Jalgaon. Buses run from Jalgaon, Erandol and Parola."
+msgstr ""
+
+#: patterns/reach.php:15
+msgid "By rail"
+msgstr ""
+
+#: patterns/reach.php:15
+msgid "Jalgaon Junction is 33 km away. Mhasavad station is closer (about 7 km), but fewer trains stop there."
+msgstr ""
+
+#: patterns/reach.php:16
+msgid "By air"
+msgstr ""
+
+#: patterns/reach.php:16
+msgid "Jalgaon airport is about 38 km away."
 msgstr ""
 
 #: patterns/seva.php:3
@@ -313,58 +371,10 @@ msgctxt "Pattern title"
 msgid "Plan your visit"
 msgstr ""
 
-#: patterns/visit.php:18
-msgid "District Jalgaon, Maharashtra 425109. The temple stands on a hilltop."
-msgstr ""
-
-#: patterns/visit.php:19
-msgid "By road"
-msgstr ""
-
-#: patterns/visit.php:19
-msgid "11 km from Erandol on NH-53, about 32 km from Jalgaon. Buses run from Jalgaon, Erandol and Parola."
-msgstr ""
-
-#: patterns/visit.php:20
-msgid "By rail"
-msgstr ""
-
-#: patterns/visit.php:20
-msgid "Jalgaon Junction is 33 km away. Mhasavad station is closer (about 7 km), but fewer trains stop there."
-msgstr ""
-
 #: patterns/visit.php:21
-msgid "By air"
-msgstr ""
-
-#: patterns/visit.php:21
-msgid "Jalgaon airport is about 38 km away."
-msgstr ""
-
-#: patterns/visit.php:37
 msgid "Getting to Padmalaya"
 msgstr ""
 
-#: patterns/visit.php:52
+#: patterns/visit.php:30
 msgid "Visitor guide"
-msgstr ""
-
-#: patterns/visit.php:61
-msgid "Map showing Padmalaya Ganesh Temple near Erandol"
-msgstr ""
-
-#: patterns/visit.php:64
-msgid "Shri Kshetra Padmalaya"
-msgstr ""
-
-#: patterns/visit.php:65
-msgid "Mukhpat, Taluka Erandol, District Jalgaon"
-msgstr ""
-
-#: patterns/visit.php:67
-msgid "Show map"
-msgstr ""
-
-#: patterns/visit.php:68
-msgid "Open in Google Maps"
 msgstr ""

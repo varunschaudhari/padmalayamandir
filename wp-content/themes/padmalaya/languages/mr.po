@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T18:14:27+00:00\n"
+"PO-Revision-Date: 2026-12-21T18:39:32+00:00\n"
 "POT-Creation-Date: 2026-12-21T18:05:23+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Padmalaya\n"
@@ -193,7 +193,7 @@ msgid "Visit"
 msgstr "भेट"
 
 #: patterns/footer.php:49
-#: patterns/visit.php:18
+#: patterns/reach.php:13
 msgid "Padmalaya (Mukhpat), Taluka Erandol"
 msgstr "पद्मालय, ता. एरंडोल"
 
@@ -202,7 +202,7 @@ msgid "District Jalgaon, Maharashtra 425109"
 msgstr "जि. जळगाव, महाराष्ट्र 425109"
 
 #: patterns/footer.php:53
-#: patterns/visit.php:48
+#: patterns/visit.php:26
 msgid "Get directions"
 msgstr "मार्ग पहा"
 
@@ -256,6 +256,64 @@ msgstr "कमळांचे निवासस्थान. एरंडोल
 #: patterns/hero.php:43
 msgid "Watch live darshan"
 msgstr "थेट दर्शन पहा"
+
+#: patterns/map.php:3
+msgctxt "Pattern title"
+msgid "Temple map (loads on tap)"
+msgstr ""
+
+#: patterns/map.php:15
+msgid "Map showing Padmalaya Ganesh Temple near Erandol"
+msgstr "एरंडोलजवळील पद्मालय गणेश मंदिराचा नकाशा"
+
+#: patterns/map.php:18
+msgid "Shri Kshetra Padmalaya"
+msgstr "श्री क्षेत्र पद्मालय"
+
+#: patterns/map.php:19
+msgid "Mukhpat, Taluka Erandol, District Jalgaon"
+msgstr "ता. एरंडोल, जि. जळगाव"
+
+#: patterns/map.php:21
+msgid "Show map"
+msgstr "नकाशा दाखवा"
+
+#: patterns/map.php:22
+msgid "Open in Google Maps"
+msgstr "Google Maps मध्ये उघडा"
+
+#: patterns/reach.php:3
+msgctxt "Pattern title"
+msgid "How to reach Padmalaya (list)"
+msgstr ""
+
+#: patterns/reach.php:13
+msgid "District Jalgaon, Maharashtra 425109. The temple stands on a hilltop."
+msgstr "जि. जळगाव, महाराष्ट्र 425109. मंदिर टेकडीवर आहे."
+
+#: patterns/reach.php:14
+msgid "By road"
+msgstr "रस्त्याने"
+
+#: patterns/reach.php:14
+msgid "11 km from Erandol on NH-53, about 32 km from Jalgaon. Buses run from Jalgaon, Erandol and Parola."
+msgstr "राष्ट्रीय महामार्ग 53 वरील एरंडोलपासून 11 किमी, जळगावपासून सुमारे 32 किमी. जळगाव, एरंडोल आणि पारोळा येथून बसेस आहेत."
+
+#: patterns/reach.php:15
+msgid "By rail"
+msgstr "रेल्वेने"
+
+#: patterns/reach.php:15
+msgid "Jalgaon Junction is 33 km away. Mhasavad station is closer (about 7 km), but fewer trains stop there."
+msgstr "जळगाव जंक्शन 33 किमी अंतरावर आहे. म्हसावद स्थानक जवळ आहे (सुमारे 7 किमी), पण तिथे कमी गाड्या थांबतात."
+
+#: patterns/reach.php:16
+msgid "By air"
+msgstr "विमानाने"
+
+#: patterns/reach.php:16
+msgid "Jalgaon airport is about 38 km away."
+msgstr "जळगाव विमानतळ सुमारे 38 किमी अंतरावर आहे."
 
 #: patterns/seva.php:3
 msgctxt "Pattern title"
@@ -312,58 +370,10 @@ msgctxt "Pattern title"
 msgid "Plan your visit"
 msgstr "भेटीचे नियोजन"
 
-#: patterns/visit.php:18
-msgid "District Jalgaon, Maharashtra 425109. The temple stands on a hilltop."
-msgstr "जि. जळगाव, महाराष्ट्र 425109. मंदिर टेकडीवर आहे."
-
-#: patterns/visit.php:19
-msgid "By road"
-msgstr "रस्त्याने"
-
-#: patterns/visit.php:19
-msgid "11 km from Erandol on NH-53, about 32 km from Jalgaon. Buses run from Jalgaon, Erandol and Parola."
-msgstr "राष्ट्रीय महामार्ग 53 वरील एरंडोलपासून 11 किमी, जळगावपासून सुमारे 32 किमी. जळगाव, एरंडोल आणि पारोळा येथून बसेस आहेत."
-
-#: patterns/visit.php:20
-msgid "By rail"
-msgstr "रेल्वेने"
-
-#: patterns/visit.php:20
-msgid "Jalgaon Junction is 33 km away. Mhasavad station is closer (about 7 km), but fewer trains stop there."
-msgstr "जळगाव जंक्शन 33 किमी अंतरावर आहे. म्हसावद स्थानक जवळ आहे (सुमारे 7 किमी), पण तिथे कमी गाड्या थांबतात."
-
 #: patterns/visit.php:21
-msgid "By air"
-msgstr "विमानाने"
-
-#: patterns/visit.php:21
-msgid "Jalgaon airport is about 38 km away."
-msgstr "जळगाव विमानतळ सुमारे 38 किमी अंतरावर आहे."
-
-#: patterns/visit.php:37
 msgid "Getting to Padmalaya"
 msgstr "पद्मालयला कसे पोहोचाल"
 
-#: patterns/visit.php:52
+#: patterns/visit.php:30
 msgid "Visitor guide"
 msgstr "भाविकांसाठी माहिती"
-
-#: patterns/visit.php:61
-msgid "Map showing Padmalaya Ganesh Temple near Erandol"
-msgstr "एरंडोलजवळील पद्मालय गणेश मंदिराचा नकाशा"
-
-#: patterns/visit.php:64
-msgid "Shri Kshetra Padmalaya"
-msgstr "श्री क्षेत्र पद्मालय"
-
-#: patterns/visit.php:65
-msgid "Mukhpat, Taluka Erandol, District Jalgaon"
-msgstr "ता. एरंडोल, जि. जळगाव"
-
-#: patterns/visit.php:67
-msgid "Show map"
-msgstr "नकाशा दाखवा"
-
-#: patterns/visit.php:68
-msgid "Open in Google Maps"
-msgstr "Google Maps मध्ये उघडा"

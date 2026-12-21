@@ -84,6 +84,31 @@ function padmalaya_photo_credit( string $key ): string {
 	);
 }
 
+/** The temple's location (Plus Code 7JGQV99W+R6V) and the map links built from it. */
+function padmalaya_location(): array {
+	$latlng = '20.86961,75.39555';
+	return array(
+		'latlng'     => $latlng,
+		'directions' => 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( $latlng ),
+		'embed'      => 'https://maps.google.com/maps?q=' . rawurlencode( $latlng ) . '&z=12&output=embed',
+	);
+}
+
+/** Line icons used in patterns (24×24, drawn with currentColor). */
+function padmalaya_icon( string $name, int $size = 22 ): string {
+	$paths = array(
+		'pin'  => '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>',
+		'car'  => '<path d="M5 16.5V12l1.8-4.6A2 2 0 0 1 8.7 6h6.6a2 2 0 0 1 1.9 1.4L19 12v4.5"/><path d="M3.5 12h17v4.5h-17z"/><circle cx="7.5" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/>',
+		'rail' => '<rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 11h12"/><path d="m8 20 2-3.5M16 20l-2-3.5"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/>',
+		'air'  => '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"/>',
+	);
+	return sprintf(
+		'<svg viewBox="0 0 24 24" width="%1$d" height="%1$d" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%2$s</svg>',
+		$size,
+		$paths[ $name ] ?? ''
+	);
+}
+
 /** Theme image URL helper for patterns. */
 function padmalaya_image( string $file ): string {
 	return esc_url( get_theme_file_uri( 'assets/images/' . $file ) );

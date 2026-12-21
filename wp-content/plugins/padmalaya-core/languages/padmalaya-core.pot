@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T18:14:26+00:00\n"
+"POT-Creation-Date: 2026-12-21T18:39:31+00:00\n"
 "Project-Id-Version: Padmalaya Core 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/padmalaya-core\n"
 "X-Domain: padmalaya-core\n"
@@ -83,15 +83,31 @@ msgstr ""
 msgid "e.g. Timings are extended on Sankashti and festival days."
 msgstr ""
 
-#: includes/admin.php:82
+#: includes/admin.php:83
+msgid "Live darshan: YouTube channel ID"
+msgstr ""
+
+#: includes/admin.php:86
+msgid "Starts with UC. Signed in to the temple's channel, find it at youtube.com/account_advanced. The Live Darshan page then shows whatever the channel is streaming."
+msgstr ""
+
+#: includes/admin.php:90
+msgid "Live darshan: specific video (optional)"
+msgstr ""
+
+#: includes/admin.php:93
+msgid "Paste a link to show one stream or recording instead, for example a scheduled festival stream. Leave empty to follow the channel."
+msgstr ""
+
+#: includes/admin.php:97
 msgid "Demo mode"
 msgstr ""
 
-#: includes/admin.php:84
+#: includes/admin.php:99
 msgid "Show the \"demo website\" banner and keep search engines out"
 msgstr ""
 
-#: includes/admin.php:85
+#: includes/admin.php:100
 msgid "Turn this off only after the temple trust has approved the site and live payments are set up."
 msgstr ""
 
@@ -120,34 +136,42 @@ msgid "Full darshan hours and daily aarti table."
 msgstr ""
 
 #: includes/blocks.php:63
-msgid "Language switch"
+msgid "Live darshan player"
 msgstr ""
 
 #: includes/blocks.php:64
-msgid "English | मराठी links for the current page (needs TranslatePress)."
+msgid "The temple's YouTube live stream (set it under Padmalaya → Darshan Timings)."
 msgstr ""
 
 #: includes/blocks.php:75
-msgid "Donation form"
+msgid "Language switch"
 msgstr ""
 
 #: includes/blocks.php:76
-msgid "Amount, purpose and continue to payment (needs WooCommerce)."
+msgid "English | मराठी links for the current page (needs TranslatePress)."
 msgstr ""
 
 #: includes/blocks.php:87
-msgid "Pooja booking list"
+msgid "Donation form"
 msgstr ""
 
 #: includes/blocks.php:88
+msgid "Amount, purpose and continue to payment (needs WooCommerce)."
+msgstr ""
+
+#: includes/blocks.php:99
+msgid "Pooja booking list"
+msgstr ""
+
+#: includes/blocks.php:100
 msgid "All bookable poojas with their booking forms (needs WooCommerce)."
 msgstr ""
 
-#: includes/blocks.php:96
+#: includes/blocks.php:108
 msgid "Upcoming festivals"
 msgstr ""
 
-#: includes/blocks.php:97
+#: includes/blocks.php:109
 msgid "Upcoming festivals and Sankashti dates from the calendar."
 msgstr ""
 
@@ -245,6 +269,42 @@ msgstr ""
 
 #: includes/festivals.php:252
 msgid "Angarki Chaturthi: a Sankashti that falls on a Tuesday, especially auspicious for Ganesh devotees."
+msgstr ""
+
+#: includes/live.php:75
+msgid "More videos on YouTube"
+msgstr ""
+
+#: includes/live.php:82
+msgid "Live darshan from Shri Kshetra Padmalaya"
+msgstr ""
+
+#: includes/live.php:84
+msgid "Watch live darshan"
+msgstr ""
+
+#: includes/live.php:85
+msgid "Opens the YouTube player. Streaming video uses mobile data."
+msgstr ""
+
+#. translators: 1: date, 2: moonrise time
+#: includes/live.php:97
+#, php-format
+msgid "Next Sankashti: %1$s, moonrise %2$s"
+msgstr ""
+
+#. translators: %s: date
+#: includes/live.php:100
+#, php-format
+msgid "Next Sankashti: %s"
+msgstr ""
+
+#: includes/live.php:107
+msgid "Live darshan is coming soon"
+msgstr ""
+
+#: includes/live.php:108
+msgid "Once the temple's live stream is set up, you will be able to watch the aarti here on Sankashti and festival days."
 msgstr ""
 
 #: includes/seva/admin-reports.php:14

@@ -12,6 +12,58 @@ global $wpdb;
 
 $p =static fn( string $text ) => "<!-- wp:paragraph -->\n<p>{$text}</p>\n<!-- /wp:paragraph -->";
 
+/* ---------- Photos: Media Library (used by pages below and the Gallery) ---------- */
+
+require_once ABSPATH . 'wp-admin/includes/image.php';
+require_once ABSPATH . 'wp-admin/includes/file.php';
+require_once ABSPATH . 'wp-admin/includes/media.php';
+
+// Openly licensed photos shipped with the theme (see assets/images/photos/CREDITS.md).
+$photo_credit = 'Photo: Wind Hashira, CC BY-SA 4.0 (Wikimedia Commons)';
+$photos       = array(
+	'shikhara'        => array( 'padmalaya-shikhara.jpg', 'The shikhara of Shri Kshetra Padmalaya', 'The stone shikhara of the Padmalaya temple against a cloudy sky' ),
+	'shikhara-detail' => array( 'padmalaya-shikhara-detail.jpg', 'Carved figures below the spire', 'Carved figures and the cornice below the brick spire of the Padmalaya temple' ),
+);
+$photo_ids    = array();
+foreach ( $photos as $key => [ $file, $title, $alt ] ) {
+	$found = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'meta_key' => '_pdm_photo', 'meta_value' => $key, 'fields' => 'ids', 'numberposts' => 1 ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	if ( $found ) {
+		$photo_ids[ $key ] = $found[0];
+		continue;
+	}
+	$tmp = wp_tempnam( $file );
+	copy( get_theme_file_path( 'assets/images/photos/' . $file ), $tmp );
+	$id = media_handle_sideload( array( 'name' => $file, 'tmp_name' => $tmp ), 0, $title, array( 'post_excerpt' => $photo_credit ) );
+	if ( is_wp_error( $id ) ) {
+		WP_CLI::warning( "Could not import {$file}: " . $id->get_error_message() );
+		continue;
+	}
+	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+	update_post_meta( $id, '_pdm_photo', $key );
+	$photo_ids[ $key ] = $id;
+	WP_CLI::log( "Imported photo into the Media Library: {$file}" );
+}
+
+
+// Rich pages: block markup in scripts/data/pages/<slug>.html.
+// {{photo:KEY:id|url|alt|caption}} tokens are filled from the photos imported above.
+$page_file = static function ( string $slug ) use ( $photo_ids ): string {
+	$html = (string) file_get_contents( __DIR__ . "/data/pages/{$slug}.html" );
+	return preg_replace_callback(
+		'/\{\{photo:([\w-]+):(id|url|alt|caption)\}\}/',
+		static function ( $m ) use ( $photo_ids ) {
+			$id = $photo_ids[ $m[1] ] ?? 0;
+			return match ( $m[2] ) {
+				'id'      => (string) $id,
+				'url'     => esc_url( (string) wp_get_attachment_image_url( $id, 'full' ) ),
+				'alt'     => esc_attr( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) ),
+				'caption' => esc_html( (string) wp_get_attachment_caption( $id ) ),
+			};
+		},
+		$html
+	);
+};
+
 $pages = array(
 	'home'         => array( 'Home', '' ),
 	'news'         => array( 'News', '' ),
@@ -20,7 +72,7 @@ $pages = array(
 		$p( 'Darshan and aarti timings at Shri Kshetra Padmalaya. Timings may be extended on Sankashti Chaturthi and festival days.' )
 			. "\n\n<!-- wp:padmalaya/timings /-->",
 	),
-	'history'      => array( 'History', $p( 'The full history of the kshetra will be published here after review by the temple trust.' ) ),
+	'history'      => array( 'History', $page_file( 'history' ) ),
 	'festivals'    => array(
 		'Festival Calendar',
 		$p( 'Upcoming Sankashti Chaturthi dates and festivals at Padmalaya. Angarki Chaturthi (a Sankashti on a Tuesday) is highlighted.' )
@@ -46,9 +98,9 @@ $pages = array(
 		$p( 'Book a pooja at Shri Kshetra Padmalaya for a date of your choice. The priests perform it in the name(s) you give, whether or not you can attend.' )
 			. "\n\n<!-- wp:padmalaya/pooja-list /-->",
 	),
-	'live-darshan' => array( 'Live Darshan', $p( 'Live darshan of the aarti will be streamed here on Sankashti and festival days.' ) ),
-	'gallery'      => array( 'Gallery', $p( 'Photographs of the temple, the lotus pond and festivals will appear here.' ) ),
-	'visit'        => array( 'Plan Your Visit', $p( 'How to reach Padmalaya, darshan timings, and what to know before you visit.' ) ),
+	'live-darshan' => array( 'Live Darshan', $page_file( 'live-darshan' ) ),
+	'gallery'      => array( 'Gallery', '' ), // Filled by the Gallery step below.
+	'visit'        => array( 'Plan Your Visit', $page_file( 'visit' ) ),
 );
 
 $ids = array();
@@ -60,6 +112,7 @@ foreach ( $pages as $slug => [ $title, $content ] ) {
 		if ( $content && $existing->post_content !== $content && $existing->post_modified_gmt === $existing->post_date_gmt ) {
 			wp_update_post( array( 'ID' => $existing->ID, 'post_content' => $content ) );
 			$wpdb->update( $wpdb->posts, array( 'post_modified_gmt' => $existing->post_date_gmt, 'post_modified' => $existing->post_date ), array( 'ID' => $existing->ID ) );
+			clean_post_cache( $existing->ID ); // Keep "never edited" detectable on the next run.
 			WP_CLI::log( "Updated placeholder content on /{$slug}/" );
 		}
 		continue;
@@ -124,37 +177,7 @@ if ( is_readable( $file ) ) {
 	WP_CLI::log( 'Festival calendar: ' . count( (array) $rows ) . ' entries.' );
 }
 
-/* ---------- Photos: Media Library + Gallery page ---------- */
-
-require_once ABSPATH . 'wp-admin/includes/image.php';
-require_once ABSPATH . 'wp-admin/includes/file.php';
-require_once ABSPATH . 'wp-admin/includes/media.php';
-
-// Openly licensed photos shipped with the theme (see assets/images/photos/CREDITS.md).
-$photo_credit = 'Photo: Wind Hashira, CC BY-SA 4.0 (Wikimedia Commons)';
-$photos       = array(
-	'shikhara'        => array( 'padmalaya-shikhara.jpg', 'The shikhara of Shri Kshetra Padmalaya', 'The stone shikhara of the Padmalaya temple against a cloudy sky' ),
-	'shikhara-detail' => array( 'padmalaya-shikhara-detail.jpg', 'Carved figures below the spire', 'Carved figures and the cornice below the brick spire of the Padmalaya temple' ),
-);
-$photo_ids    = array();
-foreach ( $photos as $key => [ $file, $title, $alt ] ) {
-	$found = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'meta_key' => '_pdm_photo', 'meta_value' => $key, 'fields' => 'ids', 'numberposts' => 1 ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
-	if ( $found ) {
-		$photo_ids[ $key ] = $found[0];
-		continue;
-	}
-	$tmp = wp_tempnam( $file );
-	copy( get_theme_file_path( 'assets/images/photos/' . $file ), $tmp );
-	$id = media_handle_sideload( array( 'name' => $file, 'tmp_name' => $tmp ), 0, $title, array( 'post_excerpt' => $photo_credit ) );
-	if ( is_wp_error( $id ) ) {
-		WP_CLI::warning( "Could not import {$file}: " . $id->get_error_message() );
-		continue;
-	}
-	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
-	update_post_meta( $id, '_pdm_photo', $key );
-	$photo_ids[ $key ] = $id;
-	WP_CLI::log( "Imported photo into the Media Library: {$file}" );
-}
+/* ---------- Gallery page: the imported photos + credits ---------- */
 
 $gallery = get_page_by_path( 'gallery', OBJECT, 'page' );
 if ( $gallery && $photo_ids && ! str_contains( $gallery->post_content, 'wp:gallery' ) && $gallery->post_modified_gmt === $gallery->post_date_gmt ) {
@@ -176,6 +199,7 @@ if ( $gallery && $photo_ids && ! str_contains( $gallery->post_content, 'wp:galle
 		. $p( 'Do you have photographs of Padmalaya that you would be happy to share? Please contact the temple office.' );
 	wp_update_post( array( 'ID' => $gallery->ID, 'post_content' => $content ) );
 	$wpdb->update( $wpdb->posts, array( 'post_modified_gmt' => $gallery->post_date_gmt, 'post_modified' => $gallery->post_date ), array( 'ID' => $gallery->ID ) );
+	clean_post_cache( $gallery->ID );
 	WP_CLI::log( 'Gallery page: added the photos and credits.' );
 }
 

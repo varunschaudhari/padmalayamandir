@@ -56,6 +56,38 @@ add_filter(
 	4
 );
 
+/* ---------- Image alt text in Marathi ---------- */
+
+/**
+ * TranslatePress (free) translates page text but not image alt text, so on
+ * Marathi pages look each content image's alt up in its dictionary. The
+ * Marathi is entered like any other string (seeded from translations-mr.json).
+ */
+function pdm_dictionary_mr( string $english ): string {
+	static $cache = array();
+	if ( isset( $cache[ $english ] ) || ! class_exists( 'TRP_Translate_Press' ) ) {
+		return $cache[ $english ] ?? $english;
+	}
+	$found = TRP_Translate_Press::get_trp_instance()->get_component( 'query' )->get_existing_translations( array( $english ), 'mr' );
+	$mr    = $found[ $english ]->translated ?? '';
+	return $cache[ $english ] = ( '' !== $mr ? $mr : $english );
+}
+
+add_filter(
+	'wp_content_img_tag',
+	static function ( $tag ) {
+		if ( ! pdm_is_marathi() ) {
+			return $tag;
+		}
+		return preg_replace_callback(
+			'/\balt="([^"]+)"/',
+			static fn( $m ) => 'alt="' . esc_attr( pdm_dictionary_mr( html_entity_decode( $m[1], ENT_QUOTES, 'UTF-8' ) ) ) . '"',
+			$tag,
+			1
+		);
+	}
+);
+
 /* ---------- Language switch ---------- */
 
 function pdm_render_language_switch(): string {

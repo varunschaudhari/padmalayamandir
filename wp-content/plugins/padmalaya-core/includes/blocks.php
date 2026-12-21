@@ -55,6 +55,18 @@ add_action(
 			)
 		);
 		register_block_type(
+			'padmalaya/live-darshan',
+			array_merge(
+				$common,
+				array(
+					'icon'            => 'video-alt3',
+					'title'           => __( 'Live darshan player', 'padmalaya-core' ),
+					'description'     => __( 'The temple\'s YouTube live stream (set it under Padmalaya → Darshan Timings).', 'padmalaya-core' ),
+					'render_callback' => static fn() => pdm_render_live_darshan(),
+				)
+			)
+		);
+		register_block_type(
 			'padmalaya/language-switch',
 			array_merge(
 				$common,
