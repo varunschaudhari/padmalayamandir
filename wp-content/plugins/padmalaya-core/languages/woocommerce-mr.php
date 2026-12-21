@@ -45,4 +45,6 @@ return array(
 	'Payment method:'                                  => 'पेमेंट पद्धत:',
 	'Subtotal:'                                        => 'उप-एकूण:',
 	'Order details'                                    => 'पावतीचा तपशील',
+	'Note:'                                            => 'टीप:',
+	'Customer note'                                    => 'आपला संदेश',
 );

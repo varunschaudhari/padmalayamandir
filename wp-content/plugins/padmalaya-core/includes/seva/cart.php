@@ -145,12 +145,55 @@ add_action(
 	}
 );
 
+/** Marathi for a stored English string (purpose, seva name) on Marathi pages; unchanged otherwise. */
+function pdm_mr_text( string $text ): string {
+	return ( '' !== $text && pdm_is_marathi() && ! is_admin() && function_exists( 'pdm_dictionary_mr' ) ) ? pdm_dictionary_mr( $text ) : $text;
+}
+
+/** Seva name in the page language: a pooja's own Marathi name, else the dictionary ("Donation" → "देणगी"). */
+function pdm_seva_name( WC_Product $product ): string {
+	return 'pooja' === pdm_product_kind( $product ) ? pdm_pooja_name( $product ) : pdm_mr_text( $product->get_name() );
+}
+
+/*
+ * The checkout review table and the receipt are excluded from TranslatePress
+ * (they hold devotees' details; see includes/i18n.php), so give seva names and
+ * the payment method in Marathi here.
+ */
+add_filter(
+	'woocommerce_cart_item_name',
+	static function ( $name, $cart_item ) {
+		if ( empty( $cart_item['pdm'] ) || ! pdm_is_marathi() || ! ( $cart_item['data'] ?? null ) instanceof WC_Product ) {
+			return $name;
+		}
+		$product = $cart_item['data'];
+		return str_replace( esc_html( $product->get_name() ), esc_html( pdm_seva_name( $product ) ), $name );
+	},
+	10,
+	2
+);
+
+add_filter(
+	'woocommerce_order_item_name',
+	static function ( $name, $item ) {
+		if ( is_admin() || ! pdm_is_marathi() || ! $item instanceof WC_Order_Item_Product || ! $item->get_meta( '_pdm_type' ) ) {
+			return $name;
+		}
+		$product = $item->get_product();
+		return $product ? str_replace( esc_html( $item->get_name() ), esc_html( pdm_seva_name( $product ) ), $name ) : $name;
+	},
+	10,
+	2
+);
+
+add_filter( 'woocommerce_order_get_payment_method_title', static fn( $title ) => pdm_mr_text( (string) $title ) );
+
 /** Readable label → value pairs for a seva line (cart, checkout, order, email). */
 function pdm_seva_display_rows( array $pdm ): array {
 	if ( 'donation' === ( $pdm['type'] ?? '' ) ) {
 		return array_filter(
 			array(
-				__( 'Purpose', 'padmalaya-core' )        => $pdm['purpose'] ?? '',
+				__( 'Purpose', 'padmalaya-core' )        => pdm_mr_text( (string) ( $pdm['purpose'] ?? '' ) ),
 				__( 'In the name of', 'padmalaya-core' ) => $pdm['on_behalf'] ?? '',
 			)
 		);

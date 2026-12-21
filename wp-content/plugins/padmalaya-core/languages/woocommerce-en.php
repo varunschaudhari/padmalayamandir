@@ -17,4 +17,5 @@ return array(
 	'Order received'                 => 'Offering received',
 	'Order #:'                       => 'Receipt no.:',
 	'Order details'                  => 'Receipt details',
+	'Customer note'                  => 'Your message',
 );

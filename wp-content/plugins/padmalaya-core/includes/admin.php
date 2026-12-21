@@ -13,6 +13,22 @@ add_action(
 	'admin_init',
 	static function () {
 		register_setting( 'pdm_settings', 'pdm_timings', array( 'sanitize_callback' => 'pdm_sanitize_timings' ) );
+		// Not stored itself: the sanitizer saves a hash in pdm_preview_hash (or removes it).
+		register_setting(
+			'pdm_settings',
+			'pdm_preview',
+			array(
+				'sanitize_callback' => static function ( $input ) {
+					$input = is_array( $input ) ? $input : array();
+					if ( ! empty( $input['off'] ) ) {
+						delete_option( 'pdm_preview_hash' );
+					} elseif ( '' !== trim( (string) ( $input['new'] ?? '' ) ) ) {
+						update_option( 'pdm_preview_hash', wp_hash_password( trim( (string) $input['new'] ) ), false );
+					}
+					return array();
+				},
+			)
+		);
 		register_setting(
 			'pdm_settings',
 			'pdm_demo_mode',
@@ -91,6 +107,21 @@ function pdm_render_settings_page(): void {
 					<td>
 						<input type="url" class="regular-text" id="pdm_live_video" name="pdm_live[video]" value="<?php echo $live['video'] ? esc_attr( 'https://www.youtube.com/watch?v=' . $live['video'] ) : ''; ?>" placeholder="https://www.youtube.com/live/…">
 						<p class="description"><?php esc_html_e( 'Paste a link to show one stream or recording instead, for example a scheduled festival stream. Leave empty to follow the channel.', 'padmalaya-core' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="pdm_preview_new"><?php esc_html_e( 'Preview password', 'padmalaya-core' ); ?></label></th>
+					<td>
+						<?php if ( pdm_preview_hash() ) : ?>
+							<p><strong><?php esc_html_e( 'On: visitors must enter a password to see the site.', 'padmalaya-core' ); ?></strong></p>
+						<?php else : ?>
+							<p><?php esc_html_e( 'Off: anyone with the address can see the site.', 'padmalaya-core' ); ?></p>
+						<?php endif; ?>
+						<input type="password" class="regular-text" id="pdm_preview_new" name="pdm_preview[new]" value="" autocomplete="new-password" placeholder="<?php esc_attr_e( 'New password', 'padmalaya-core' ); ?>">
+						<?php if ( pdm_preview_hash() ) : ?>
+							<p><label><input type="checkbox" name="pdm_preview[off]" value="1"> <?php esc_html_e( 'Turn the password off (make the site visible to everyone)', 'padmalaya-core' ); ?></label></p>
+						<?php endif; ?>
+						<p class="description"><?php esc_html_e( 'Share this password with the temple trust while the site is a proposal. You stay signed in, so you are never asked for it. Leave the box empty to keep the current password.', 'padmalaya-core' ); ?></p>
 					</td>
 				</tr>
 				<tr>

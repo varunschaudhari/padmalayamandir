@@ -56,6 +56,85 @@ add_filter(
 	4
 );
 
+/* ---------- Keep devotees' details out of TranslatePress ---------- */
+
+/*
+ * The checkout review table and the receipt show devotees' names, gotra,
+ * phone numbers and email addresses. TranslatePress records any text it sees
+ * on Marathi pages as a "string to translate" and keeps it in its tables, so
+ * it must skip these areas. Everything in them is already in the right
+ * language: labels via gettext, seva names and purposes via padmalaya-core
+ * (see includes/seva/cart.php).
+ */
+function pdm_private_selectors(): array {
+	return array(
+		'.woocommerce-checkout-review-order-table',
+		'.woocommerce-billing-fields',
+		'.woocommerce-additional-fields',
+		'.wc-block-order-confirmation-summary',
+		'.wc-block-order-confirmation-totals-wrapper',
+		'.wc-block-order-confirmation-billing-wrapper',
+		'.wc-block-order-confirmation-shipping-wrapper',
+		'.wc-block-order-confirmation-additional-information',
+		'.woocommerce-order-overview',
+		'.woocommerce-order-details',
+		'.woocommerce-customer-details',
+		'.woocommerce-cart-form',
+		// Order emails: TranslatePress runs them through the same translator as pages.
+		'#addresses',
+		'.address',
+		'.email-order-item-meta',
+		'.wc-item-meta',
+		'.email-order-details tfoot',
+		'.order-customer-note',
+		'span.text',
+	);
+}
+
+/**
+ * Remove devotees' details that TranslatePress recorded earlier (before the
+ * exclusions above, or from test orders). Matches exact values taken from the
+ * orders themselves, plus strings that are nothing but an email address.
+ * Used by scripts/package-db.sh; safe to run any time.
+ *
+ * @return int Rows removed.
+ */
+function pdm_purge_personal_strings(): int {
+	global $wpdb;
+	if ( ! function_exists( 'wc_get_orders' ) ) {
+		return 0;
+	}
+	$values = array();
+	foreach ( wc_get_orders( array( 'limit' => -1, 'status' => 'any', 'type' => 'shop_order' ) ) as $order ) {
+		array_push( $values, $order->get_billing_first_name(), $order->get_billing_last_name(), $order->get_formatted_billing_full_name(), $order->get_billing_email(), $order->get_billing_phone(), $order->get_customer_note() );
+		foreach ( $order->get_items() as $item ) {
+			foreach ( array( '_pdm_names', '_pdm_gotra', '_pdm_sankalp', '_pdm_on_behalf' ) as $key ) {
+				$values[] = (string) $item->get_meta( $key );
+			}
+		}
+	}
+	$values = array_values( array_unique( array_filter( array_map( 'trim', $values ), static fn( $v ) => mb_strlen( $v ) >= 3 ) ) );
+	$values = array_merge( $values, array_map( 'esc_html', $values ) ); // TranslatePress may store them HTML-escaped.
+
+	$removed = 0;
+	foreach ( $wpdb->get_col( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $wpdb->prefix . 'trp_' ) . '%' ) ) as $table ) {
+		if ( ! $wpdb->get_var( $wpdb->prepare( "SHOW COLUMNS FROM `{$table}` LIKE %s", 'original' ) ) ) {
+			continue;
+		}
+		$where = "original REGEXP '^[^[:space:]@]+@[^[:space:]@]+\\\\.[[:alpha:]]+$'";
+		if ( $values ) {
+			$where .= ' OR original IN (' . implode( ',', array_fill( 0, count( $values ), '%s' ) ) . ')';
+			$where  = $wpdb->prepare( $where, $values ); // phpcs:ignore WordPress.DB.PreparedSQL
+		}
+		$removed += (int) $wpdb->query( "DELETE FROM `{$table}` WHERE {$where}" ); // phpcs:ignore WordPress.DB
+	}
+	return $removed;
+}
+
+// Server-side translation, and TranslatePress's in-browser script (which also reports new text back to the server).
+add_filter( 'trp_no_translate_selectors', static fn( $selectors ) => array_merge( (array) $selectors, pdm_private_selectors() ) );
+add_filter( 'trp_skip_selectors_from_dynamic_translation', static fn( $selectors ) => array_merge( (array) $selectors, pdm_private_selectors() ) );
+
 /* ---------- Image alt text in Marathi ---------- */
 
 /**
