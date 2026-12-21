@@ -165,9 +165,17 @@ function pdm_shortcode_today(): string {
 	return '<div class="pdm-today">' . $card_status . $card_aarti . $card_moon . '</div>';
 }
 
-/* ---------- [padmalaya_timings] ---------- */
+/* ---------- [padmalaya_timings hours="no"] ---------- */
 
-function pdm_shortcode_timings(): string {
+/**
+ * Darshan hours card + daily aarti table. hours="no" (or the block's
+ * "hours": false) leaves out the hours card, for pages that already show
+ * today's status.
+ */
+function pdm_shortcode_timings( $atts = array() ): string {
+	$atts  = shortcode_atts( array( 'hours' => true ), (array) $atts, 'padmalaya_timings' );
+	$hours = is_string( $atts['hours'] ) ? ! in_array( strtolower( $atts['hours'] ), array( 'no', '0', 'false' ), true ) : (bool) $atts['hours'];
+
 	$t    = pdm_get_timings();
 	$rows = '';
 	foreach ( $t['aartis'] as $a ) {
@@ -181,58 +189,66 @@ function pdm_shortcode_timings(): string {
 		$rows
 	) : '';
 
-	return sprintf(
-		'<div class="pdm-timings"><div class="pdm-timings__hours"><span class="pdm-eyebrow">%1$s</span><span class="pdm-timings__range">%2$s</span>%3$s</div>%4$s%5$s</div>',
+	$head = $hours ? sprintf(
+		'<div class="pdm-timings__hours"><span class="pdm-eyebrow">%1$s</span><span class="pdm-timings__range">%2$s</span>%3$s</div>',
 		esc_html__( 'Darshan hours', 'padmalaya-core' ),
 		esc_html( pdm_format_time( $t['open'] ) . ' – ' . pdm_format_time( $t['close'] ) ),
-		pdm_render_status( $t ),
-		$table,
-		$t['note'] ? '<p class="pdm-timings__note">' . esc_html( $t['note'] ) . '</p>' : ''
-	);
+		pdm_render_status( $t )
+	) : '';
+
+	return '<div class="pdm-timings' . ( $hours ? '' : ' pdm-timings--table' ) . '">' . $head . $table
+		. ( $t['note'] ? '<p class="pdm-timings__note">' . esc_html( $t['note'] ) . '</p>' : '' ) . '</div>';
 }
 
-/* ---------- [padmalaya_festivals] ---------- */
+/* ---------- [padmalaya_festivals count="4" kind="" layout="list|calendar"] ---------- */
 
 function pdm_shortcode_festivals( $atts ): string {
-	$atts = shortcode_atts( array( 'count' => 4, 'kind' => '' ), $atts, 'padmalaya_festivals' );
+	$atts = shortcode_atts( array( 'count' => 4, 'kind' => '', 'layout' => 'list' ), $atts, 'padmalaya_festivals' );
 	$kind = in_array( $atts['kind'], PDM_FESTIVAL_KINDS, true ) ? $atts['kind'] : '';
 	$list = pdm_upcoming_festivals( min( 100, absint( $atts['count'] ) ), $kind );
 
 	if ( ! $list ) {
 		return '<p class="pdm-empty">' . esc_html__( 'The festival calendar will be updated soon.', 'padmalaya-core' ) . '</p>';
 	}
+	if ( 'calendar' === $atts['layout'] ) {
+		return pdm_render_festival_calendar( $list );
+	}
+	return '<ul class="pdm-fest-list">' . implode( '', array_map( 'pdm_render_festival_item', $list ) ) . '</ul>';
+}
 
-	$items = '';
-	foreach ( $list as $f ) {
-		$badge = '';
-		if ( $f['is_angarki'] ) {
-			$badge = '<span class="pdm-badge">' . esc_html__( 'Angarki Chaturthi', 'padmalaya-core' ) . '</span>';
-		} elseif ( 'sankashti' === $f['kind'] ) {
-			$badge = '<span class="pdm-badge pdm-badge--soft">' . esc_html__( 'Sankashti', 'padmalaya-core' ) . '</span>';
-		} else {
-			$badge = '<span class="pdm-badge pdm-badge--gold">' . esc_html__( 'Utsav', 'padmalaya-core' ) . '</span>';
-		}
-
-		$meta = pdm_render_countdown( $f );
-		if ( $f['moonrise'] ) {
-			/* translators: %s: moonrise time */
-			$meta .= ' · ' . esc_html( sprintf( __( 'Moonrise %s', 'padmalaya-core' ), pdm_format_time( $f['moonrise'] ) ) );
-		}
-
-		$items .= sprintf(
-			'<li class="pdm-fest%1$s"><time class="pdm-fest__date" datetime="%2$s" data-no-translation><span class="pdm-fest__day">%3$s</span><span class="pdm-fest__month">%4$s</span><span class="pdm-fest__weekday">%5$s</span></time><div class="pdm-fest__body">%6$s<h3 class="pdm-fest__title"><a href="%7$s">%8$s</a></h3><p class="pdm-fest__meta">%9$s</p>%10$s</div></li>',
-			$f['is_angarki'] ? ' is-angarki' : '',
-			esc_attr( $f['date'] ),
-			esc_html( wp_date( 'j', $f['timestamp'] ) ),
-			esc_html( wp_date( 'M Y', $f['timestamp'] ) ),
-			esc_html( wp_date( 'l', $f['timestamp'] ) ),
-			$badge,
-			esc_url( $f['url'] ),
-			esc_html( $f['title'] ),
-			$meta,
-			$f['excerpt'] ? '<p class="pdm-fest__excerpt">' . esc_html( $f['excerpt'] ) . '</p>' : ''
-		);
+/** One festival as a list item. $actions adds an "Add to calendar" link. */
+function pdm_render_festival_item( array $f, bool $actions = false ): string {
+	if ( $f['is_angarki'] ) {
+		$badge = '<span class="pdm-badge">' . esc_html__( 'Angarki Chaturthi', 'padmalaya-core' ) . '</span>';
+	} elseif ( 'sankashti' === $f['kind'] ) {
+		$badge = '<span class="pdm-badge pdm-badge--soft">' . esc_html__( 'Sankashti', 'padmalaya-core' ) . '</span>';
+	} else {
+		$badge = '<span class="pdm-badge pdm-badge--gold">' . esc_html__( 'Utsav', 'padmalaya-core' ) . '</span>';
 	}
 
-	return '<ul class="pdm-fest-list">' . $items . '</ul>';
+	$meta = pdm_render_countdown( $f );
+	if ( $f['moonrise'] ) {
+		/* translators: %s: moonrise time */
+		$meta .= ' · ' . esc_html( sprintf( __( 'Moonrise %s', 'padmalaya-core' ), pdm_format_time( $f['moonrise'] ) ) );
+	}
+
+	$add = $actions && function_exists( 'pdm_ics_url' )
+		? sprintf( '<a class="pdm-fest__add" href="%1$s" rel="nofollow">%2$s</a>', esc_url( pdm_ics_url( array( 'event' => $f['id'] ) ) ), esc_html__( 'Add to calendar', 'padmalaya-core' ) )
+		: '';
+
+	return sprintf(
+		'<li class="pdm-fest%1$s" data-kind="%11$s"><time class="pdm-fest__date" datetime="%2$s" data-no-translation><span class="pdm-fest__day">%3$s</span><span class="pdm-fest__month">%4$s</span><span class="pdm-fest__weekday">%5$s</span></time><div class="pdm-fest__body">%6$s<h3 class="pdm-fest__title"><a href="%7$s">%8$s</a></h3><p class="pdm-fest__meta">%9$s</p>%10$s%12$s</div></li>',
+		$f['is_angarki'] ? ' is-angarki' : '',
+		esc_attr( $f['date'] ),
+		esc_html( wp_date( 'j', $f['timestamp'] ) ),
+		esc_html( wp_date( 'M Y', $f['timestamp'] ) ),
+		esc_html( wp_date( 'l', $f['timestamp'] ) ),
+		$badge,
+		esc_url( $f['url'] ),
+		esc_html( $f['title'] ),
+		$meta,
+		$f['excerpt'] ? '<p class="pdm-fest__excerpt">' . esc_html( $f['excerpt'] ) . '</p>' : '',
+		esc_attr( $f['kind'] ),
+		$add
+	);
 }

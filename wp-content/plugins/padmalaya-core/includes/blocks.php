@@ -51,7 +51,8 @@ add_action(
 			$common + array(
 				'title'           => __( 'Darshan & aarti timings', 'padmalaya-core' ),
 				'description'     => __( 'Full darshan hours and daily aarti table.', 'padmalaya-core' ),
-				'render_callback' => static fn() => pdm_shortcode_timings(),
+				'attributes'      => array( 'hours' => array( 'type' => 'boolean', 'default' => true ) ),
+				'render_callback' => static fn( $attrs ) => pdm_shortcode_timings( $attrs ),
 			)
 		);
 		register_block_type(
@@ -108,8 +109,9 @@ add_action(
 				'title'           => __( 'Upcoming festivals', 'padmalaya-core' ),
 				'description'     => __( 'Upcoming festivals and Sankashti dates from the calendar.', 'padmalaya-core' ),
 				'attributes'      => array(
-					'count' => array( 'type' => 'number', 'default' => 4 ),
-					'kind'  => array( 'type' => 'string', 'default' => '' ),
+					'count'  => array( 'type' => 'number', 'default' => 4 ),
+					'kind'   => array( 'type' => 'string', 'default' => '' ),
+					'layout' => array( 'type' => 'string', 'default' => 'list' ),
 				),
 				'render_callback' => static fn( $attrs ) => pdm_shortcode_festivals( $attrs ),
 			)

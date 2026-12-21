@@ -67,17 +67,9 @@ $page_file = static function ( string $slug ) use ( $photo_ids ): string {
 $pages = array(
 	'home'         => array( 'Home', '' ),
 	'news'         => array( 'News', '' ),
-	'darshan'      => array(
-		'Darshan & Aarti',
-		$p( 'Darshan and aarti timings at Shri Kshetra Padmalaya. Timings may be extended on Sankashti Chaturthi and festival days.' )
-			. "\n\n<!-- wp:padmalaya/timings /-->",
-	),
+	'darshan'      => array( 'Darshan & Aarti', $page_file( 'darshan' ) ),
 	'history'      => array( 'History', $page_file( 'history' ) ),
-	'festivals'    => array(
-		'Festival Calendar',
-		$p( 'Upcoming Sankashti Chaturthi dates and festivals at Padmalaya. Angarki Chaturthi (a Sankashti on a Tuesday) is highlighted.' )
-			. "\n\n<!-- wp:padmalaya/festivals {\"count\":30} /-->",
-	),
+	'festivals'    => array( 'Festival Calendar', $page_file( 'festivals' ) ),
 	'seva'         => array(
 		'Seva',
 		$p( 'There are many ways to take part in the seva at Shri Kshetra Padmalaya, whether you are at the temple or far away.' )

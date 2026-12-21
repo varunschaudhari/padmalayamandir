@@ -79,10 +79,25 @@ These use WooCommerce with the official Razorpay plugin. `setup.sh` installs bot
 | **History** (`/history/`) | The name, the two swayambhu idols, three legends (Sahasrarjuna, Shesha, Bhima and Bakasura), the restoration by Govind Maharaj, the great bell, and festivals. Ends with a note that the trust will review it. |
 | **Plan Your Visit** (`/visit/`) | Darshan timings (live from the settings), how to get here with the map, when to visit, what to see, temple etiquette, where to stay, and a short FAQ. |
 | **Live Darshan** (`/live-darshan/`) | The YouTube player, the daily aarti times, and the next Sankashti and festival dates. |
+| **Darshan & Aarti** (`/darshan/`) | Today's darshan status and next aarti (live), the aarti table, Sankashti days with the next three dates, the *Sukhakarta Dukhaharta* aarti text, and links to live darshan and pooja booking. |
+| **Festival Calendar** (`/festivals/`) | A highlighted card for the next Angarki Chaturthi, dates grouped by month with All / Sankashti / Festivals filters, "add to your phone" links, and background on Sankashti, Angarki and the temple's festivals. |
 
 All three are ordinary pages made of blocks, so staff can edit them in WordPress. Running `setup.sh` again only replaces a page's content if nobody has edited that page since it was seeded.
 
 **Sources and wording.** The History text follows the research done for this site: mainly the Jalgaon district administration's page and press features. Legends are presented as tradition, and uncertain details are worded cautiously ("said to", "according to"). The "2½ Ganesh peeth" claim is left out because sources disagree. Erandol's "Pandav Wada" is not mentioned because it is the subject of a court case.
+
+### Calendar feed
+
+The festival calendar is also published as a calendar feed, so devotees can see Sankashti dates and moonrise times in their phone's calendar.
+
+| Feed | URL |
+|---|---|
+| All dates (subscribe) | `/?padmalaya_ics=1&lang=en` or `&lang=mr` |
+| One date (download) | the same, plus `&event=<festival ID>` |
+
+- The calendar page links to the feed for Google Calendar, Apple Calendar and as a download.
+- Subscribed calendars refresh daily, so dates staff add under **Padmalaya → Festivals** appear on devotees' phones automatically.
+- Google Calendar can only subscribe once the site is on a public address.
 
 ### Live darshan
 
@@ -128,6 +143,7 @@ Staff roles are created by the plugin. **Temple Accountant** and **Pooja Desk** 
 - [ ] The trust reviews the history text in `patterns/about.php` and `patterns/hero.php`. It is drawn from jalgaon.gov.in and press features.
 - [ ] The trust confirms darshan and aarti timings. Only the 7:30 PM closing time is sourced; the rest are placeholders.
 - [ ] The trust reviews the History and Plan Your Visit pages: legends, restoration details, the bell, temple etiquette, and the distances and travel times.
+- [ ] The trust checks the *Sukhakarta Dukhaharta* text on the Darshan page against the version sung at Padmalaya.
 - [ ] The trust sets up a YouTube channel for live darshan and enters its ID under **Padmalaya → Darshan Timings**.
 - [ ] The trust confirms which panchang it follows. For 24 Feb 2027, most Marathi panchangs give Wednesday the 24th; some give Tuesday the 23rd, which would make it an Angarki.
 - [ ] Add the trust's own photos (idols, lotus pond, bell, festivals). The two photos in use are openly licensed shots of the shikhara from Wikimedia Commons; see `assets/images/photos/CREDITS.md`. CC BY-SA requires the on-image credits, so keep them for as long as these photos are used.

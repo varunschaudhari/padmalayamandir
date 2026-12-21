@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T18:39:32+00:00\n"
+"PO-Revision-Date: 2026-12-21T18:58:20+00:00\n"
 "POT-Creation-Date: 2026-12-21T18:05:23+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Padmalaya-Core\n"
@@ -58,7 +58,7 @@ msgid "Name"
 msgstr ""
 
 #: includes/admin.php:64
-#: includes/shortcodes.php:180
+#: includes/shortcodes.php:188
 msgid "Time"
 msgstr "वेळ"
 
@@ -134,55 +134,125 @@ msgstr ""
 msgid "Full darshan hours and daily aarti table."
 msgstr ""
 
-#: includes/blocks.php:63
+#: includes/blocks.php:64
 msgid "Live darshan player"
 msgstr ""
 
-#: includes/blocks.php:64
+#: includes/blocks.php:65
 msgid "The temple's YouTube live stream (set it under Padmalaya → Darshan Timings)."
 msgstr ""
 
-#: includes/blocks.php:75
+#: includes/blocks.php:76
 msgid "Language switch"
 msgstr ""
 
-#: includes/blocks.php:76
+#: includes/blocks.php:77
 msgid "English | मराठी links for the current page (needs TranslatePress)."
 msgstr ""
 
-#: includes/blocks.php:87
+#: includes/blocks.php:88
 msgid "Donation form"
 msgstr ""
 
-#: includes/blocks.php:88
+#: includes/blocks.php:89
 msgid "Amount, purpose and continue to payment (needs WooCommerce)."
 msgstr ""
 
-#: includes/blocks.php:99
+#: includes/blocks.php:100
 msgid "Pooja booking list"
 msgstr ""
 
-#: includes/blocks.php:100
+#: includes/blocks.php:101
 msgid "All bookable poojas with their booking forms (needs WooCommerce)."
 msgstr ""
 
-#: includes/blocks.php:108
+#: includes/blocks.php:109
 msgid "Upcoming festivals"
 msgstr ""
 
-#: includes/blocks.php:109
+#: includes/blocks.php:110
 msgid "Upcoming festivals and Sankashti dates from the calendar."
 msgstr ""
 
-#: includes/demo-mode.php:23
-msgid "Demo website prepared for the Shri Kshetra Padmalaya temple trust. It is not yet the official temple website, and payments are in test mode only."
-msgstr "श्री क्षेत्र पद्मालय देवस्थानासाठी तयार केलेली नमुना वेबसाइट. ही अद्याप मंदिराची अधिकृत वेबसाइट नाही, आणि पेमेंट फक्त चाचणी स्वरूपात आहेत."
+#: includes/calendar.php:37
+msgid "Add these dates to your phone"
+msgstr "या तारखा आपल्या फोनमध्ये जोडा"
 
+#: includes/calendar.php:38
+msgid "Every Sankashti and festival, with moonrise times. New dates appear automatically."
+msgstr "प्रत्येक संकष्टी आणि उत्सव, चंद्रोदयाच्या वेळेसह. नवीन तारखा आपोआप जोडल्या जातील."
+
+#: includes/calendar.php:40
+msgid "Google Calendar"
+msgstr "Google कॅलेंडर"
+
+#: includes/calendar.php:42
+msgid "iPhone and other calendars"
+msgstr "iPhone व इतर कॅलेंडर"
+
+#: includes/calendar.php:44
+msgid "Download the file"
+msgstr "फाइल डाउनलोड करा"
+
+#: includes/calendar.php:49
+#: includes/seva/admin-reports.php:109
+#: includes/seva/admin-reports.php:264
+#: assets/blocks-editor.js:47
+msgid "Show"
+msgstr "दाखवा"
+
+#: includes/calendar.php:50
+msgid "All dates"
+msgstr "सर्व तारखा"
+
+#: includes/calendar.php:51
+#: includes/festivals.php:202
+#: includes/shortcodes.php:224
+msgid "Sankashti"
+msgstr "संकष्टी"
+
+#: includes/calendar.php:52
 #: includes/festivals.php:19
 #: includes/festivals.php:24
 #: assets/blocks-editor.js:38
 msgid "Festivals"
-msgstr ""
+msgstr "उत्सव"
+
+#. translators: %s: moonrise time
+#: includes/calendar.php:75
+#: includes/calendar.php:171
+#: includes/shortcodes.php:145
+#: includes/shortcodes.php:232
+#, php-format
+msgid "Moonrise %s"
+msgstr "चंद्रोदय %s"
+
+#: includes/calendar.php:83
+msgid "When Sankashti falls on a Tuesday it is Angarki Chaturthi, the most auspicious of all. Very large crowds come for darshan, so please plan to arrive early."
+msgstr "संकष्टी मंगळवारी आल्यास ती अंगारकी चतुर्थी असते, जी सर्वांत शुभ मानली जाते. या दिवशी दर्शनासाठी प्रचंड गर्दी असते, म्हणून कृपया लवकर येण्याचे नियोजन करा."
+
+#: includes/calendar.php:85
+#: includes/shortcodes.php:236
+msgid "Add to calendar"
+msgstr "कॅलेंडरमध्ये जोडा"
+
+#: includes/calendar.php:155
+msgid "Padmalaya: Sankashti and festivals"
+msgstr "पद्मालय: संकष्टी व उत्सव"
+
+#. translators: %s: moonrise time
+#: includes/calendar.php:173
+#, php-format
+msgid "Moonrise at Jalgaon: %s"
+msgstr "जळगाव येथे चंद्रोदय: %s"
+
+#: includes/calendar.php:193
+msgid "Shri Kshetra Padmalaya, Erandol, Jalgaon"
+msgstr "श्री क्षेत्र पद्मालय, एरंडोल, जळगाव"
+
+#: includes/demo-mode.php:23
+msgid "Demo website prepared for the Shri Kshetra Padmalaya temple trust. It is not yet the official temple website, and payments are in test mode only."
+msgstr "श्री क्षेत्र पद्मालय देवस्थानासाठी तयार केलेली नमुना वेबसाइट. ही अद्याप मंदिराची अधिकृत वेबसाइट नाही, आणि पेमेंट फक्त चाचणी स्वरूपात आहेत."
 
 #: includes/festivals.php:20
 #: includes/festivals.php:204
@@ -257,11 +327,6 @@ msgstr ""
 msgid "Angarki Sankashti"
 msgstr "अंगारकी संकष्टी"
 
-#: includes/festivals.php:202
-#: includes/shortcodes.php:211
-msgid "Sankashti"
-msgstr "संकष्टी"
-
 #: includes/festivals.php:249
 msgid "Moonrise"
 msgstr "चंद्रोदय"
@@ -329,12 +394,6 @@ msgstr "आज"
 
 #: includes/seva/admin-reports.php:107
 msgid "Previous day"
-msgstr ""
-
-#: includes/seva/admin-reports.php:109
-#: includes/seva/admin-reports.php:264
-#: assets/blocks-editor.js:47
-msgid "Show"
 msgstr ""
 
 #: includes/seva/admin-reports.php:110
@@ -730,40 +789,33 @@ msgstr "%d दिवसांनी"
 msgid "Tomorrow morning"
 msgstr "उद्या सकाळी"
 
-#. translators: %s: moonrise time
-#: includes/shortcodes.php:145
-#: includes/shortcodes.php:219
-#, php-format
-msgid "Moonrise %s"
-msgstr "चंद्रोदय %s"
-
 #. translators: %s: date of the next Angarki Chaturthi
 #: includes/shortcodes.php:152
 #, php-format
 msgid "Next Angarki: %s"
 msgstr "पुढील अंगारकी: %s"
 
-#: includes/shortcodes.php:178
+#: includes/shortcodes.php:186
 msgid "Daily aarti schedule"
 msgstr "दैनंदिन आरतीचे वेळापत्रक"
 
-#: includes/shortcodes.php:179
+#: includes/shortcodes.php:187
 msgid "Aarti"
 msgstr "आरती"
 
-#: includes/shortcodes.php:186
+#: includes/shortcodes.php:194
 msgid "Darshan hours"
 msgstr "दर्शनाच्या वेळा"
 
-#: includes/shortcodes.php:202
+#: includes/shortcodes.php:211
 msgid "The festival calendar will be updated soon."
 msgstr "उत्सव दिनदर्शिका लवकरच अद्ययावत केली जाईल."
 
-#: includes/shortcodes.php:209
+#: includes/shortcodes.php:222
 msgid "Angarki Chaturthi"
 msgstr "अंगारकी चतुर्थी"
 
-#: includes/shortcodes.php:213
+#: includes/shortcodes.php:226
 msgid "Utsav"
 msgstr "उत्सव"
 
@@ -781,4 +833,16 @@ msgstr ""
 
 #: assets/blocks-editor.js:52
 msgid "Festivals only"
+msgstr ""
+
+#: assets/blocks-editor.js:57
+msgid "Layout"
+msgstr ""
+
+#: assets/blocks-editor.js:60
+msgid "List"
+msgstr ""
+
+#: assets/blocks-editor.js:61
+msgid "Calendar by month"
 msgstr ""

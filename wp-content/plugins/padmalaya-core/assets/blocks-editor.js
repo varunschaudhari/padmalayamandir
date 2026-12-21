@@ -52,6 +52,15 @@
 								{ label: __('Festivals only', 'padmalaya-core'), value: 'festival' }
 							],
 							onChange: function (v) { props.setAttributes({ kind: v }); }
+						}),
+						el(SelectControl, {
+							label: __('Layout', 'padmalaya-core'),
+							value: a.layout,
+							options: [
+								{ label: __('List', 'padmalaya-core'), value: 'list' },
+								{ label: __('Calendar by month', 'padmalaya-core'), value: 'calendar' }
+							],
+							onChange: function (v) { props.setAttributes({ layout: v }); }
 						})
 					)
 				),

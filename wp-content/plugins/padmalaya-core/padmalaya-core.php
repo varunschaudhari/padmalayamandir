@@ -22,6 +22,7 @@ require_once PDM_CORE_DIR . 'includes/timings.php';
 require_once PDM_CORE_DIR . 'includes/festivals.php';
 require_once PDM_CORE_DIR . 'includes/shortcodes.php';
 require_once PDM_CORE_DIR . 'includes/live.php';
+require_once PDM_CORE_DIR . 'includes/calendar.php';
 require_once PDM_CORE_DIR . 'includes/blocks.php';
 require_once PDM_CORE_DIR . 'includes/demo-mode.php';
 require_once PDM_CORE_DIR . 'includes/admin.php';
