@@ -40,15 +40,16 @@ add_action(
 			)
 		);
 
-		// Once: give every account the temple's scheme. Each person can still pick another under Profile.
-		if ( (int) get_option( 'pdm_admin_scheme_version' ) < 1 ) {
+		// Once: give every account still on WordPress's default scheme ("modern" in 7.x, "fresh" before)
+		// the temple's scheme. Each person can still pick another under Profile.
+		if ( (int) get_option( 'pdm_admin_scheme_version' ) < 2 ) {
 			foreach ( get_users( array( 'fields' => 'ID' ) ) as $user_id ) {
-				$current = get_user_option( 'admin_color', (int) $user_id );
-				if ( ! $current || 'fresh' === $current ) {
+				$current = (string) get_user_option( 'admin_color', (int) $user_id );
+				if ( in_array( $current, array( '', 'fresh', 'modern' ), true ) ) {
 					update_user_meta( (int) $user_id, 'admin_color', PDM_ADMIN_SCHEME );
 				}
 			}
-			update_option( 'pdm_admin_scheme_version', 1 );
+			update_option( 'pdm_admin_scheme_version', 2 );
 		}
 	}
 );
