@@ -47,4 +47,15 @@ return array(
 	'Order details'                                    => 'पावतीचा तपशील',
 	'Note:'                                            => 'टीप:',
 	'Customer note'                                    => 'आपला संदेश',
+	// Prasad by post: checkout address fields and the error summary.
+	'The following problems were found:'               => 'कृपया खालील गोष्टी तपासा:',
+	'Country / Region'                                 => 'देश',
+	'Apartment, suite, unit, etc.'                     => 'इमारत, सदनिका इ.',
+	'House number and street name'                     => 'घर क्रमांक व रस्ता',
+	'State'                                            => 'राज्य',
+	'Select an option&hellip;'                         => 'निवडा…',
+	'%s is not a valid postcode / ZIP.'                => '%s हा योग्य पिन कोड नाही.',
+	'PIN Code'                                         => 'पिन कोड',
+	'Town / City'                                      => 'गाव / शहर',
+	'State / County'                                   => 'राज्य',
 );
