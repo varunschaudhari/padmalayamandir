@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T21:03:53+00:00\n"
+"PO-Revision-Date: 2026-12-22T03:39:09+00:00\n"
 "POT-Creation-Date: 2026-12-21T18:05:23+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Padmalaya-Core\n"
@@ -20,7 +20,7 @@ msgstr ""
 
 #. Description of the plugin
 #: padmalaya-core.php:4
-msgid "Temple data for Shri Kshetra Padmalaya: darshan and aarti timings, the festival and Sankashti calendar, and the shortcodes the Padmalaya theme uses to show them."
+msgid "Temple data for Shri Kshetra Padmalaya: darshan and aarti timings, the festival and Sankashti calendar, seva (donations, poojas, prasad), volunteers, and the shortcodes the Padmalaya theme uses to show them."
 msgstr ""
 
 #. Author of the plugin
@@ -54,6 +54,7 @@ msgid "Daily aartis"
 msgstr ""
 
 #: includes/admin.php:80
+#: includes/volunteers.php:481
 msgid "Name"
 msgstr ""
 
@@ -134,116 +135,181 @@ msgstr ""
 msgid "Turn this off only after the temple trust has approved the site and live payments are set up."
 msgstr ""
 
-#: includes/api.php:326
+#: includes/api.php:337
 msgid "This pooja is not available."
 msgstr "ही पूजा सध्या उपलब्ध नाही."
 
-#: includes/api.php:377
-msgid "Online seva is not available right now."
-msgstr "ऑनलाइन सेवा सध्या उपलब्ध नाही."
+#: includes/api.php:420
+#: includes/seva/prasad.php:285
+msgid "Show your receipt number at the prasad counter in the temple."
+msgstr "मंदिरातील प्रसाद काउंटरवर तुमचा पावती क्रमांक दाखवा."
 
-#: includes/api.php:381
-msgid "Online payments are not set up yet. Please give your offering at the temple office."
-msgstr "ऑनलाइन पेमेंटची सोय अजून सुरू झालेली नाही. कृपया आपली सेवा मंदिर कार्यालयात अर्पण करा."
-
-#: includes/api.php:384
+#: includes/api.php:458
+#: includes/api.php:481
+#: includes/volunteers.php:313
 msgid "Too many attempts. Please wait a few minutes and try again."
 msgstr "खूप वेळा प्रयत्न झाले. कृपया काही मिनिटांनी पुन्हा प्रयत्न करा."
 
-#: includes/api.php:390
-msgid "This seva is not available."
-msgstr "ही सेवा सध्या उपलब्ध नाही."
+#: includes/api.php:464
+#: includes/volunteers.php:340
+msgid "Thank you for offering your seva!"
+msgstr "सेवा देऊ केल्याबद्दल धन्यवाद!"
 
-#: includes/api.php:403
+#: includes/api.php:465
+#: includes/volunteers.php:340
+msgid "The temple office will call you before the next festival to plan your seva. Ganpati Bappa Morya!"
+msgstr "पुढील उत्सवापूर्वी मंदिर कार्यालय तुम्हाला फोन करून तुमच्या सेवेचे नियोजन करेल. गणपती बाप्पा मोरया!"
+
+#: includes/api.php:474
+msgid "Online seva is not available right now."
+msgstr "ऑनलाइन सेवा सध्या उपलब्ध नाही."
+
+#: includes/api.php:478
+msgid "Online payments are not set up yet. Please give your offering at the temple office."
+msgstr "ऑनलाइन पेमेंटची सोय अजून सुरू झालेली नाही. कृपया आपली सेवा मंदिर कार्यालयात अर्पण करा."
+
+#: includes/api.php:497
+#: includes/volunteers.php:92
 msgid "Please enter your name."
 msgstr "कृपया आपले नाव लिहा."
 
-#: includes/api.php:406
+#: includes/api.php:500
+#: includes/volunteers.php:95
 msgid "Please enter a 10-digit mobile number."
 msgstr "कृपया 10 अंकी मोबाइल क्रमांक लिहा."
 
-#: includes/api.php:409
+#: includes/api.php:503
+#: includes/volunteers.php:98
 msgid "Please check your email address."
 msgstr "कृपया आपला ईमेल पत्ता तपासा."
 
-#: includes/api.php:517
+#: includes/api.php:528
+msgid "This seva is not available."
+msgstr "ही सेवा सध्या उपलब्ध नाही."
+
+#: includes/api.php:576
+#: includes/seva/prasad.php:327
+msgid "Delivery by post"
+msgstr "पोस्टाने पाठवणी"
+
+#: includes/api.php:632
 msgid "The payment service did not respond. Please try again."
 msgstr "पेमेंट सेवेकडून प्रतिसाद मिळाला नाही. कृपया पुन्हा प्रयत्न करा."
 
-#: includes/api.php:552
-#: includes/api.php:584
+#: includes/api.php:664
+msgid "Please enter the delivery address."
+msgstr "कृपया प्रसाद पाठवण्याचा पत्ता लिहा."
+
+#: includes/api.php:667
+msgid "Please enter the town or city."
+msgstr "कृपया गाव किंवा शहर लिहा."
+
+#: includes/api.php:670
+msgid "Please choose the state."
+msgstr "कृपया राज्य निवडा."
+
+#: includes/api.php:673
+msgid "Please enter the 6-digit PIN code."
+msgstr "कृपया ६ अंकी पिन कोड लिहा."
+
+#: includes/api.php:682
+#: includes/seva/prasad.php:636
+#: includes/seva/prasad.php:666
+#: includes/seva/prasad.php:768
+#: includes/seva/product-admin.php:60
+msgid "Prasad"
+msgstr "प्रसाद"
+
+#: includes/api.php:705
+#: includes/api.php:737
 msgid "Receipt not found."
 msgstr "पावती सापडली नाही."
 
-#: includes/api.php:560
+#: includes/api.php:713
 msgid "Test payments only work on a local copy of the site."
 msgstr "चाचणी पेमेंट फक्त स्थानिक प्रतीवर चालते."
 
-#: includes/api.php:574
+#: includes/api.php:727
 msgid "We could not confirm this payment. If money was taken, it will be refunded automatically; please contact the temple office."
 msgstr "हे पेमेंट निश्चित करता आले नाही. पैसे कापले गेले असल्यास ते आपोआप परत केले जातील; कृपया मंदिर कार्यालयाशी संपर्क साधा."
 
-#: includes/blocks.php:36
+#: includes/blocks.php:37
 msgid "Darshan status"
 msgstr ""
 
-#: includes/blocks.php:37
+#: includes/blocks.php:38
 msgid "Open now / closed, with today's hours."
 msgstr ""
 
-#: includes/blocks.php:44
+#: includes/blocks.php:45
 msgid "Today at the temple"
 msgstr ""
 
-#: includes/blocks.php:45
+#: includes/blocks.php:46
 msgid "Darshan today, next aarti and next Sankashti."
 msgstr ""
 
-#: includes/blocks.php:52
+#: includes/blocks.php:53
 msgid "Darshan & aarti timings"
 msgstr ""
 
-#: includes/blocks.php:53
+#: includes/blocks.php:54
 msgid "Full darshan hours and daily aarti table."
 msgstr ""
 
-#: includes/blocks.php:64
+#: includes/blocks.php:65
 msgid "Live darshan player"
 msgstr ""
 
-#: includes/blocks.php:65
+#: includes/blocks.php:66
 msgid "The temple's YouTube live stream (set it under Padmalaya → Darshan Timings)."
 msgstr ""
 
-#: includes/blocks.php:76
+#: includes/blocks.php:77
 msgid "Language switch"
 msgstr ""
 
-#: includes/blocks.php:77
+#: includes/blocks.php:78
 msgid "English | मराठी links for the current page (needs TranslatePress)."
 msgstr ""
 
-#: includes/blocks.php:88
+#: includes/blocks.php:89
 msgid "Donation form"
 msgstr ""
 
-#: includes/blocks.php:89
+#: includes/blocks.php:90
 msgid "Amount, purpose and continue to payment (needs WooCommerce)."
 msgstr ""
 
-#: includes/blocks.php:100
+#: includes/blocks.php:101
 msgid "Pooja booking list"
 msgstr ""
 
-#: includes/blocks.php:101
+#: includes/blocks.php:102
 msgid "All bookable poojas with their booking forms (needs WooCommerce)."
 msgstr ""
 
-#: includes/blocks.php:109
+#: includes/blocks.php:113
+msgid "Prasad order form"
+msgstr ""
+
+#: includes/blocks.php:114
+msgid "Prasad items with quantities, collection or post, and continue to payment (needs WooCommerce)."
+msgstr ""
+
+#: includes/blocks.php:125
+msgid "Volunteer signup form"
+msgstr ""
+
+#: includes/blocks.php:126
+msgid "Devotees offer their seva; signups appear under Padmalaya → Volunteers."
+msgstr ""
+
+#: includes/blocks.php:134
 msgid "Upcoming festivals"
 msgstr ""
 
-#: includes/blocks.php:110
+#: includes/blocks.php:135
 msgid "Upcoming festivals and Sankashti dates from the calendar."
 msgstr ""
 
@@ -270,6 +336,8 @@ msgstr "फाइल डाउनलोड करा"
 #: includes/calendar.php:49
 #: includes/seva/admin-reports.php:109
 #: includes/seva/admin-reports.php:264
+#: includes/seva/prasad.php:617
+#: includes/volunteers.php:482
 #: assets/blocks-editor.js:47
 msgid "Show"
 msgstr "दाखवा"
@@ -461,38 +529,45 @@ msgid "Seva Settings"
 msgstr ""
 
 #: includes/seva/admin-reports.php:98
+#: includes/seva/prasad.php:607
 #: includes/shortcodes.php:85
 msgid "Today"
 msgstr "आज"
 
 #: includes/seva/admin-reports.php:107
+#: includes/seva/prasad.php:615
 msgid "Previous day"
 msgstr ""
 
 #: includes/seva/admin-reports.php:110
+#: includes/seva/prasad.php:618
 msgid "Next day"
 msgstr ""
 
 #: includes/seva/admin-reports.php:112
+#: includes/seva/prasad.php:620
+#: includes/seva/prasad.php:672
 msgid "Print list"
 msgstr ""
 
 #: includes/seva/admin-reports.php:113
 #: includes/seva/admin-reports.php:266
+#: includes/volunteers.php:484
 msgid "Download CSV"
 msgstr ""
 
 #: includes/seva/admin-reports.php:126
+#: includes/seva/product-admin.php:45
 msgid "Pooja"
 msgstr ""
 
 #: includes/seva/admin-reports.php:127
-#: includes/seva/cart.php:204
+#: includes/seva/cart.php:207
 msgid "Name(s)"
 msgstr "नाव (नावे)"
 
 #: includes/seva/admin-reports.php:128
-#: includes/seva/cart.php:205
+#: includes/seva/cart.php:208
 msgid "Gotra"
 msgstr "गोत्र"
 
@@ -501,7 +576,7 @@ msgid "Occasion"
 msgstr ""
 
 #: includes/seva/admin-reports.php:130
-#: includes/seva/cart.php:207
+#: includes/seva/cart.php:210
 msgid "Attendance"
 msgstr "उपस्थिती"
 
@@ -511,6 +586,8 @@ msgstr ""
 
 #: includes/seva/admin-reports.php:132
 #: includes/seva/admin-reports.php:280
+#: includes/seva/prasad.php:634
+#: includes/seva/prasad.php:663
 msgid "Receipt"
 msgstr ""
 
@@ -523,6 +600,7 @@ msgid "No poojas are booked for this day."
 msgstr ""
 
 #: includes/seva/admin-reports.php:154
+#: includes/seva/prasad.php:579
 msgid "Undo"
 msgstr ""
 
@@ -533,6 +611,9 @@ msgstr ""
 #: includes/seva/admin-reports.php:170
 #: includes/seva/admin-reports.php:187
 #: includes/seva/admin-reports.php:312
+#: includes/seva/prasad.php:730
+#: includes/volunteers.php:539
+#: includes/volunteers.php:555
 msgid "You are not allowed to do that."
 msgstr ""
 
@@ -557,7 +638,7 @@ msgid "Contact"
 msgstr ""
 
 #: includes/seva/admin-reports.php:283
-#: includes/seva/cart.php:196
+#: includes/seva/cart.php:199
 #: includes/seva/forms.php:93
 msgid "Purpose"
 msgstr "उद्देश"
@@ -581,6 +662,7 @@ msgid "Poojas, their prices and daily limits are managed under %s (look for the 
 msgstr ""
 
 #: includes/seva/admin-reports.php:359
+#: includes/seva/prasad.php:774
 msgid "Products"
 msgstr ""
 
@@ -640,66 +722,77 @@ msgstr "कृपया संकल्पासाठी नाव (नाव�
 msgid "Sorry, %1$s is fully booked on %2$s. Please choose another date."
 msgstr "क्षमस्व, %2$s रोजीची %1$s ची नोंदणी पूर्ण झाली आहे. कृपया दुसरा दिनांक निवडा."
 
-#: includes/seva/cart.php:197
+#: includes/seva/cart.php:200
 msgid "In the name of"
 msgstr "कोणाच्या नावे"
 
-#: includes/seva/cart.php:203
+#: includes/seva/cart.php:206
 msgid "Pooja date"
 msgstr "पूजेचा दिनांक"
 
-#: includes/seva/cart.php:206
+#: includes/seva/cart.php:209
 msgid "Sankalp"
 msgstr "संकल्प"
 
-#: includes/seva/cart.php:270
+#: includes/seva/cart.php:283
 msgid "First name"
 msgstr "नाव"
 
-#: includes/seva/cart.php:271
+#: includes/seva/cart.php:284
 msgid "Surname"
 msgstr "आडनाव"
 
-#: includes/seva/cart.php:274
+#: includes/seva/cart.php:287
+#: includes/volunteers.php:381
 msgid "Mobile number"
 msgstr "मोबाइल क्रमांक"
 
-#: includes/seva/cart.php:278
+#: includes/seva/cart.php:291
 msgid "Email (for your receipt)"
 msgstr "ईमेल (पावतीसाठी)"
 
-#: includes/seva/cart.php:283
+#: includes/seva/cart.php:296
+#: includes/volunteers.php:387
 msgid "Town / village"
 msgstr "गाव / शहर"
 
-#: includes/seva/cart.php:287
+#: includes/seva/cart.php:302
+msgid "Delivery address"
+msgstr "प्रसाद पाठवण्याचा पत्ता"
+
+#: includes/seva/cart.php:305
+msgid "PIN code"
+msgstr "पिन कोड"
+
+#: includes/seva/cart.php:314
 msgid "Message for the temple office (optional)"
 msgstr "मंदिर कार्यालयासाठी संदेश (ऐच्छिक)"
 
-#: includes/seva/cart.php:308
+#: includes/seva/cart.php:335
+#: includes/seva/prasad.php:194
 msgid "Almost done. Enter your details below and complete the payment."
 msgstr "जवळजवळ पूर्ण झाले. खाली आपली माहिती भरा आणि पेमेंट पूर्ण करा."
 
-#: includes/seva/cart.php:318
+#: includes/seva/cart.php:345
 msgid "Back to seva"
 msgstr "सेवा पानावर परत"
 
 #. translators: %s: receipt (order) number
-#: includes/seva/cart.php:332
+#: includes/seva/cart.php:359
 #, php-format
 msgid "Thank you. Your offering has been received. Your receipt number is %s; please keep it for your records."
 msgstr "धन्यवाद. आपले अर्पण प्राप्त झाले आहे. आपला पावती क्रमांक %s आहे; कृपया तो जपून ठेवा."
 
-#: includes/seva/common.php:123
+#: includes/seva/common.php:124
 #: includes/shortcodes.php:149
 msgid "Angarki"
 msgstr "अंगारकी"
 
-#: includes/seva/common.php:138
+#: includes/seva/common.php:139
 msgid "Perform in my absence"
 msgstr "माझ्या अनुपस्थितीत करावी"
 
-#: includes/seva/common.php:139
+#: includes/seva/common.php:140
 msgid "I will attend"
 msgstr "मी उपस्थित राहीन"
 
@@ -736,10 +829,12 @@ msgid "Leave empty to donate in your own name. You will enter your contact detai
 msgstr "स्वतःच्या नावे देणगी द्यायची असल्यास रिकामे ठेवा. आपली संपर्क माहिती पुढील टप्प्यात भरायची आहे."
 
 #: includes/seva/forms.php:103
+#: includes/seva/prasad.php:298
 msgid "Continue to payment"
 msgstr "पेमेंटसाठी पुढे जा"
 
 #: includes/seva/forms.php:104
+#: includes/seva/prasad.php:299
 msgid "Secure payment by UPI, debit or credit card, or netbanking via Razorpay. You receive a receipt immediately."
 msgstr "Razorpay द्वारे UPI, डेबिट किंवा क्रेडिट कार्ड, किंवा नेटबँकिंगने सुरक्षित पेमेंट. पावती लगेच मिळते."
 
@@ -752,7 +847,7 @@ msgid "On Sankashti Chaturthi only"
 msgstr "फक्त संकष्टी चतुर्थीला"
 
 #: includes/seva/forms.php:149
-#: includes/seva/product-admin.php:41
+#: includes/seva/product-admin.php:49
 msgid "Any day"
 msgstr "कोणत्याही दिवशी"
 
@@ -794,39 +889,295 @@ msgstr "आपण उपस्थित राहणार का?"
 msgid "Continue to payment · %s"
 msgstr "पेमेंटसाठी पुढे जा · %s"
 
-#: includes/seva/product-admin.php:13
+#. translators: 1: maximum quantity, 2: prasad name
+#: includes/seva/prasad.php:88
+#, php-format
+msgid "You can order up to %1$d of %2$s at a time."
+msgstr "एका वेळी %2$s जास्तीत जास्त %1$d मागवता येतात."
+
+#. translators: %s: prasad name
+#: includes/seva/prasad.php:93
+#, php-format
+msgid "Sorry, %s is not available right now."
+msgstr "क्षमस्व, %s सध्या उपलब्ध नाही."
+
+#: includes/seva/prasad.php:102
+msgid "Please choose at least one prasad item."
+msgstr "कृपया किमान एक प्रसाद निवडा."
+
+#: includes/seva/prasad.php:108
+msgid "Prasad cannot be sent by post at the moment. Please choose to collect it at the temple."
+msgstr "सध्या प्रसाद पोस्टाने पाठवता येत नाही. कृपया मंदिरात घेण्याचा पर्याय निवडा."
+
+#. translators: %s: prasad name
+#: includes/seva/prasad.php:113
+#, php-format
+msgid "%s is made fresh, so it can only be collected at the temple."
+msgstr "%s ताजे बनवले जाते, त्यामुळे ते फक्त मंदिरातच घेता येते."
+
+#: includes/seva/prasad.php:120
+msgid "Please choose the day you will collect the prasad."
+msgstr "कृपया प्रसाद घेण्याचा दिवस निवडा."
+
+#. translators: %d: number of days
+#: includes/seva/prasad.php:123
+#, php-format
+msgid "Please choose a collection day between tomorrow and %d days from today."
+msgstr "कृपया उद्यापासून पुढील %d दिवसांतील एक दिवस निवडा."
+
+#: includes/seva/prasad.php:149
+msgid "Delivery"
+msgstr "पाठवणी"
+
+#: includes/seva/prasad.php:149
+msgid "By post"
+msgstr "पोस्टाने"
+
+#: includes/seva/prasad.php:151
+msgid "Collect at the temple on"
+msgstr "मंदिरात घेण्याचा दिवस"
+
+#: includes/seva/prasad.php:205
+msgid "Prasad orders will open soon."
+msgstr "प्रसाद नोंदणी लवकरच सुरू होईल."
+
+#: includes/seva/prasad.php:225
+msgid "Choose your prasad"
+msgstr "प्रसाद निवडा"
+
+#: includes/seva/prasad.php:245
+msgid "Collect or by post"
+msgstr "मंदिरात किंवा पोस्टाने"
+
+#: includes/seva/prasad.php:245
+msgid "Fresh: collect at the temple"
+msgstr "ताजे: फक्त मंदिरात मिळेल"
+
+#: includes/seva/prasad.php:247
+msgid "Not available right now"
+msgstr "सध्या उपलब्ध नाही"
+
+#. translators: %s: prasad name
+#: includes/seva/prasad.php:255
+#, php-format
+msgid "How many: %s"
+msgstr "किती: %s"
+
+#: includes/seva/prasad.php:258
+msgid "One less"
+msgstr "एक कमी"
+
+#: includes/seva/prasad.php:260
+msgid "One more"
+msgstr "एक जास्त"
+
+#: includes/seva/prasad.php:268
+msgid "How would you like to receive it?"
+msgstr "प्रसाद कसा मिळावा?"
+
+#: includes/seva/prasad.php:270
+#: includes/seva/prasad.php:541
+msgid "Collect at the temple"
+msgstr "मंदिरात घेईन"
+
+#. translators: %s: delivery charge, e.g. ₹100
+#: includes/seva/prasad.php:275
+#, php-format
+msgid "Send by post (%s, anywhere in India)"
+msgstr "पोस्टाने पाठवा (%s, भारतात कुठेही)"
+
+#: includes/seva/prasad.php:283
+msgid "Collection day"
+msgstr "प्रसाद घेण्याचा दिवस"
+
+#. translators: %d: number of days
+#: includes/seva/prasad.php:291
+#, php-format
+msgid "You will enter the delivery address on the next step. The prasad is posted within %d days."
+msgstr "पत्ता पुढच्या पायरीवर द्याल. प्रसाद %d दिवसांत पोस्टाने पाठवला जातो."
+
+#: includes/seva/prasad.php:294
+msgid "Items made fresh cannot be posted; they have been set to 0."
+msgstr "ताजे पदार्थ पोस्टाने पाठवता येत नाहीत; त्यांची संख्या ० केली आहे."
+
+#: includes/seva/prasad.php:389
+#, php-format
+msgid "Your prasad will be posted within %d days to the address you gave."
+msgstr "तुमचा प्रसाद %d दिवसांत तुम्ही दिलेल्या पत्त्यावर पोस्टाने पाठवला जाईल."
+
+#: includes/seva/prasad.php:391
+#, php-format
+msgid "Please collect your prasad at the temple on %s and show this receipt number at the prasad counter."
+msgstr "कृपया %s रोजी मंदिरात प्रसाद घ्या आणि प्रसाद काउंटरवर हा पावती क्रमांक दाखवा."
+
+#: includes/seva/prasad.php:520
+#: includes/seva/prasad.php:539
+msgid "Prasad Orders"
+msgstr ""
+
+#. translators: %d: number of orders waiting
+#: includes/seva/prasad.php:545
+#, php-format
+msgid "Send by post (%d)"
+msgstr ""
+
+#: includes/seva/prasad.php:574
+msgid "Tracking number (optional)"
+msgstr ""
+
+#: includes/seva/prasad.php:581
+msgid "Mark dispatched"
+msgstr ""
+
+#: includes/seva/prasad.php:581
+msgid "Mark handed over"
+msgstr ""
+
+#: includes/seva/prasad.php:624
+msgid "To prepare"
+msgstr ""
+
+#: includes/seva/prasad.php:635
+#: includes/seva/prasad.php:664
+msgid "Devotee"
+msgstr ""
+
+#: includes/seva/prasad.php:637
+#: includes/volunteers.php:492
+msgid "Message"
+msgstr ""
+
+#: includes/seva/prasad.php:638
+msgid "Handed over"
+msgstr ""
+
+#: includes/seva/prasad.php:642
+msgid "No prasad is due for collection on this day."
+msgstr ""
+
+#: includes/seva/prasad.php:665
+msgid "Address"
+msgstr ""
+
+#: includes/seva/prasad.php:675
+msgid "To pack"
+msgstr ""
+
+#: includes/seva/prasad.php:682
+msgid "Waiting to be posted"
+msgstr ""
+
+#: includes/seva/prasad.php:684
+msgid "Ordered"
+msgstr ""
+
+#: includes/seva/prasad.php:687
+msgid "Nothing is waiting to be posted."
+msgstr ""
+
+#: includes/seva/prasad.php:702
+msgid "Recently posted"
+msgstr ""
+
+#: includes/seva/prasad.php:704
+msgid "Posted"
+msgstr ""
+
+#: includes/seva/prasad.php:704
+msgid "Tracking"
+msgstr ""
+
+#: includes/seva/prasad.php:707
+msgid "Nothing has been posted yet."
+msgstr ""
+
+#. translators: %s: link to WooCommerce products
+#: includes/seva/prasad.php:773
+#, php-format
+msgid "Prasad items and their prices are managed under %s: choose \"Prasad\" in the \"Padmalaya seva\" box."
+msgstr ""
+
+#: includes/seva/prasad.php:782
+msgid "Prasad by post"
+msgstr ""
+
+#: includes/seva/prasad.php:783
+msgid "Devotees can ask for prasad to be sent by post"
+msgstr ""
+
+#: includes/seva/prasad.php:786
+msgid "Delivery charge per order (₹)"
+msgstr ""
+
+#: includes/seva/prasad.php:790
+msgid "Posted within (days)"
+msgstr ""
+
+#: includes/seva/prasad.php:792
+msgid "Shown to devotees when they order."
+msgstr ""
+
+#: includes/seva/prasad.php:795
+msgid "Save prasad settings"
+msgstr ""
+
+#: includes/seva/product-admin.php:14
 msgid "Padmalaya seva"
 msgstr ""
 
-#: includes/seva/product-admin.php:27
+#: includes/seva/product-admin.php:28
 msgid "This is the donation product used by the Donate page. Devotees choose the amount; the price here is ignored."
 msgstr ""
 
-#: includes/seva/product-admin.php:32
-msgid "List on the Book a Pooja page"
+#: includes/seva/product-admin.php:33
+msgid "Offer this as"
 msgstr ""
 
 #: includes/seva/product-admin.php:35
+msgid "Not offered on the website"
+msgstr ""
+
+#: includes/seva/product-admin.php:36
+msgid "A pooja (Book a Pooja page)"
+msgstr ""
+
+#: includes/seva/product-admin.php:37
+msgid "Prasad (Prasad page)"
+msgstr ""
+
+#: includes/seva/product-admin.php:41
 msgid "Name in Marathi"
 msgstr ""
 
-#: includes/seva/product-admin.php:39
+#: includes/seva/product-admin.php:47
 msgid "Can be booked on"
 msgstr ""
 
-#: includes/seva/product-admin.php:42
+#: includes/seva/product-admin.php:50
 msgid "Sankashti Chaturthi only"
 msgstr ""
 
-#: includes/seva/product-admin.php:46
+#: includes/seva/product-admin.php:54
 msgid "Bookings allowed per day"
 msgstr ""
 
-#: includes/seva/product-admin.php:48
+#: includes/seva/product-admin.php:56
 msgid "0 = no limit."
 msgstr ""
 
-#: includes/seva/product-admin.php:50
+#: includes/seva/product-admin.php:62
+msgid "Can be sent by post"
+msgstr ""
+
+#: includes/seva/product-admin.php:63
+msgid "Leave unticked for prasad made fresh, which devotees collect at the temple."
+msgstr ""
+
+#: includes/seva/product-admin.php:65
+msgid "To pause an item, set it to \"Out of stock\" under Product data → Inventory."
+msgstr ""
+
+#: includes/seva/product-admin.php:67
 msgid "Price: set it under Product data → General. Description: use the short description."
 msgstr ""
 
@@ -885,12 +1236,194 @@ msgid "The festival calendar will be updated soon."
 msgstr "उत्सव दिनदर्शिका लवकरच अद्ययावत केली जाईल."
 
 #: includes/shortcodes.php:222
+#: includes/volunteers.php:53
 msgid "Angarki Chaturthi"
 msgstr "अंगारकी चतुर्थी"
 
 #: includes/shortcodes.php:226
 msgid "Utsav"
 msgstr "उत्सव"
+
+#: includes/volunteers.php:22
+#: includes/volunteers.php:432
+#: includes/volunteers.php:461
+msgid "Volunteers"
+msgstr "स्वयंसेवक"
+
+#: includes/volunteers.php:39
+msgid "Darshan queue and crowd care on festival days"
+msgstr "उत्सवाच्या दिवशी दर्शन रांग व गर्दी व्यवस्थापन"
+
+#: includes/volunteers.php:40
+msgid "Annadan and the prasad kitchen"
+msgstr "अन्नदान व प्रसादाचे स्वयंपाकघर"
+
+#: includes/volunteers.php:41
+msgid "Cleaning, flowers and temple upkeep"
+msgstr "स्वच्छता, फुले व मंदिराची देखभाल"
+
+#: includes/volunteers.php:42
+msgid "Parking and traffic"
+msgstr "वाहनतळ व वाहतूक"
+
+#: includes/volunteers.php:43
+msgid "First aid (doctors, nurses, trained volunteers)"
+msgstr "प्रथमोपचार (डॉक्टर, परिचारिका, प्रशिक्षित स्वयंसेवक)"
+
+#: includes/volunteers.php:44
+msgid "Office work, photography and social media"
+msgstr "कार्यालयीन काम, छायाचित्रण व सोशल मीडिया"
+
+#: includes/volunteers.php:45
+msgid "Bhajan, aarti and kirtan"
+msgstr "भजन, आरती व कीर्तन"
+
+#: includes/volunteers.php:52
+msgid "Sankashti Chaturthi days"
+msgstr "संकष्टी चतुर्थीचे दिवस"
+
+#: includes/volunteers.php:54
+msgid "Ganesh Chaturthi and Maghi Ganesh Jayanti"
+msgstr "गणेश चतुर्थी व माघी गणेश जयंती"
+
+#: includes/volunteers.php:55
+msgid "Weekends"
+msgstr "शनिवार-रविवार"
+
+#: includes/volunteers.php:56
+msgid "Whenever I am needed"
+msgstr "गरज असेल तेव्हा"
+
+#: includes/volunteers.php:63
+msgid "New"
+msgstr "नवीन"
+
+#: includes/volunteers.php:64
+msgid "Contacted"
+msgstr "संपर्क झाला"
+
+#: includes/volunteers.php:65
+msgid "Active volunteer"
+msgstr "सक्रिय स्वयंसेवक"
+
+#: includes/volunteers.php:66
+msgid "Not available"
+msgstr "उपलब्ध नाही"
+
+#: includes/volunteers.php:101
+msgid "Volunteers need to be at least 14 years old (under 18 with a parent's consent)."
+msgstr "स्वयंसेवक किमान १४ वर्षांचे असावेत (१८ वर्षांखालील असल्यास पालकांची संमती हवी)."
+
+#: includes/volunteers.php:104
+msgid "Please choose at least one way you would like to help."
+msgstr "तुम्ही कशी मदत करू इच्छिता ते किमान एक निवडा."
+
+#: includes/volunteers.php:107
+msgid "Please tell us when you can come."
+msgstr "तुम्ही केव्हा येऊ शकता ते निवडा."
+
+#: includes/volunteers.php:110
+msgid "Please agree to be contacted by the temple office."
+msgstr "कृपया मंदिर कार्यालयाने संपर्क करण्यास संमती द्या."
+
+#: includes/volunteers.php:377
+msgid "Your name"
+msgstr "तुमचे नाव"
+
+#: includes/volunteers.php:392
+msgid "Age (optional)"
+msgstr "वय (ऐच्छिक)"
+
+#: includes/volunteers.php:396
+msgid "Email (optional)"
+msgstr "ईमेल (ऐच्छिक)"
+
+#: includes/volunteers.php:403
+msgid "How would you like to help?"
+msgstr "तुम्ही कशी मदत करू इच्छिता?"
+
+#: includes/volunteers.php:408
+msgid "When can you come?"
+msgstr "तुम्ही केव्हा येऊ शकता?"
+
+#: includes/volunteers.php:413
+msgid "Anything else we should know? (optional)"
+msgstr "आणखी काही सांगायचे आहे का? (ऐच्छिक)"
+
+#: includes/volunteers.php:414
+msgid "e.g. Skills, languages, or a group from your village or college"
+msgstr "उदा. कौशल्ये, भाषा, किंवा तुमच्या गावातील वा महाविद्यालयातील गट"
+
+#: includes/volunteers.php:417
+msgid "The temple office may call me or send me a WhatsApp message about volunteering."
+msgstr "स्वयंसेवेबद्दल मंदिर कार्यालय मला फोन किंवा व्हॉट्सॲप संदेश करू शकते."
+
+#: includes/volunteers.php:419
+msgid "Sign up as a volunteer"
+msgstr "स्वयंसेवक म्हणून नोंदणी करा"
+
+#: includes/volunteers.php:420
+msgid "Your details are seen only by the temple office and are never shared."
+msgstr "तुमची माहिती फक्त मंदिर कार्यालय पाहते आणि ती कधीही इतरांना दिली जात नाही."
+
+#: includes/volunteers.php:470
+msgid "Any status"
+msgstr ""
+
+#: includes/volunteers.php:476
+msgid "Any kind of seva"
+msgstr ""
+
+#: includes/volunteers.php:489
+msgid "Volunteer"
+msgstr "स्वयंसेवक"
+
+#: includes/volunteers.php:490
+msgid "Would like to help with"
+msgstr ""
+
+#: includes/volunteers.php:491
+msgid "Can come"
+msgstr ""
+
+#: includes/volunteers.php:493
+msgid "Status and office note"
+msgstr ""
+
+#: includes/volunteers.php:497
+msgid "No volunteers yet."
+msgstr ""
+
+#. translators: %d: age
+#: includes/volunteers.php:505
+#, php-format
+msgid "age %d"
+msgstr ""
+
+#. translators: %d: age
+#: includes/volunteers.php:506
+msgid "app"
+msgstr ""
+
+#: includes/volunteers.php:506
+msgid "website"
+msgstr ""
+
+#: includes/volunteers.php:521
+msgid "Office note"
+msgstr ""
+
+#: includes/volunteers.php:522
+msgid "Save"
+msgstr ""
+
+#: includes/volunteers.php:523
+msgid "Remove this volunteer and their details?"
+msgstr ""
+
+#: includes/volunteers.php:523
+msgid "Remove"
+msgstr ""
 
 #: assets/blocks-editor.js:40
 msgid "How many to show"

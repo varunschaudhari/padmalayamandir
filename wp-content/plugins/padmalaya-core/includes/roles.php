@@ -2,15 +2,16 @@
 /**
  * Staff roles, so each person sees only what their job needs:
  *
- *   Temple Accountant  Donations report, Pooja Bookings, WooCommerce orders and refunds
+ *   Temple Accountant  Donations report, Pooja Bookings, Prasad Orders, WooCommerce orders and refunds
  *   Pooja Desk         Pooja Bookings only (the priests' daily list)
- *   Editor (core)      Pages, news, gallery, darshan timings, festivals
+ *   Prasad Counter     Prasad Orders only (collection list, parcels to post)
+ *   Editor (core)      Pages, news, gallery, darshan timings, festivals, volunteers
  *   Administrator      Everything
  */
 
 defined( 'ABSPATH' ) || exit;
 
-const PDM_ROLES_VERSION = '1';
+const PDM_ROLES_VERSION = '2';
 
 add_action(
 	'init',
@@ -27,6 +28,7 @@ add_action(
 function pdm_sync_roles(): void {
 	remove_role( 'pdm_accountant' );
 	remove_role( 'pdm_pooja_desk' );
+	remove_role( 'pdm_prasad_counter' );
 
 	add_role(
 		'pdm_accountant',
@@ -36,6 +38,7 @@ function pdm_sync_roles(): void {
 			'view_admin_dashboard'     => true, // Lets WooCommerce allow wp-admin access.
 			'pdm_view_donations'       => true,
 			'pdm_view_bookings'        => true,
+			'pdm_manage_prasad'        => true,
 			'view_woocommerce_reports' => true,
 			'edit_shop_orders'         => true,
 			'edit_others_shop_orders'  => true,
@@ -54,11 +57,28 @@ function pdm_sync_roles(): void {
 		)
 	);
 
+	add_role(
+		'pdm_prasad_counter',
+		'Prasad Counter',
+		array(
+			'read'                 => true,
+			'view_admin_dashboard' => true,
+			'pdm_manage_prasad'    => true,
+		)
+	);
+
 	foreach ( array( 'administrator', 'shop_manager' ) as $name ) {
 		$role = get_role( $name );
 		if ( $role ) {
 			$role->add_cap( 'pdm_view_donations' );
 			$role->add_cap( 'pdm_view_bookings' );
+			$role->add_cap( 'pdm_manage_prasad' );
+		}
+	}
+	foreach ( array( 'administrator', 'editor' ) as $name ) {
+		$role = get_role( $name );
+		if ( $role ) {
+			$role->add_cap( 'pdm_manage_volunteers' );
 		}
 	}
 }

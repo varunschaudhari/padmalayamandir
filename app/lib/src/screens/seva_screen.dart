@@ -9,9 +9,11 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'donate_screen.dart';
 import 'pooja_screen.dart';
+import 'prasad_screen.dart';
 import 'receipt_screen.dart';
+import 'volunteer_screen.dart';
 
-/// Seva tab: donate, the list of poojas, and the devotee's receipts.
+/// Seva tab: donate, prasad, volunteering, the list of poojas, and the devotee's receipts.
 class SevaScreen extends StatefulWidget {
   const SevaScreen({super.key});
 
@@ -85,35 +87,25 @@ class _SevaScreenState extends State<SevaScreen> {
                   ),
                   const SizedBox(height: 14),
                 ],
-                Card(
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    onTap: () => _push(const DonateScreen()),
-                    child: Padding(
-                      padding: const EdgeInsets.all(20),
-                      child: Row(
-                        children: [
-                          CircleAvatar(
-                            radius: 28,
-                            backgroundColor: saffron.withValues(alpha: 0.12),
-                            child: const Icon(Icons.volunteer_activism, color: saffronText, size: 28),
-                          ),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(t.donateTitle, style: Theme.of(context).textTheme.titleLarge),
-                                const SizedBox(height: 4),
-                                Text(t.donateIntro, style: const TextStyle(color: muted)),
-                              ],
-                            ),
-                          ),
-                          const Icon(Icons.chevron_right, color: muted),
-                        ],
-                      ),
-                    ),
-                  ),
+                _SevaTile(
+                  icon: Icons.volunteer_activism,
+                  title: t.donateTitle,
+                  text: t.donateIntro,
+                  onTap: () => _push(const DonateScreen()),
+                ),
+                const SizedBox(height: 10),
+                _SevaTile(
+                  icon: Icons.rice_bowl_outlined,
+                  title: t.prasadTitle,
+                  text: t.sevaPrasadIntro,
+                  onTap: () => _push(const PrasadScreen()),
+                ),
+                const SizedBox(height: 10),
+                _SevaTile(
+                  icon: Icons.groups_2_outlined,
+                  title: t.volunteerTitle,
+                  text: t.sevaVolunteerIntro,
+                  onTap: () => _push(const VolunteerScreen()),
                 ),
                 const SizedBox(height: 24),
                 Text(t.poojasTitle, style: Theme.of(context).textTheme.headlineSmall),
@@ -127,6 +119,49 @@ class _SevaScreenState extends State<SevaScreen> {
               ],
             );
           },
+        ),
+      ),
+    );
+  }
+}
+
+class _SevaTile extends StatelessWidget {
+  const _SevaTile({required this.icon, required this.title, required this.text, required this.onTap});
+
+  final IconData icon;
+  final String title;
+  final String text;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(18),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 26,
+                backgroundColor: saffron.withValues(alpha: 0.12),
+                child: Icon(icon, color: saffronText, size: 26),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: Theme.of(context).textTheme.titleLarge),
+                    const SizedBox(height: 4),
+                    Text(text, style: const TextStyle(color: muted)),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right, color: muted),
+            ],
+          ),
         ),
       ),
     );

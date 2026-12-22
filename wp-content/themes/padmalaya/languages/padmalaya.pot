@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T21:03:50+00:00\n"
-"Project-Id-Version: Padmalaya 0.1.0\n"
+"POT-Creation-Date: 2026-12-22T03:39:06+00:00\n"
+"Project-Id-Version: Padmalaya 0.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/padmalaya\n"
 "X-Domain: padmalaya\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -117,14 +117,14 @@ msgid "Every offering, large or small, supports the daily pooja, festival seva, 
 msgstr ""
 
 #: patterns/donate-cta.php:25
-#: patterns/seva.php:22
+#: patterns/seva.php:24
 msgid "Donate now"
 msgstr ""
 
 #: patterns/donate-cta.php:29
 #: patterns/footer.php:18
 #: patterns/hero.php:38
-#: patterns/seva.php:30
+#: patterns/seva.php:32
 msgid "Book a pooja"
 msgstr ""
 
@@ -164,6 +164,7 @@ msgid "History"
 msgstr ""
 
 #: patterns/footer.php:12
+#: patterns/seva.php:62
 msgid "Festival calendar"
 msgstr ""
 
@@ -179,60 +180,66 @@ msgstr ""
 #: patterns/footer.php:17
 #: patterns/header.php:60
 #: patterns/hero.php:34
-#: patterns/seva.php:20
+#: patterns/seva.php:22
 msgid "Donate"
 msgstr ""
 
 #: patterns/footer.php:19
-#: patterns/seva.php:36
-msgid "Live darshan"
+#: patterns/seva.php:40
+msgid "Order prasad"
 msgstr ""
 
 #: patterns/footer.php:20
-msgid "Volunteer"
+#: patterns/seva.php:46
+msgid "Live darshan"
 msgstr ""
 
 #: patterns/footer.php:21
+#: patterns/seva.php:54
+msgid "Volunteer"
+msgstr ""
+
+#: patterns/footer.php:22
 msgid "Plan your visit"
 msgstr ""
 
-#: patterns/footer.php:47
+#: patterns/footer.php:48
 #: patterns/header.php:15
 msgid "Visit"
 msgstr ""
 
-#: patterns/footer.php:49
+#: patterns/footer.php:50
 #: patterns/reach.php:13
 msgid "Padmalaya (Mukhpat), Taluka Erandol"
 msgstr ""
 
-#: patterns/footer.php:50
+#: patterns/footer.php:51
 msgid "District Jalgaon, Maharashtra 425109"
 msgstr ""
 
-#: patterns/footer.php:53
+#: patterns/footer.php:54
 #: patterns/visit.php:26
 msgid "Get directions"
 msgstr ""
 
-#: patterns/footer.php:55
 #: patterns/footer.php:56
+#: patterns/footer.php:57
 msgid "Explore"
 msgstr ""
 
-#: patterns/footer.php:59
 #: patterns/footer.php:60
+#: patterns/footer.php:61
 #: patterns/header.php:13
 msgid "Seva"
 msgstr ""
 
 #. translators: %s: year
-#: patterns/footer.php:65
+#: patterns/footer.php:66
 #, php-format
 msgid "© %s Shri Kshetra Padmalaya"
 msgstr ""
 
-#: patterns/footer.php:66
+#: patterns/footer.php:67
 msgid "Darshan hours are India Standard Time. Timings may change on festival days."
 msgstr ""
 
@@ -329,43 +336,55 @@ msgctxt "Pattern title"
 msgid "Seva (devotee services)"
 msgstr ""
 
-#: patterns/seva.php:21
+#: patterns/seva.php:23
 msgid "Support the daily pooja, festival seva and the upkeep of the temple. Pay securely by UPI, card or netbanking and get an instant receipt."
 msgstr ""
 
-#: patterns/seva.php:28
+#: patterns/seva.php:30
 msgid "Pooja & abhishek"
 msgstr ""
 
-#: patterns/seva.php:29
+#: patterns/seva.php:31
 msgid "Book an abhishek or pooja for a date of your choice, performed in your family's name."
 msgstr ""
 
-#: patterns/seva.php:37
+#: patterns/seva.php:38
+msgid "Prasad"
+msgstr ""
+
+#: patterns/seva.php:39
+msgid "Order modak, laddu and other prasad to collect at the temple, or have it sent to your home by post."
+msgstr ""
+
+#: patterns/seva.php:47
 msgid "Join the aarti from wherever you are, streamed live on Sankashti and festival days."
 msgstr ""
 
-#: patterns/seva.php:38
+#: patterns/seva.php:48
 msgid "Watch live"
 msgstr ""
 
-#: patterns/seva.php:44
-msgid "Prasad & stay"
+#: patterns/seva.php:55
+msgid "Lend a hand on Sankashti and festival days: darshan queues, annadan, upkeep and more."
 msgstr ""
 
-#: patterns/seva.php:45
-msgid "Order prasad by post, or find a place to stay for your visit to the kshetra."
+#: patterns/seva.php:56
+msgid "Become a volunteer"
 msgstr ""
 
-#: patterns/seva.php:46
-msgid "Coming soon"
+#: patterns/seva.php:63
+msgid "Every Sankashti with its moonrise time, and the festivals of the year, ready to add to your phone's calendar."
 msgstr ""
 
-#: patterns/seva.php:59
+#: patterns/seva.php:64
+msgid "See the calendar"
+msgstr ""
+
+#: patterns/seva.php:77
 msgid "Offer your seva"
 msgstr ""
 
-#: patterns/seva.php:62
+#: patterns/seva.php:80
 msgid "Whether you are at the temple or far away, there are many ways to take part in the daily worship of Shri Ganesh at Padmalaya."
 msgstr ""
 

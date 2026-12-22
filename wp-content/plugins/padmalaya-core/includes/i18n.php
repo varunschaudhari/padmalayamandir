@@ -20,8 +20,22 @@ add_action(
 	1
 );
 
+/**
+ * Is the visitor reading Marathi? On the website that is the page language;
+ * in the app's API it is the ?lang= the app asked for (see pdm_api_lang()).
+ */
 function pdm_is_marathi(): bool {
-	return str_starts_with( (string) get_locale(), 'mr' );
+	$forced = pdm_force_lang();
+	return '' !== $forced ? 'mr' === $forced : str_starts_with( (string) get_locale(), 'mr' );
+}
+
+/** Set (or read) the language for this request regardless of the site locale: 'mr', 'en' or '' (none). */
+function pdm_force_lang( ?string $lang = null ): string {
+	static $forced = '';
+	if ( null !== $lang ) {
+		$forced = in_array( $lang, array( 'mr', 'en' ), true ) ? $lang : '';
+	}
+	return $forced;
 }
 
 /** "मराठी" + " · English" style label; the English half is hidden on Marathi pages. */
@@ -107,6 +121,7 @@ function pdm_purge_personal_strings(): int {
 	$values = array();
 	foreach ( wc_get_orders( array( 'limit' => -1, 'status' => 'any', 'type' => 'shop_order' ) ) as $order ) {
 		array_push( $values, $order->get_billing_first_name(), $order->get_billing_last_name(), $order->get_formatted_billing_full_name(), $order->get_billing_email(), $order->get_billing_phone(), $order->get_customer_note() );
+		array_push( $values, $order->get_billing_address_1(), $order->get_billing_address_2(), $order->get_billing_city(), $order->get_billing_postcode() ); // Prasad by post.
 		foreach ( $order->get_items() as $item ) {
 			foreach ( array( '_pdm_names', '_pdm_gotra', '_pdm_sankalp', '_pdm_on_behalf' ) as $key ) {
 				$values[] = (string) $item->get_meta( $key );

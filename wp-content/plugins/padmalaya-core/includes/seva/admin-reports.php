@@ -380,6 +380,7 @@ function pdm_render_seva_settings_page(): void {
 			</table>
 			<?php submit_button(); ?>
 		</form>
+		<?php pdm_render_prasad_settings(); ?>
 	</div>
 	<?php
 }

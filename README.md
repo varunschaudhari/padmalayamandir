@@ -43,7 +43,7 @@ The theme handles presentation and the plugin handles data, so the trust's data 
 
 Time-dependent text is rendered on the server and re-checked in the browser by `live.js`, so it stays correct behind a page cache.
 
-## Donations and pooja bookings
+## Donations, pooja bookings and prasad
 
 These use WooCommerce with the official Razorpay plugin. `setup.sh` installs both.
 
@@ -51,10 +51,14 @@ These use WooCommerce with the official Razorpay plugin. `setup.sh` installs bot
 - **/book-pooja/**: one card per pooja with a booking form: date, name(s) for the sankalp, gotra, occasion, and whether they will attend.
   - Some poojas can be booked only on a Sankashti; their dates come from the festival calendar.
   - Each pooja can have a daily limit. Once the limit is reached, further bookings for that day are refused.
-- **Checkout**: asks only for name, mobile number, email and town. It has no address fields, shipping, coupons or tax.
+- **/prasad/**: prasad items with a quantity for each. The devotee chooses how to receive them:
+  - **Collect at the temple** on a day they pick, from tomorrow up to 30 days ahead. They show the receipt number at the prasad counter.
+  - **By post** anywhere in India, for a flat delivery charge per order (₹100 by default). Items made fresh, such as ukadiche modak, can only be collected. Staff can switch postal delivery off.
+- **Checkout**: asks only for name, mobile number, email and town. The delivery address appears only for prasad sent by post. There is no shipping set-up, coupons or tax.
 - **After payment**: the devotee sees their receipt number.
   - Donation-only orders are marked *completed* straight away.
   - Pooja orders stay *processing* until the pooja is performed.
+  - Prasad orders stay *processing* until staff mark them handed over or posted, which completes the order and emails the devotee.
 
 ### Payments
 
@@ -71,6 +75,12 @@ These use WooCommerce with the official Razorpay plugin. `setup.sh` installs bot
 |---|---|---|
 | `padmalaya/donate-form` | `[padmalaya_donate_form]` | The donation form |
 | `padmalaya/pooja-list` | `[padmalaya_pooja_list]` | All bookable poojas with their booking forms |
+| `padmalaya/prasad-form` | `[padmalaya_prasad_form]` | The prasad order form |
+| `padmalaya/volunteer-form` | `[padmalaya_volunteer_form]` | The volunteer signup form |
+
+## Volunteers
+
+**/volunteer/** lets devotees offer their seva. They choose how they would like to help (darshan queues, annadan, upkeep, parking, first aid, office work, bhajan) and when they can come, and agree to be contacted. A signup from the same mobile number updates the earlier one instead of adding a duplicate. Each signup is emailed to the site's admin address and listed under **Padmalaya → Volunteers**, where the office records a status and a note. Volunteers are stored privately and never appear on the public site. Bots are kept out by a hidden honeypot field and a limit of 5 signups an hour from one address.
 
 ## Inner pages
 
@@ -131,16 +141,18 @@ Notes:
 | Padmalaya → Festivals | One entry per Sankashti or utsav: date, type, moonrise. A Sankashti on a Tuesday is marked Angarki automatically. | Editor, Administrator |
 | Padmalaya → Pooja Bookings | The day's list for the priests: the next 7 days at a glance, *Mark done*, print, CSV | Pooja Desk, Accountant, Administrator |
 | Padmalaya → Donations | By date range, totals by purpose, CSV for the accounts | Accountant, Administrator |
-| Padmalaya → Seva Settings | Suggested amounts, donation purposes, minimum amount | Editor, Administrator |
-| Products | Each pooja's name, price, description, and the *Padmalaya seva* box (Marathi name, which days, daily limit) | Administrator |
+| Padmalaya → Prasad Orders | What to prepare and hand over each day (with item totals for the kitchen), parcels to post with a tracking number, print | Prasad Counter, Accountant, Administrator |
+| Padmalaya → Volunteers | Signups by status and kind of seva, status and office note, CSV | Editor, Administrator |
+| Padmalaya → Seva Settings | Suggested amounts, donation purposes, minimum amount; prasad by post on or off, delivery charge, days to post | Editor, Administrator |
+| Products | Each pooja's or prasad item's name, price and description, and the *Padmalaya seva* box (Marathi name; for poojas which days and the daily limit; for prasad whether it can be posted). Mark an item *Out of stock* to pause it. | Administrator |
 | WooCommerce → Orders | Full order details and refunds | Accountant, Administrator |
 | Pages, News, Site Editor | Everything else | Editor, Administrator |
 
-Staff roles are created by the plugin. **Temple Accountant** and **Pooja Desk** see only their own screens; use the core **Editor** role for content staff. CSV files include a byte-order mark so Excel shows Marathi text correctly.
+Staff roles are created by the plugin. **Temple Accountant**, **Pooja Desk** and **Prasad Counter** see only their own screens; use the core **Editor** role for content staff, who also look after volunteers. CSV files include a byte-order mark so Excel shows Marathi text correctly.
 
 ## Android app
 
-`app/` is a Flutter app for devotees and the temple office, built on GitHub Actions; see [app/README.md](app/README.md). It reads and writes through the site's REST API (`/wp-json/padmalaya/v1`, in `includes/api.php`), so the app and the website always show the same timings, festivals, poojas and bookings. Staff sign in with their website account, and the app receives an application password that is deleted when they sign out. Payments in the app use the website's Razorpay keys.
+`app/` is a Flutter app for devotees and the temple office, built on GitHub Actions; see [app/README.md](app/README.md). It reads and writes through the site's REST API (`/wp-json/padmalaya/v1`, in `includes/api.php`), so the app and the website always show the same timings, festivals, poojas, prasad and bookings. Devotees can order prasad and sign up as volunteers in the app too, and the temple office gets the prasad counter and volunteer lists there. Staff sign in with their website account, and the app receives an application password that is deleted when they sign out. Payments in the app use the website's Razorpay keys.
 
 ## Putting it on a server
 
@@ -158,6 +170,8 @@ Staff roles are created by the plugin. **Temple Accountant** and **Pooja Desk** 
 - [ ] Get the trust's registered name, registration number, contact details and 80G status.
 - [ ] A native Marathi speaker from the trust reviews the Marathi text: the two `.po` files, `woocommerce-mr.php` and `translations-mr.json`. The Marathi spelling of "Mukhpat" also needs confirming; it is left out of the Marathi address for now.
 - [ ] The trust confirms the poojas, prices, daily limits and donation purposes. The seeded ones in `scripts/data/seva.json` are examples.
+- [ ] The trust confirms the prasad items, prices, which can be posted, the delivery charge, and where the prasad counter is. The seeded prasad is an example too.
+- [ ] Set the site's admin email (*Settings → General*) to the temple office's address: new volunteer signups are emailed there.
 - [ ] The trust opens its own Razorpay account (KYC in the trust's name and bank account). Switch from test keys to live keys only after the trust approves the site.
 - [ ] If the trust has 80G registration, add PAN collection and 80G receipts (Phase 2).
 - [ ] Replace the home page mantra, `assets/audio/mantra.mp3`. It is a placeholder of unknown origin, so it must not go public. Use the trust's own recording, or a licensed one such as [*Om Gam Ganapataye* by SergeQuadrado](https://pixabay.com/music/meditationspiritual-om-gam-ganapataye-300574/) (Pixabay Content License, free to use, no credit needed).

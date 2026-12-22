@@ -52,4 +52,90 @@ void main() {
     expect(f.isAngarki, isTrue);
     expect(f.day, DateTime(2027, 6, 22));
   });
+  test('prasad catalogue from the API', () {
+    final c = PrasadCatalog.fromJson({
+      'items': [
+        {'id': 113, 'name': 'उकडीचे मोदक', 'price': 221, 'description': '', 'postable': false, 'available': true, 'image': ''},
+        {'id': 116, 'name': 'पंचखाद्य प्रसाद', 'price': '51', 'description': 'x', 'postable': true},
+      ],
+      'max_qty': 20,
+      'pickup': {'from': '2026-12-23', 'to': '2027-01-21', 'note': 'n'},
+      'post': {
+        'enabled': true,
+        'fee': 100,
+        'dispatch_days': 3,
+        'states': [
+          {'code': 'MH', 'name': 'Maharashtra'},
+        ],
+      },
+    });
+    expect(c.items, hasLength(2));
+    expect(c.items.first.postable, isFalse);
+    expect(c.items.last.price, 51);
+    expect(c.items.last.available, isTrue);
+    expect(c.fee, 100);
+    expect(c.states.single.code, 'MH');
+  });
+
+  test('prasad receipt: title, postage line and delivery', () {
+    final r = Receipt.fromJson({
+      'order_id': 120,
+      'order_key': 'wc_order_x',
+      'number': '120',
+      'paid': true,
+      'total': 611,
+      'items': [
+        {'type': 'prasad', 'name': 'Khava Modak', 'qty': 2, 'amount': 360},
+        {'type': 'prasad', 'name': 'Prasad Box', 'qty': 1, 'amount': 151},
+        {'type': 'fee', 'name': 'Delivery by post', 'qty': 1, 'amount': 100},
+      ],
+      'prasad': {'fulfil': 'post', 'pickup': '', 'address': 'Plot 7, Jalgaon, 425001', 'done': true, 'tracking': 'EE123456789IN'},
+    });
+    expect(r.title, '2 × Khava Modak, 1 × Prasad Box');
+    expect(r.prasad?.byPost, isTrue);
+    expect(r.prasad?.tracking, 'EE123456789IN');
+    expect(r.items.where((i) => i.type == 'fee').single.amount, 100);
+  });
+
+  test('staff session keeps the prasad and volunteer permissions', () {
+    final s = StaffSession.fromLogin('desk', {
+      'app_password': 'abcd',
+      'profile': {
+        'username': 'desk',
+        'name': 'Desk',
+        'can': {'bookings': false, 'donations': false, 'prasad': true, 'volunteers': false, 'edit': false},
+      },
+    });
+    final back = StaffSession.fromJson(s.toJson());
+    expect(back.canPrasad, isTrue);
+    expect(back.canVolunteers, isFalse);
+    expect(back.appPassword, 'abcd');
+  });
+
+  test('volunteer list from the API', () {
+    final l = VolunteerList.fromJson({
+      'counts': {'new': 1, 'contacted': 2, 'active': 0, 'inactive': 0},
+      'statuses': [
+        {'key': 'new', 'label': 'New'},
+      ],
+      'volunteers': [
+        {
+          'id': 5,
+          'name': 'Asha Patil',
+          'phone': '9800000003',
+          'age': 24,
+          'interests': [
+            {'key': 'crowd', 'label': 'Crowd care'},
+          ],
+          'availability': [],
+          'status': 'contacted',
+          'source': 'app',
+          'signed_up': '2026-12-22T09:00:00+05:30',
+        },
+      ],
+    });
+    expect(l.counts['contacted'], 2);
+    expect(l.volunteers.single.interests.single.key, 'crowd');
+    expect(l.volunteers.single.signedUp, isNotNull);
+  });
 }

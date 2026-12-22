@@ -8,15 +8,19 @@
  *   GET  /festivals              upcoming Sankashti and festivals
  *   GET  /poojas                 poojas that can be booked
  *   GET  /poojas/{id}/dates      which dates are open for one pooja
- *   POST /seva/order             place a donation or pooja booking (returns the Razorpay order)
+ *   GET  /prasad                 prasad items, collection days and postage
+ *   POST /seva/order             place a donation, pooja booking or prasad order (returns the Razorpay order)
  *   POST /seva/confirm           confirm the Razorpay payment (signature checked here)
  *   GET  /seva/receipt           a receipt, with the order key as proof
+ *   GET  /volunteer              the volunteer form's choices; POST /volunteer signs up
  *
  * Temple office (signs in with the website account; the app receives an
  * application password and sends it as HTTP Basic auth from then on):
  *   POST /auth/login, GET /auth/me, POST /auth/logout
  *   GET  /staff/bookings, POST /staff/bookings/{item}     pooja list, mark done
  *   GET  /staff/donations                                  donations report
+ *   GET  /staff/prasad, POST /staff/prasad/{order}         collection list and parcels, handed over / posted
+ *   GET  /staff/volunteers, POST /staff/volunteers/{id}    volunteers, status and office note
  *   GET|POST /staff/timings                                darshan and aarti timings
  *   GET|POST /staff/festivals, POST|DELETE /staff/festivals/{id}
  *
@@ -70,6 +74,8 @@ function pdm_api_routes(): void {
 		),
 		'/poojas'                       => array( 'GET', 'pdm_api_poojas', $public, $lang ),
 		'/poojas/(?P<id>\d+)/dates'     => array( 'GET', 'pdm_api_pooja_dates', $public, $lang + $item_id ),
+		'/prasad'                       => array( 'GET', 'pdm_api_prasad', $public, $lang ),
+		'/volunteer'                    => array( 'GET,POST', 'pdm_api_volunteer', $public, $lang ),
 		'/seva/order'                   => array( 'POST', 'pdm_api_order', $public, $lang ),
 		'/seva/confirm'                 => array( 'POST', 'pdm_api_confirm', $public, $lang ),
 		'/seva/receipt'                 => array( 'GET', 'pdm_api_receipt', $public, $lang ),
@@ -79,6 +85,10 @@ function pdm_api_routes(): void {
 		'/staff/bookings'               => array( 'GET', 'pdm_api_staff_bookings', $staff( 'pdm_view_bookings' ), $lang ),
 		'/staff/bookings/(?P<id>\d+)'   => array( 'POST', 'pdm_api_staff_booking_done', $staff( 'pdm_view_bookings' ), $item_id ),
 		'/staff/donations'              => array( 'GET', 'pdm_api_staff_donations', $staff( 'pdm_view_donations' ), $lang ),
+		'/staff/prasad'                 => array( 'GET', 'pdm_api_staff_prasad', $staff( 'pdm_manage_prasad' ), $lang ),
+		'/staff/prasad/(?P<id>\d+)'     => array( 'POST', 'pdm_api_staff_prasad_done', $staff( 'pdm_manage_prasad' ), $lang + $item_id ),
+		'/staff/volunteers'             => array( 'GET', 'pdm_api_staff_volunteers', $staff( PDM_VOLUNTEER_CAP ), $lang ),
+		'/staff/volunteers/(?P<id>\d+)' => array( 'POST', 'pdm_api_staff_volunteer', $staff( PDM_VOLUNTEER_CAP ), $lang + $item_id ),
 		'/staff/timings'                => array( 'GET,POST', 'pdm_api_staff_timings', $staff( PDM_ADMIN_CAP ), array() ),
 		'/staff/festivals'              => array( 'GET,POST', 'pdm_api_staff_festivals', $staff( PDM_ADMIN_CAP ), $lang ),
 		'/staff/festivals/(?P<id>\d+)'  => array( 'POST,DELETE', 'pdm_api_staff_festival', $staff( PDM_ADMIN_CAP ), $lang + $item_id ),
@@ -102,6 +112,7 @@ function pdm_api_routes(): void {
 
 function pdm_api_lang( WP_REST_Request $r ): string {
 	$lang = 'mr' === $r->get_param( 'lang' ) ? 'mr' : 'en';
+	pdm_force_lang( $lang ); // Seva and prasad names, purposes and WooCommerce wording follow the app's language.
 	if ( 'mr' === $lang ) {
 		// Plugin messages (validation errors) in Marathi, whatever the site locale.
 		unload_textdomain( 'padmalaya-core' );
@@ -371,6 +382,92 @@ function pdm_api_pooja_dates( WP_REST_Request $r ) {
 	);
 }
 
+function pdm_api_prasad( WP_REST_Request $r ) {
+	$lang = pdm_api_lang( $r );
+	if ( ! pdm_api_seva_ready() || ! function_exists( 'pdm_prasad_products' ) ) {
+		return rest_ensure_response( array( 'items' => array() ) );
+	}
+	$s     = pdm_prasad_settings();
+	$items = array();
+	foreach ( pdm_prasad_products() as $p ) {
+		$mr      = (string) $p->get_meta( '_pdm_mr_name' );
+		$image   = $p->get_image_id() ? wp_get_attachment_image_url( $p->get_image_id(), 'medium_large' ) : '';
+		$items[] = array(
+			'id'          => $p->get_id(),
+			'name'        => 'mr' === $lang && $mr ? $mr : $p->get_name(),
+			'name_en'     => $p->get_name(),
+			'name_mr'     => $mr,
+			'price'       => (float) $p->get_price(),
+			'description' => pdm_api_t( wp_strip_all_tags( $p->get_short_description() ?: $p->get_description() ), $lang ),
+			'postable'    => pdm_prasad_postable( $p ),
+			'available'   => $p->is_in_stock(),
+			'image'       => $image ?: '',
+		);
+	}
+	$states = array();
+	foreach ( (array) WC()->countries->get_states( 'IN' ) as $code => $name ) {
+		$states[] = array(
+			'code' => $code,
+			'name' => html_entity_decode( $name, ENT_QUOTES, 'UTF-8' ),
+		);
+	}
+	return rest_ensure_response(
+		array(
+			'items'   => $items,
+			'max_qty' => PDM_PRASAD_MAX_QTY,
+			'pickup'  => array(
+				'from' => pdm_tomorrow(),
+				'to'   => pdm_prasad_last_day(),
+				'note' => __( 'Show your receipt number at the prasad counter in the temple.', 'padmalaya-core' ),
+			),
+			'post'    => array(
+				'enabled'       => $s['post'],
+				'fee'           => $s['fee'],
+				'dispatch_days' => $s['dispatch_days'],
+				'states'        => $states,
+			),
+		)
+	);
+}
+
+/** GET: the choices for the volunteer form. POST: sign up. */
+function pdm_api_volunteer( WP_REST_Request $r ) {
+	$lang    = pdm_api_lang( $r );
+	$options = static function ( array $all ) {
+		$out = array();
+		foreach ( $all as $key => $label ) {
+			$out[] = array(
+				'key'   => $key,
+				'label' => $label,
+			);
+		}
+		return $out;
+	};
+	if ( 'POST' !== $r->get_method() ) {
+		return rest_ensure_response(
+			array(
+				'interests'    => $options( pdm_volunteer_interests() ),
+				'availability' => $options( pdm_volunteer_availability() ),
+			)
+		);
+	}
+	$parsed = pdm_volunteer_parse( (array) ( $r->get_json_params() ?: $r->get_body_params() ) );
+	if ( $parsed['errors'] ) {
+		return pdm_api_error( 'invalid', implode( ' ', $parsed['errors'] ), 400, array( 'errors' => $parsed['errors'] ) );
+	}
+	if ( ! pdm_api_throttle( 'volunteer', 5, HOUR_IN_SECONDS ) ) {
+		return pdm_api_error( 'too_many', __( 'Too many attempts. Please wait a few minutes and try again.', 'padmalaya-core' ), 429 );
+	}
+	pdm_volunteer_save( $parsed['data'], 'app', $lang );
+	return rest_ensure_response(
+		array(
+			'ok'      => true,
+			'title'   => __( 'Thank you for offering your seva!', 'padmalaya-core' ),
+			'message' => __( 'The temple office will call you before the next festival to plan your seva. Ganpati Bappa Morya!', 'padmalaya-core' ),
+		)
+	);
+}
+
 /** POST /seva/order: validate exactly like the website's forms, then create a pending order. */
 function pdm_api_order( WP_REST_Request $r ) {
 	$lang = pdm_api_lang( $r );
@@ -385,11 +482,7 @@ function pdm_api_order( WP_REST_Request $r ) {
 		return pdm_api_error( 'too_many', __( 'Too many attempts. Please wait a few minutes and try again.', 'padmalaya-core' ), 429 );
 	}
 
-	$type    = 'pooja' === $r['type'] ? 'pooja' : 'donation';
-	$product = 'pooja' === $type ? wc_get_product( absint( $r['product_id'] ) ) : pdm_donation_product();
-	if ( ! $product || pdm_product_kind( $product ) !== $type ) {
-		return pdm_api_error( 'not_found', __( 'This seva is not available.', 'padmalaya-core' ), 404 );
-	}
+	$type = in_array( $r['type'], array( 'pooja', 'prasad' ), true ) ? (string) $r['type'] : 'donation';
 
 	// Devotee details (the website's checkout asks for the same).
 	$devotee = array(
@@ -398,6 +491,7 @@ function pdm_api_order( WP_REST_Request $r ) {
 		'phone'      => preg_replace( '/[^0-9+ ]/', '', (string) $r['phone'] ),
 		'email'      => sanitize_email( (string) $r['email'] ),
 		'city'       => sanitize_text_field( (string) $r['city'] ),
+		'country'    => 'IN',
 	);
 	$errors  = array();
 	if ( '' === $devotee['first_name'] ) {
@@ -410,31 +504,55 @@ function pdm_api_order( WP_REST_Request $r ) {
 		$errors[] = __( 'Please check your email address.', 'padmalaya-core' );
 	}
 
-	// Reuse the website's validation by handing it the same form fields.
-	$fields = 'pooja' === $type
-		? array(
-			'pdm_date'    => (string) $r['date'],
-			'pdm_names'   => (string) $r['names'],
-			'pdm_gotra'   => (string) $r['gotra'],
-			'pdm_sankalp' => (string) $r['sankalp'],
-			'pdm_mode'    => 'absentia' === $r['mode'] ? 'absentia' : 'attend',
-		)
-		: array(
-			'pdm_amount_other' => (string) absint( $r['amount'] ),
-			'pdm_purpose'      => (string) $r['purpose'],
-			'pdm_on_behalf'    => (string) $r['on_behalf'],
-		);
-	$saved_post = $_POST; // phpcs:ignore WordPress.Security.NonceVerification.Missing
-	$_POST      = wp_slash( $fields );
-	$parsed     = pdm_parse_seva_request( $type, $product->get_id() );
-	$_POST      = $saved_post;
-	$errors     = array_merge( $errors, $parsed['errors'] );
+	// What is being offered: [ product, quantity, line total, seva details ] per order line.
+	$lines = array();
+	$fee   = 0.0;
+	if ( 'prasad' === $type ) {
+		$qty = array();
+		foreach ( (array) $r['items'] as $line ) {
+			if ( is_array( $line ) ) {
+				$qty[ absint( $line['id'] ?? 0 ) ] = absint( $line['qty'] ?? 0 );
+			}
+		}
+		$parsed = pdm_prasad_parse( $qty, (string) $r['fulfil'], (string) $r['date'] );
+		$errors = array_merge( $errors, $parsed['errors'] );
+		foreach ( $parsed['lines'] as $line ) {
+			$lines[] = array( $line['product'], $line['qty'], (float) $line['product']->get_price() * $line['qty'], $parsed['data'] );
+		}
+		$fee = $parsed['fee'];
+		if ( 'post' === $parsed['data']['fulfil'] ) {
+			$errors = array_merge( $errors, pdm_api_delivery_address( $r, $devotee ) );
+		}
+	} else {
+		$product = 'pooja' === $type ? wc_get_product( absint( $r['product_id'] ) ) : pdm_donation_product();
+		if ( ! $product || pdm_product_kind( $product ) !== $type ) {
+			return pdm_api_error( 'not_found', __( 'This seva is not available.', 'padmalaya-core' ), 404 );
+		}
+		// Reuse the website's validation by handing it the same form fields.
+		$fields     = 'pooja' === $type
+			? array(
+				'pdm_date'    => (string) $r['date'],
+				'pdm_names'   => (string) $r['names'],
+				'pdm_gotra'   => (string) $r['gotra'],
+				'pdm_sankalp' => (string) $r['sankalp'],
+				'pdm_mode'    => 'absentia' === $r['mode'] ? 'absentia' : 'attend',
+			)
+			: array(
+				'pdm_amount_other' => (string) absint( $r['amount'] ),
+				'pdm_purpose'      => (string) $r['purpose'],
+				'pdm_on_behalf'    => (string) $r['on_behalf'],
+			);
+		$saved_post = $_POST; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$_POST      = wp_slash( $fields );
+		$parsed     = pdm_parse_seva_request( $type, $product->get_id() );
+		$_POST      = $saved_post;
+		$errors     = array_merge( $errors, $parsed['errors'] );
+		$pdm        = $parsed['data'];
+		$lines[]    = array( $product, 1, 'donation' === $type ? (float) ( $pdm['amount'] ?? 0 ) : (float) $product->get_price(), $pdm );
+	}
 	if ( $errors ) {
 		return pdm_api_error( 'invalid', implode( ' ', $errors ), 400, array( 'errors' => $errors ) );
 	}
-
-	$pdm    = $parsed['data'];
-	$amount = 'donation' === $type ? (float) $pdm['amount'] : (float) $product->get_price();
 
 	$order = wc_create_order(
 		array(
@@ -442,31 +560,27 @@ function pdm_api_order( WP_REST_Request $r ) {
 			'created_via' => 'padmalaya-app',
 		)
 	);
-	$item  = new WC_Order_Item_Product();
-	$item->set_product( $product );
-	$item->set_quantity( 1 );
-	$item->set_subtotal( $amount );
-	$item->set_total( $amount );
-	foreach ( pdm_seva_display_rows( $pdm ) as $label => $value ) {
-		$item->add_meta_data( $label, $value, true );
-	}
-	foreach ( array( 'type', 'date', 'amount', 'purpose', 'on_behalf', 'names', 'gotra', 'sankalp', 'mode' ) as $key ) {
-		if ( isset( $pdm[ $key ] ) && '' !== $pdm[ $key ] ) {
-			$item->add_meta_data( '_pdm_' . $key, $pdm[ $key ], true );
+	foreach ( $lines as [ $product, $qty, $line_total, $pdm ] ) {
+		$item = new WC_Order_Item_Product();
+		$item->set_product( $product );
+		$item->set_quantity( $qty );
+		$item->set_subtotal( $line_total );
+		$item->set_total( $line_total );
+		foreach ( pdm_seva_display_rows( $pdm ) as $label => $value ) {
+			$item->add_meta_data( $label, $value, true );
 		}
+		pdm_add_seva_item_meta( $item, $pdm );
+		$order->add_item( $item );
 	}
-	$order->add_item( $item );
-	$order->set_address(
-		array(
-			'first_name' => $devotee['first_name'],
-			'last_name'  => $devotee['last_name'],
-			'phone'      => $devotee['phone'],
-			'email'      => $devotee['email'],
-			'city'       => $devotee['city'],
-			'country'    => 'IN',
-		),
-		'billing'
-	);
+	if ( $fee > 0 ) {
+		$postage = new WC_Order_Item_Fee();
+		$postage->set_name( __( 'Delivery by post', 'padmalaya-core' ) );
+		$postage->set_amount( (string) $fee );
+		$postage->set_total( (string) $fee );
+		$postage->set_tax_status( 'none' );
+		$order->add_item( $postage );
+	}
+	$order->set_address( $devotee, 'billing' );
 	$order->set_customer_ip_address( WC_Geolocation::get_ip_address() );
 	$order->set_customer_user_agent( 'Padmalaya app' );
 	$order->update_meta_data( '_pdm_app_lang', $lang );
@@ -479,6 +593,7 @@ function pdm_api_order( WP_REST_Request $r ) {
 	}
 	$order->calculate_totals( false );
 	$order->save();
+	$amount = (float) $order->get_total();
 
 	$out = array(
 		'order_id'  => $order->get_id(),
@@ -525,7 +640,7 @@ function pdm_api_order( WP_REST_Request $r ) {
 			'amount'      => (int) round( $amount * 100 ),
 			'currency'    => 'INR',
 			'name'        => pdm_api_t( get_bloginfo( 'name' ), $lang ),
-			'description' => 'pooja' === $type ? ( 'mr' === $lang && pdm_pooja_config( $product )['mr'] ? pdm_pooja_config( $product )['mr'] : $product->get_name() ) : pdm_api_t( $product->get_name(), $lang ),
+			'description' => pdm_api_order_description( $type, $lines, $lang ),
 			'prefill'     => array(
 				'name'    => trim( $devotee['first_name'] . ' ' . $devotee['last_name'] ),
 				'contact' => $devotee['phone'],
@@ -535,6 +650,44 @@ function pdm_api_order( WP_REST_Request $r ) {
 	}
 
 	return rest_ensure_response( $out );
+}
+
+/** Checks the delivery address of a prasad order and adds it to $devotee; returns errors. */
+function pdm_api_delivery_address( WP_REST_Request $r, array &$devotee ): array {
+	$states  = (array) WC()->countries->get_states( 'IN' );
+	$address = array(
+		'address_1' => mb_substr( sanitize_text_field( (string) $r['address'] ), 0, 200 ),
+		'state'     => strtoupper( sanitize_text_field( (string) $r['state'] ) ),
+		'postcode'  => preg_replace( '/\D/', '', (string) $r['pincode'] ),
+	);
+	$errors  = array();
+	if ( '' === $address['address_1'] ) {
+		$errors[] = __( 'Please enter the delivery address.', 'padmalaya-core' );
+	}
+	if ( '' === $devotee['city'] ) {
+		$errors[] = __( 'Please enter the town or city.', 'padmalaya-core' );
+	}
+	if ( ! isset( $states[ $address['state'] ] ) ) {
+		$errors[] = __( 'Please choose the state.', 'padmalaya-core' );
+	}
+	if ( 6 !== strlen( $address['postcode'] ) ) {
+		$errors[] = __( 'Please enter the 6-digit PIN code.', 'padmalaya-core' );
+	}
+	$devotee += $address;
+	return $errors;
+}
+
+/** What the devotee sees in Razorpay's checkout. */
+function pdm_api_order_description( string $type, array $lines, string $lang ): string {
+	if ( 'prasad' === $type ) {
+		return __( 'Prasad', 'padmalaya-core' );
+	}
+	$product = $lines[0][0];
+	if ( 'pooja' === $type ) {
+		$mr = pdm_pooja_config( $product )['mr'];
+		return 'mr' === $lang && $mr ? $mr : $product->get_name();
+	}
+	return pdm_api_t( $product->get_name(), $lang );
 }
 
 function pdm_api_find_order( WP_REST_Request $r ): ?WC_Order {
@@ -594,14 +747,15 @@ function pdm_api_receipt_data( WC_Order $order, string $lang ): array {
 		$product = $item->get_product();
 		$type    = (string) $item->get_meta( '_pdm_type' );
 		$name    = $item->get_name();
-		if ( $product && 'pooja' === $type && 'mr' === $lang && pdm_pooja_config( $product )['mr'] ) {
+		if ( $product && in_array( $type, array( 'pooja', 'prasad' ), true ) && 'mr' === $lang && pdm_pooja_config( $product )['mr'] ) {
 			$name = pdm_pooja_config( $product )['mr'];
-		} elseif ( 'pooja' !== $type ) {
+		} elseif ( ! in_array( $type, array( 'pooja', 'prasad' ), true ) ) {
 			$name = pdm_api_t( $name, $lang );
 		}
 		$items[] = array(
 			'type'      => $type,
 			'name'      => $name,
+			'qty'       => (int) $item->get_quantity(),
 			'amount'    => (float) $item->get_total(),
 			'date'      => (string) $item->get_meta( '_pdm_date' ),
 			'names'     => (string) $item->get_meta( '_pdm_names' ),
@@ -610,6 +764,25 @@ function pdm_api_receipt_data( WC_Order $order, string $lang ): array {
 			'mode'      => (string) $item->get_meta( '_pdm_mode' ),
 			'purpose'   => pdm_api_t( (string) $item->get_meta( '_pdm_purpose' ), $lang ),
 			'on_behalf' => (string) $item->get_meta( '_pdm_on_behalf' ),
+		);
+	}
+	foreach ( $order->get_fees() as $fee ) {
+		$items[] = array(
+			'type'   => 'fee',
+			'name'   => $fee->get_name(),
+			'qty'    => 1,
+			'amount' => (float) $fee->get_total(),
+		);
+	}
+	$prasad = function_exists( 'pdm_prasad_order_info' ) ? pdm_prasad_order_info( $order, $lang ) : null;
+	if ( $prasad ) {
+		$row    = pdm_prasad_row( $order, $lang );
+		$prasad = array(
+			'fulfil'   => $prasad['fulfil'],
+			'pickup'   => $prasad['pickup'],
+			'address'  => $row['address'],
+			'done'     => $prasad['done'] && $order->is_paid(),
+			'tracking' => $prasad['tracking'],
 		);
 	}
 	$created = $order->get_date_created();
@@ -625,6 +798,7 @@ function pdm_api_receipt_data( WC_Order $order, string $lang ): array {
 		'transaction_id' => $order->get_transaction_id(),
 		'devotee'        => trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() ),
 		'items'          => $items,
+		'prasad'         => $prasad,
 	);
 }
 
@@ -638,9 +812,11 @@ function pdm_api_profile( WP_User $user ): array {
 		'username' => $user->user_login,
 		'name'     => $user->display_name,
 		'can'      => array(
-			'bookings'  => user_can( $user, 'pdm_view_bookings' ),
-			'donations' => user_can( $user, 'pdm_view_donations' ),
-			'edit'      => user_can( $user, PDM_ADMIN_CAP ),
+			'bookings'   => user_can( $user, 'pdm_view_bookings' ),
+			'donations'  => user_can( $user, 'pdm_view_donations' ),
+			'prasad'     => user_can( $user, 'pdm_manage_prasad' ),
+			'volunteers' => user_can( $user, PDM_VOLUNTEER_CAP ),
+			'edit'       => user_can( $user, PDM_ADMIN_CAP ),
 		),
 	);
 }
@@ -791,6 +967,95 @@ function pdm_api_staff_donations( WP_REST_Request $r ) {
 			'donations'  => $rows,
 		)
 	);
+}
+
+/* ---------- Temple office: prasad and volunteers ---------- */
+
+function pdm_api_staff_prasad( WP_REST_Request $r ) {
+	if ( ! pdm_api_seva_ready() || ! function_exists( 'pdm_prasad_orders' ) ) {
+		return pdm_api_error( 'unavailable', 'WooCommerce is not active.', 503 );
+	}
+	$lang   = pdm_api_lang( $r );
+	$date   = pdm_sanitize_date( (string) $r['date'] ) ?: wp_date( 'Y-m-d' );
+	$row    = static fn( WC_Order $o ) => pdm_prasad_row( $o, $lang );
+	$totals = static function ( array $rows ) {
+		$out = array();
+		foreach ( pdm_prasad_totals( $rows ) as $name => $qty ) {
+			$out[] = array(
+				'name' => (string) $name,
+				'qty'  => $qty,
+			);
+		}
+		return $out;
+	};
+	$pickups = array_map( $row, pdm_prasad_pickups( $date ) );
+	$pending = array_map( $row, pdm_prasad_orders( array( '_pdm_fulfil' => 'post' ), array( 'processing' ) ) );
+	$sent    = array_map( $row, pdm_prasad_orders( array( '_pdm_fulfil' => 'post' ), array( 'completed' ), true, 20 ) );
+
+	$days  = array();
+	$today = current_datetime()->setTime( 0, 0 );
+	for ( $i = 0; $i < 7; $i++ ) {
+		$ymd    = $today->modify( "+{$i} days" )->format( 'Y-m-d' );
+		$days[] = array(
+			'date'  => $ymd,
+			'count' => count( pdm_prasad_pickups( $ymd ) ),
+		);
+	}
+	return rest_ensure_response(
+		array(
+			'date'    => $date,
+			'days'    => $days,
+			'pickups' => $pickups,
+			'totals'  => $totals( $pickups ),
+			'post'    => array(
+				'pending' => $pending,
+				'totals'  => $totals( $pending ),
+				'sent'    => $sent,
+			),
+		)
+	);
+}
+
+function pdm_api_staff_prasad_done( WP_REST_Request $r ) {
+	$lang  = pdm_api_lang( $r );
+	$order = function_exists( 'pdm_prasad_order_info' ) ? wc_get_order( absint( $r['id'] ) ) : null;
+	if ( ! $order || ! pdm_prasad_order_info( $order ) || ! in_array( $order->get_status(), PDM_PAID_STATUSES, true ) ) {
+		return pdm_api_error( 'not_found', 'Prasad order not found.', 404 );
+	}
+	pdm_prasad_set_done( $order, rest_sanitize_boolean( $r['done'] ), sanitize_text_field( (string) $r['tracking'] ) );
+	return rest_ensure_response( pdm_prasad_row( wc_get_order( $order->get_id() ), $lang ) );
+}
+
+function pdm_api_staff_volunteers( WP_REST_Request $r ): WP_REST_Response {
+	pdm_api_lang( $r );
+	$statuses = array();
+	foreach ( pdm_volunteer_statuses() as $key => $label ) {
+		$statuses[] = array(
+			'key'   => $key,
+			'label' => $label,
+		);
+	}
+	return rest_ensure_response(
+		array(
+			'counts'     => pdm_volunteer_counts(),
+			'statuses'   => $statuses,
+			'volunteers' => array_map( 'pdm_volunteer_data', pdm_volunteer_ids( sanitize_key( (string) $r['status'] ), sanitize_key( (string) $r['interest'] ) ) ),
+		)
+	);
+}
+
+function pdm_api_staff_volunteer( WP_REST_Request $r ) {
+	pdm_api_lang( $r );
+	$id = absint( $r['id'] );
+	if ( 'pdm_volunteer' !== get_post_type( $id ) ) {
+		return pdm_api_error( 'not_found', 'Volunteer not found.', 404 );
+	}
+	pdm_volunteer_update(
+		$id,
+		$r->has_param( 'status' ) ? sanitize_key( (string) $r['status'] ) : null,
+		$r->has_param( 'note' ) ? (string) $r['note'] : null
+	);
+	return rest_ensure_response( pdm_volunteer_data( $id ) );
 }
 
 /* ---------- Temple office: timings and festivals ---------- */

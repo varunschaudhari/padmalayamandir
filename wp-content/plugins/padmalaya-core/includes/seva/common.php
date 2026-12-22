@@ -1,9 +1,10 @@
 <?php
 /**
- * Seva (donations + pooja bookings) on top of WooCommerce: shared helpers.
+ * Seva (donations, pooja bookings, prasad) on top of WooCommerce: shared helpers.
  *
  * Model: one hidden WooCommerce product is the donation (amount chosen by the
- * devotee), and each pooja is a hidden product with a fixed price. What the
+ * devotee), and each pooja or prasad item is a hidden product with a fixed
+ * price (see prasad.php for prasad orders). What the
  * devotee enters (purpose, date, names…) travels as cart item data and is
  * saved on the order line item, both as readable meta (shown in emails and
  * the order screen) and as hidden `_pdm_*` meta used for reports.
@@ -58,14 +59,14 @@ function pdm_inr( $amount ): string {
 	return ( $n < 0 ? '-' : '' ) . '₹' . $digits;
 }
 
-/** 'donation', 'pooja' or '' for any other product. */
+/** 'donation', 'pooja', 'prasad' or '' for any other product. */
 function pdm_product_kind( $product ): string {
 	$product = $product instanceof WC_Product ? $product : wc_get_product( $product );
 	if ( ! $product ) {
 		return '';
 	}
 	$kind = $product->get_meta( '_pdm_kind' );
-	return in_array( $kind, array( 'donation', 'pooja' ), true ) ? $kind : '';
+	return in_array( $kind, array( 'donation', 'pooja', 'prasad' ), true ) ? $kind : '';
 }
 
 function pdm_donation_product(): ?WC_Product {
@@ -90,7 +91,7 @@ function pdm_pooja_products(): array {
 	return array_values( array_filter( array_map( 'wc_get_product', $ids ) ) );
 }
 
-/** Pooja name in the page language: the Marathi name from the product on Marathi pages. */
+/** Pooja or prasad name in the page language: the Marathi name from the product on Marathi pages. */
 function pdm_pooja_name( WC_Product $p ): string {
 	$mr = (string) $p->get_meta( '_pdm_mr_name' );
 	return ( $mr && pdm_is_marathi() ) ? $mr : $p->get_name();

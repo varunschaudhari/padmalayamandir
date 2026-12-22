@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const PADMALAYA_VERSION = '0.1.2';
+const PADMALAYA_VERSION = '0.1.3';
 
 add_action(
 	'after_setup_theme',

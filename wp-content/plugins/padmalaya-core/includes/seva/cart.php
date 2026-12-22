@@ -105,8 +105,8 @@ add_filter(
 	'woocommerce_add_to_cart_validation',
 	static function ( $passed, $product_id ) {
 		$kind = pdm_product_kind( $product_id );
-		if ( ! $kind ) {
-			return $passed;
+		if ( ! in_array( $kind, array( 'donation', 'pooja' ), true ) ) {
+			return $passed; // Prasad is validated by its own form handler (prasad.php).
 		}
 		$parsed = pdm_parse_seva_request( $kind, (int) $product_id );
 		foreach ( $parsed['errors'] as $error ) {
@@ -122,7 +122,7 @@ add_filter(
 	'woocommerce_add_cart_item_data',
 	static function ( $cart_item_data, $product_id ) {
 		$kind = pdm_product_kind( $product_id );
-		if ( $kind ) {
+		if ( in_array( $kind, array( 'donation', 'pooja' ), true ) ) {
 			$cart_item_data['pdm']         = pdm_parse_seva_request( $kind, (int) $product_id )['data'];
 			$cart_item_data['pdm']['uid'] = wp_generate_uuid4(); // Never merge two offerings into one line.
 		}
@@ -152,7 +152,7 @@ function pdm_mr_text( string $text ): string {
 
 /** Seva name in the page language: a pooja's own Marathi name, else the dictionary ("Donation" → "देणगी"). */
 function pdm_seva_name( WC_Product $product ): string {
-	return 'pooja' === pdm_product_kind( $product ) ? pdm_pooja_name( $product ) : pdm_mr_text( $product->get_name() );
+	return in_array( pdm_product_kind( $product ), array( 'pooja', 'prasad' ), true ) ? pdm_pooja_name( $product ) : pdm_mr_text( $product->get_name() );
 }
 
 /*
@@ -190,6 +190,9 @@ add_filter( 'woocommerce_order_get_payment_method_title', static fn( $title ) =>
 
 /** Readable label → value pairs for a seva line (cart, checkout, order, email). */
 function pdm_seva_display_rows( array $pdm ): array {
+	if ( 'prasad' === ( $pdm['type'] ?? '' ) ) {
+		return pdm_prasad_display_rows( $pdm );
+	}
 	if ( 'donation' === ( $pdm['type'] ?? '' ) ) {
 		return array_filter(
 			array(
@@ -223,6 +226,17 @@ add_filter(
 	2
 );
 
+/** Hidden, machine-readable copies of a seva line's details (reports, staff lists, the app). */
+const PDM_ITEM_META_KEYS = array( 'type', 'date', 'amount', 'purpose', 'on_behalf', 'names', 'gotra', 'sankalp', 'mode', 'fulfil', 'pickup' );
+
+function pdm_add_seva_item_meta( WC_Order_Item_Product $item, array $pdm ): void {
+	foreach ( PDM_ITEM_META_KEYS as $key ) {
+		if ( isset( $pdm[ $key ] ) && '' !== $pdm[ $key ] ) {
+			$item->add_meta_data( '_pdm_' . $key, $pdm[ $key ], true );
+		}
+	}
+}
+
 add_action(
 	'woocommerce_checkout_create_order_line_item',
 	static function ( WC_Order_Item_Product $item, $cart_item_key, $values ) {
@@ -234,11 +248,7 @@ add_action(
 			$item->add_meta_data( $label, $value, true );
 		}
 		// Machine-readable copies for reports and the bookings list.
-		foreach ( array( 'type', 'date', 'amount', 'purpose', 'on_behalf', 'names', 'gotra', 'sankalp', 'mode' ) as $key ) {
-			if ( isset( $pdm[ $key ] ) && '' !== $pdm[ $key ] ) {
-				$item->add_meta_data( '_pdm_' . $key, $pdm[ $key ], true );
-			}
-		}
+		pdm_add_seva_item_meta( $item, $pdm );
 	},
 	10,
 	3
@@ -264,7 +274,10 @@ add_filter(
 		if ( ! pdm_cart_is_seva_only() ) {
 			return $fields;
 		}
-		foreach ( array( 'billing_company', 'billing_country', 'billing_address_1', 'billing_address_2', 'billing_state', 'billing_postcode' ) as $key ) {
+		// Prasad by post needs the delivery address (the billing address, in India); nothing else does.
+		$by_post = function_exists( 'pdm_cart_prasad_fulfil' ) && 'post' === pdm_cart_prasad_fulfil();
+		$remove  = $by_post ? array( 'billing_company' ) : array( 'billing_company', 'billing_country', 'billing_address_1', 'billing_address_2', 'billing_state', 'billing_postcode' );
+		foreach ( $remove as $key ) {
 			unset( $fields['billing'][ $key ] );
 		}
 		$fields['billing']['billing_first_name']['label'] = __( 'First name', 'padmalaya-core' );
@@ -280,8 +293,22 @@ add_filter(
 		if ( isset( $fields['billing']['billing_city'] ) ) {
 			$fields['billing']['billing_city'] = array_merge(
 				$fields['billing']['billing_city'],
-				array( 'label' => __( 'Town / village', 'padmalaya-core' ), 'required' => false, 'priority' => 50, 'class' => array( 'form-row-wide' ) )
+				array( 'label' => __( 'Town / village', 'padmalaya-core' ), 'required' => $by_post, 'priority' => $by_post ? 63 : 50, 'class' => array( 'form-row-wide' ) )
 			);
+		}
+		if ( $by_post ) {
+			$address = array(
+				'billing_country'   => array( 'priority' => 60 ),
+				'billing_address_1' => array( 'priority' => 61, 'label' => __( 'Delivery address', 'padmalaya-core' ), 'required' => true ),
+				'billing_address_2' => array( 'priority' => 62 ),
+				'billing_state'     => array( 'priority' => 64, 'required' => true, 'class' => array( 'form-row-first' ) ),
+				'billing_postcode'  => array( 'priority' => 65, 'label' => __( 'PIN code', 'padmalaya-core' ), 'required' => true, 'class' => array( 'form-row-last' ) ),
+			);
+			foreach ( $address as $key => $changes ) {
+				if ( isset( $fields['billing'][ $key ] ) ) {
+					$fields['billing'][ $key ] = array_merge( $fields['billing'][ $key ], $changes );
+				}
+			}
 		}
 		if ( isset( $fields['order']['order_comments'] ) ) {
 			$fields['order']['order_comments']['label']       = __( 'Message for the temple office (optional)', 'padmalaya-core' );
@@ -371,7 +398,8 @@ add_action(
 		if ( function_exists( 'is_product' ) && is_product() ) {
 			$kind = pdm_product_kind( get_queried_object_id() );
 			if ( $kind ) {
-				wp_safe_redirect( home_url( 'donation' === $kind ? '/donate/' : '/book-pooja/' ) );
+				$pages = array( 'donation' => '/donate/', 'pooja' => '/book-pooja/', 'prasad' => '/prasad/' );
+				wp_safe_redirect( home_url( $pages[ $kind ] ) );
 				exit;
 			}
 		}

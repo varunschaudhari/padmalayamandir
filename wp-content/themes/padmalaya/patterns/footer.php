@@ -16,8 +16,9 @@ $explore = array(
 $seva    = array(
 	array( __( 'Donate', 'padmalaya' ), '/donate/' ),
 	array( __( 'Book a pooja', 'padmalaya' ), '/book-pooja/' ),
+	array( __( 'Order prasad', 'padmalaya' ), '/prasad/' ),
 	array( __( 'Live darshan', 'padmalaya' ), '/live-darshan/' ),
-	array( __( 'Volunteer', 'padmalaya' ), '/seva/' ),
+	array( __( 'Volunteer', 'padmalaya' ), '/volunteer/' ),
 	array( __( 'Plan your visit', 'padmalaya' ), '/visit/' ),
 );
 

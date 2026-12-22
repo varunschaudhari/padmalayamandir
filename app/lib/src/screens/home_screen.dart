@@ -13,6 +13,8 @@ import '../widgets.dart';
 import 'darshan_screen.dart';
 import 'donate_screen.dart';
 import 'live_screen.dart';
+import 'prasad_screen.dart';
+import 'volunteer_screen.dart';
 import 'web_page_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -162,8 +164,10 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               _Action(icon: Icons.volunteer_activism, label: t.quickDonate, onTap: () => _push(const DonateScreen())),
               _Action(icon: Icons.local_florist, label: t.quickPooja, onTap: () => widget.onOpenTab(1)),
+              _Action(icon: Icons.rice_bowl_outlined, label: t.quickPrasad, onTap: () => _push(const PrasadScreen())),
               _Action(icon: Icons.live_tv, label: t.quickLive, onTap: () => _push(const LiveScreen())),
               _Action(icon: Icons.schedule, label: t.quickDarshan, onTap: () => _push(const DarshanScreen())),
+              _Action(icon: Icons.event_note, label: t.quickCalendar, onTap: () => widget.onOpenTab(2)),
               _Action(
                 icon: Icons.auto_stories,
                 label: t.quickHistory,
@@ -174,6 +178,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 label: t.quickVisit,
                 onTap: () => _push(WebPageScreen(title: t.quickVisit, url: data.pages['visit'] ?? '')),
               ),
+              _Action(icon: Icons.groups_2_outlined, label: t.quickVolunteer, onTap: () => _push(const VolunteerScreen())),
             ],
           ),
           const SizedBox(height: 28),

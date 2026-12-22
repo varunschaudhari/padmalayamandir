@@ -28,5 +28,10 @@ class DataCache {
 
   Future<List<Pooja>> poojas(Api api, {bool refresh = false}) => _memo('poojas:${api.lang}', api.poojas, refresh);
 
+  Future<PrasadCatalog> prasad(Api api, {bool refresh = false}) => _memo('prasad:${api.lang}', api.prasad, refresh);
+
+  Future<VolunteerOptions> volunteerOptions(Api api, {bool refresh = false}) =>
+      _memo('volunteer:${api.lang}', api.volunteerOptions, refresh);
+
   void clear() => _cache.clear();
 }

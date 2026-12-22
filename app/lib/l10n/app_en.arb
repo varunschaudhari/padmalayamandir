@@ -285,5 +285,135 @@
       }
     }
   },
-  "clearTime": "Clear"
+  "clearTime": "Clear",
+  "quickPrasad": "Prasad",
+  "quickVolunteer": "Volunteer",
+  "quickCalendar": "Festivals",
+  "prasadTitle": "Order prasad",
+  "prasadIntro": "Prasad offered to Shri Ganesh at Padmalaya. Collect it at the temple on the day you choose, or have it posted to your home.",
+  "prasadChoose": "Choose your prasad",
+  "prasadFresh": "Fresh: collect at the temple",
+  "prasadPostable": "Collect or by post",
+  "prasadUnavailable": "Not available right now",
+  "prasadHow": "How would you like to receive it?",
+  "prasadPickup": "Collect at the temple",
+  "prasadPost": "By post",
+  "prasadPostFee": "Send by post: {fee} for delivery anywhere in India.",
+  "@prasadPostFee": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "prasadPickupDay": "Collection day",
+  "prasadPostNote": "Posted within {days} days to the address you give.",
+  "@prasadPostNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "prasadFreshRemoved": "Prasad made fresh cannot be posted, so it was taken off your order.",
+  "prasadNothing": "Please choose at least one prasad.",
+  "prasadChooseDay": "Please choose the collection day.",
+  "deliveryAddress": "Delivery address",
+  "deliveryAddressHint": "House, street, area",
+  "deliveryCity": "Town / city",
+  "deliveryState": "State",
+  "deliveryPin": "PIN code",
+  "pinInvalid": "Enter the 6-digit PIN code",
+  "prasadSubtotal": "Prasad",
+  "postage": "Delivery by post",
+  "payAmount": "Pay {amount}",
+  "@payAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sevaPrasadIntro": "Modak, laddu and panchakhadya: collect at the temple or get it by post.",
+  "volunteerTitle": "Become a volunteer",
+  "volunteerIntro": "On Sankashti and festival days thousands of devotees come to Padmalaya. Volunteers help the darshan queues move gently, serve annadan and keep the temple clean.",
+  "sevaVolunteerIntro": "Lend a hand on Sankashti and festival days.",
+  "vName": "Your name",
+  "vTown": "Town / village",
+  "vAge": "Age (optional)",
+  "vEmail": "Email (optional)",
+  "vHelp": "How would you like to help?",
+  "vWhen": "When can you come?",
+  "vMessage": "Anything else we should know? (optional)",
+  "vMessageHint": "Skills, languages, or a group from your village or college",
+  "vConsent": "The temple office may call me or send me a WhatsApp message about volunteering.",
+  "vSubmit": "Sign up as a volunteer",
+  "vPrivacy": "Your details are seen only by the temple office and are never shared.",
+  "vChooseHelp": "Please choose at least one way to help.",
+  "vChooseWhen": "Please choose when you can come.",
+  "vConsentNeeded": "Please agree to be contacted by the temple office.",
+  "vAgeInvalid": "Volunteers need to be at least 14",
+  "vDone": "Done",
+  "lCollectOn": "Collect on",
+  "lDelivery": "Delivery",
+  "lAddress": "Address",
+  "lTracking": "Tracking no.",
+  "lStatus": "Status",
+  "prasadBeingPrepared": "Being prepared",
+  "prasadHandedOver": "Handed over",
+  "prasadToPost": "Will be posted soon",
+  "prasadPosted": "Posted",
+  "prasadShowReceipt": "Show this receipt number at the prasad counter.",
+  "tabPrasad": "Prasad",
+  "tabVolunteers": "Volunteers",
+  "prasadCollectTab": "Collect",
+  "prasadPostTab": "By post",
+  "toPrepare": "To prepare",
+  "toPack": "To pack",
+  "noPickups": "No prasad is due for collection on this day.",
+  "noPending": "Nothing is waiting to be posted.",
+  "recentlyPosted": "Recently posted",
+  "handedOver": "Handed over",
+  "markPosted": "Mark posted",
+  "trackingOptional": "Tracking number (optional)",
+  "undo": "Undo",
+  "orderedOn": "Ordered {date}",
+  "@orderedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "postedOn": "Posted {date}",
+  "@postedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noVolunteers": "No volunteers yet.",
+  "officeNote": "Office note",
+  "call": "Call",
+  "whatsapp": "WhatsApp",
+  "signedUpOn": "Signed up {date}",
+  "@signedUpOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fromApp": "from the app",
+  "fromWebsite": "from the website",
+  "ageYears": "age {age}",
+  "@ageYears": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "volunteerStatus": "Status"
 }

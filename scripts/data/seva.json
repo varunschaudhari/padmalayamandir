@@ -1,6 +1,9 @@
 {
-  "_note": "EXAMPLE offerings and prices for the demo. The temple trust must confirm the real list, prices and daily limits.",
-  "donation": { "sku": "pdm-donation", "name": "Donation" },
+  "_note": "EXAMPLE offerings and prices for the demo. The temple trust must confirm the real list, prices, daily limits and which prasad can be posted.",
+  "donation": {
+    "sku": "pdm-donation",
+    "name": "Donation"
+  },
   "poojas": [
     {
       "sku": "pdm-pooja-abhishek",
@@ -46,6 +49,48 @@
       "days": "any",
       "limit": 2,
       "description": "One thousand recitations of the Ganapati Atharvashirsha by the temple priests."
+    }
+  ],
+  "prasad": [
+    {
+      "sku": "pdm-prasad-ukadiche-modak",
+      "name": "Ukadiche Modak (box of 11)",
+      "mr": "उकडीचे मोदक (११ नग)",
+      "price": 221,
+      "postable": false,
+      "description": "Steamed modak of rice flour filled with coconut and jaggery, made fresh in the temple kitchen."
+    },
+    {
+      "sku": "pdm-prasad-khava-modak",
+      "name": "Khava Modak (250 g)",
+      "mr": "खव्याचे मोदक (२५० ग्रॅम)",
+      "price": 180,
+      "postable": true,
+      "description": "Milk-sweet modak offered to Shri Ganesh. They keep for a week, so they can be posted."
+    },
+    {
+      "sku": "pdm-prasad-besan-laddu",
+      "name": "Besan Laddu (500 g)",
+      "mr": "बेसन लाडू (५०० ग्रॅम)",
+      "price": 250,
+      "postable": true,
+      "description": "Laddus of roasted gram flour and ghee, offered as naivedya."
+    },
+    {
+      "sku": "pdm-prasad-panchakhadya",
+      "name": "Panchakhadya Prasad",
+      "mr": "पंचखाद्य प्रसाद",
+      "price": 51,
+      "postable": true,
+      "description": "Dry dates, dry coconut, poppy seeds, rock sugar and raisins: the traditional prasad of Shri Ganesh."
+    },
+    {
+      "sku": "pdm-prasad-box",
+      "name": "Prasad Box with Kumkum and Photo",
+      "mr": "प्रसाद पेटी (कुंकू व श्रींचा फोटो)",
+      "price": 151,
+      "postable": true,
+      "description": "Panchakhadya prasad, kumkum, akshata and a photo of Shri Ganesh of Padmalaya, packed for the post."
     }
   ]
 }

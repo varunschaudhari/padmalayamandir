@@ -8,11 +8,44 @@ import '../../widgets.dart';
 import 'bookings_tab.dart';
 import 'donations_tab.dart';
 import 'festivals_tab.dart';
+import 'prasad_tab.dart';
 import 'timings_tab.dart';
+import 'volunteers_tab.dart';
 
 /// The temple office: one tab per screen this staff member may use.
-class StaffHomeScreen extends StatelessWidget {
+class StaffHomeScreen extends StatefulWidget {
   const StaffHomeScreen({super.key});
+
+  @override
+  State<StaffHomeScreen> createState() => _StaffHomeScreenState();
+}
+
+class _StaffHomeScreenState extends State<StaffHomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _refreshAccess());
+  }
+
+  /// Roles can change on the website: pick up what this person may do now.
+  Future<void> _refreshAccess() async {
+    final state = AppScope.read(context);
+    final current = state.staff;
+    if (current == null) return;
+    try {
+      final fresh = await state.api.me();
+      final changed = fresh.canBookings != current.canBookings ||
+          fresh.canDonations != current.canDonations ||
+          fresh.canEdit != current.canEdit ||
+          fresh.canPrasad != current.canPrasad ||
+          fresh.canVolunteers != current.canVolunteers;
+      if (changed && mounted) await state.setStaff(fresh);
+    } on ApiException catch (e) {
+      if (e.status == 401 && mounted) await handleStaffError(context, e);
+    } on Exception {
+      // Offline: keep what we know.
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,9 +56,11 @@ class StaffHomeScreen extends StatelessWidget {
 
     final tabs = <(String, IconData, Widget)>[
       if (staff.canBookings) (t.tabBookings, Icons.local_florist, const BookingsTab()),
+      if (staff.canPrasad) (t.tabPrasad, Icons.rice_bowl_outlined, const PrasadTab()),
       if (staff.canDonations) (t.tabDonations, Icons.currency_rupee, const DonationsTab()),
       if (staff.canEdit) (t.tabTimings, Icons.schedule, const TimingsTab()),
       if (staff.canEdit) (t.tabFestivals, Icons.event, const FestivalsTab()),
+      if (staff.canVolunteers) (t.tabVolunteers, Icons.groups_2_outlined, const VolunteersTab()),
     ];
 
     Future<void> signOut() async {
@@ -40,6 +75,7 @@ class StaffHomeScreen extends StatelessWidget {
     }
 
     return DefaultTabController(
+      key: ValueKey(tabs.length),
       length: tabs.length,
       child: Scaffold(
         appBar: AppBar(

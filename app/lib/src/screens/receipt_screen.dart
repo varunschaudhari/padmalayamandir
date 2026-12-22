@@ -61,7 +61,7 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
                 ),
               ),
               const SizedBox(height: 16),
-              for (final item in r.items) ...[
+              for (final item in r.items.where((i) => i.type != 'fee')) ...[
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(18),
@@ -70,7 +70,9 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
                       children: [
                         Row(
                           children: [
-                            Expanded(child: Text(item.name, style: Theme.of(context).textTheme.titleLarge)),
+                            Expanded(
+                              child: Text(item.type == 'prasad' ? '${item.qty} × ${item.name}' : item.name, style: Theme.of(context).textTheme.titleLarge),
+                            ),
                             Text(money(item.amount), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                           ],
                         ),
@@ -88,12 +90,14 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
                 ),
                 const SizedBox(height: 10),
               ],
+              if (r.prasad != null) ...[_PrasadCard(info: r.prasad!, paid: r.paid), const SizedBox(height: 10)],
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(18),
                   child: Column(
                     children: [
                       _Row(t.devotee, r.devotee),
+                      for (final fee in r.items.where((i) => i.type == 'fee')) _Row(fee.name, money(fee.amount)),
                       if (r.paymentMethod.isNotEmpty) _Row(t.paidWith, r.paymentMethod),
                       if (r.transactionId.isNotEmpty) _Row(t.transaction, r.transactionId),
                       const Divider(height: 20),
@@ -112,6 +116,52 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// When and how the prasad reaches the devotee, and whether it has.
+class _PrasadCard extends StatelessWidget {
+  const _PrasadCard({required this.info, required this.paid});
+
+  final PrasadDelivery info;
+  final bool paid;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = L.of(context);
+    final lang = AppScope.of(context).lang;
+    final status = info.byPost
+        ? (info.done ? t.prasadPosted : t.prasadToPost)
+        : (info.done ? t.prasadHandedOver : t.prasadBeingPrepared);
+    return Card(
+      color: sand,
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(info.byPost ? Icons.local_shipping_outlined : Icons.storefront, color: saffronText),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(info.byPost ? t.prasadPost : t.prasadPickup, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: maroon)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            if (!info.byPost && info.pickup.isNotEmpty) _Row(t.lCollectOn, longDate(lang, parseYmd(info.pickup))),
+            if (info.byPost && info.address.isNotEmpty) _Row(t.lAddress, info.address),
+            if (paid) _Row(t.lStatus, status),
+            if (info.tracking.isNotEmpty) _Row(t.lTracking, info.tracking),
+            if (!info.byPost && !info.done) ...[
+              const SizedBox(height: 6),
+              Text(t.prasadShowReceipt, style: const TextStyle(color: maroon, fontWeight: FontWeight.w600)),
+            ],
+          ],
+        ),
       ),
     );
   }

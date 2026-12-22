@@ -284,6 +284,7 @@ class ReceiptItem {
   const ReceiptItem({
     required this.type,
     required this.name,
+    this.qty = 1,
     required this.amount,
     required this.date,
     required this.names,
@@ -299,6 +300,7 @@ class ReceiptItem {
     return ReceiptItem(
       type: _s(j['type']),
       name: _s(j['name']),
+      qty: j['qty'] == null ? 1 : _i(j['qty']),
       amount: _d(j['amount']),
       date: _s(j['date']),
       names: _s(j['names']),
@@ -310,8 +312,9 @@ class ReceiptItem {
     );
   }
 
-  final String type;
+  final String type; // donation | pooja | prasad | fee
   final String name;
+  final int qty;
   final double amount;
   final String date;
   final String names;
@@ -334,6 +337,7 @@ class Receipt {
     required this.transactionId,
     required this.devotee,
     required this.items,
+    this.prasad,
   });
 
   factory Receipt.fromJson(dynamic json) {
@@ -349,6 +353,7 @@ class Receipt {
       transactionId: _s(j['transaction_id']),
       devotee: _s(j['devotee']),
       items: [for (final i in _l(j['items'])) ReceiptItem.fromJson(i)],
+      prasad: j['prasad'] == null ? null : PrasadDelivery.fromJson(j['prasad']),
     );
   }
 
@@ -362,8 +367,38 @@ class Receipt {
   final String transactionId;
   final String devotee;
   final List<ReceiptItem> items;
+  final PrasadDelivery? prasad;
 
-  String get title => items.isEmpty ? '' : items.first.name;
+  String get title {
+    final lines = items.where((i) => i.type != 'fee').toList();
+    if (lines.isEmpty) return '';
+    if (lines.first.type == 'prasad') return lines.map((i) => '${i.qty} × ${i.name}').join(', ');
+    return lines.first.name;
+  }
+}
+
+/// How a prasad order reaches the devotee, as the receipt shows it.
+class PrasadDelivery {
+  const PrasadDelivery({required this.fulfil, required this.pickup, required this.address, required this.done, required this.tracking});
+
+  factory PrasadDelivery.fromJson(dynamic json) {
+    final j = _m(json);
+    return PrasadDelivery(
+      fulfil: _s(j['fulfil']),
+      pickup: _s(j['pickup']),
+      address: _s(j['address']),
+      done: _b(j['done']),
+      tracking: _s(j['tracking']),
+    );
+  }
+
+  final String fulfil; // pickup | post
+  final String pickup; // Y-m-d
+  final String address;
+  final bool done; // handed over / posted
+  final String tracking;
+
+  bool get byPost => fulfil == 'post';
 }
 
 /// A receipt remembered on this phone, so devotees can find it again.
@@ -448,19 +483,28 @@ class StaffSession {
     required this.canBookings,
     required this.canDonations,
     required this.canEdit,
+    this.canPrasad = false,
+    this.canVolunteers = false,
   });
 
   factory StaffSession.fromLogin(String username, dynamic json) {
     final j = _m(json);
-    final p = _m(j['profile']);
+    return StaffSession.fromProfile(username, _s(j['app_password']), j['profile']);
+  }
+
+  /// [profile] as /auth/login and /auth/me return it.
+  factory StaffSession.fromProfile(String username, String appPassword, dynamic profile) {
+    final p = _m(profile);
     final can = _m(p['can']);
     return StaffSession(
       username: _s(p['username']).isEmpty ? username : _s(p['username']),
-      appPassword: _s(j['app_password']),
+      appPassword: appPassword,
       name: _s(p['name']),
       canBookings: _b(can['bookings']),
       canDonations: _b(can['donations']),
       canEdit: _b(can['edit']),
+      canPrasad: _b(can['prasad']),
+      canVolunteers: _b(can['volunteers']),
     );
   }
 
@@ -473,6 +517,8 @@ class StaffSession {
       canBookings: _b(j['can_bookings']),
       canDonations: _b(j['can_donations']),
       canEdit: _b(j['can_edit']),
+      canPrasad: _b(j['can_prasad']),
+      canVolunteers: _b(j['can_volunteers']),
     );
   }
 
@@ -482,6 +528,8 @@ class StaffSession {
   final bool canBookings;
   final bool canDonations;
   final bool canEdit;
+  final bool canPrasad;
+  final bool canVolunteers;
 
   Map<String, dynamic> toJson() => {
         'username': username,
@@ -490,6 +538,8 @@ class StaffSession {
         'can_bookings': canBookings,
         'can_donations': canDonations,
         'can_edit': canEdit,
+        'can_prasad': canPrasad,
+        'can_volunteers': canVolunteers,
       };
 }
 
@@ -625,4 +675,281 @@ class DonationReport {
   final int count;
   final List<MapEntry<String, double>> byPurpose;
   final List<DonationRow> donations;
+}
+
+/* ---------- Prasad ---------- */
+
+class PrasadItem {
+  const PrasadItem({
+    required this.id,
+    required this.name,
+    required this.price,
+    required this.description,
+    required this.postable,
+    required this.available,
+    required this.image,
+  });
+
+  factory PrasadItem.fromJson(dynamic json) {
+    final j = _m(json);
+    return PrasadItem(
+      id: _i(j['id']),
+      name: _s(j['name']),
+      price: _d(j['price']),
+      description: _s(j['description']),
+      postable: _b(j['postable']),
+      available: j['available'] == null || _b(j['available']),
+      image: _s(j['image']),
+    );
+  }
+
+  final int id;
+  final String name;
+  final double price;
+  final String description;
+  final bool postable; // false = made fresh, collect at the temple only
+  final bool available;
+  final String image;
+}
+
+class IndianState {
+  const IndianState(this.code, this.name);
+  final String code;
+  final String name;
+}
+
+class PrasadCatalog {
+  const PrasadCatalog({
+    required this.items,
+    required this.maxQty,
+    required this.pickupFrom,
+    required this.pickupTo,
+    required this.pickupNote,
+    required this.postEnabled,
+    required this.fee,
+    required this.dispatchDays,
+    required this.states,
+  });
+
+  factory PrasadCatalog.fromJson(dynamic json) {
+    final j = _m(json);
+    final pickup = _m(j['pickup']);
+    final post = _m(j['post']);
+    return PrasadCatalog(
+      items: [for (final i in _l(j['items'])) PrasadItem.fromJson(i)],
+      maxQty: j['max_qty'] == null ? 20 : _i(j['max_qty']),
+      pickupFrom: _s(pickup['from']),
+      pickupTo: _s(pickup['to']),
+      pickupNote: _s(pickup['note']),
+      postEnabled: _b(post['enabled']),
+      fee: _d(post['fee']),
+      dispatchDays: _i(post['dispatch_days']),
+      states: [for (final s in _l(post['states'])) IndianState(_s(_m(s)['code']), _s(_m(s)['name']))],
+    );
+  }
+
+  final List<PrasadItem> items;
+  final int maxQty;
+  final String pickupFrom;
+  final String pickupTo;
+  final String pickupNote;
+  final bool postEnabled;
+  final double fee;
+  final int dispatchDays;
+  final List<IndianState> states;
+}
+
+/* ---------- Volunteers ---------- */
+
+/// A choice with a stored key and a label in the app's language.
+class Choice {
+  const Choice(this.key, this.label);
+
+  factory Choice.fromJson(dynamic json) => Choice(_s(_m(json)['key']), _s(_m(json)['label']));
+
+  final String key;
+  final String label;
+}
+
+class VolunteerOptions {
+  const VolunteerOptions({required this.interests, required this.availability});
+
+  factory VolunteerOptions.fromJson(dynamic json) {
+    final j = _m(json);
+    return VolunteerOptions(
+      interests: [for (final c in _l(j['interests'])) Choice.fromJson(c)],
+      availability: [for (final c in _l(j['availability'])) Choice.fromJson(c)],
+    );
+  }
+
+  final List<Choice> interests;
+  final List<Choice> availability;
+}
+
+/* ---------- Temple office: prasad and volunteers ---------- */
+
+class PrasadLine {
+  const PrasadLine(this.name, this.qty);
+  final String name;
+  final int qty;
+}
+
+List<PrasadLine> _lines(dynamic v) => [for (final l in _l(v)) PrasadLine(_s(_m(l)['name']), _i(_m(l)['qty']))];
+
+class PrasadOrder {
+  const PrasadOrder({
+    required this.orderId,
+    required this.receipt,
+    required this.devotee,
+    required this.phone,
+    required this.fulfil,
+    required this.pickup,
+    required this.address,
+    required this.items,
+    required this.total,
+    required this.note,
+    required this.done,
+    required this.doneAt,
+    required this.tracking,
+    required this.ordered,
+  });
+
+  factory PrasadOrder.fromJson(dynamic json) {
+    final j = _m(json);
+    return PrasadOrder(
+      orderId: _i(j['order_id']),
+      receipt: _s(j['receipt']),
+      devotee: _s(j['devotee']),
+      phone: _s(j['phone']),
+      fulfil: _s(j['fulfil']),
+      pickup: _s(j['pickup']),
+      address: _s(j['address']),
+      items: _lines(j['items']),
+      total: _d(j['total']),
+      note: _s(j['note']),
+      done: _b(j['done']),
+      doneAt: DateTime.tryParse(_s(j['done_at'])),
+      tracking: _s(j['tracking']),
+      ordered: DateTime.tryParse(_s(j['ordered'])),
+    );
+  }
+
+  final int orderId;
+  final String receipt;
+  final String devotee;
+  final String phone;
+  final String fulfil;
+  final String pickup;
+  final String address;
+  final List<PrasadLine> items;
+  final double total;
+  final String note;
+  final bool done;
+  final DateTime? doneAt;
+  final String tracking;
+  final DateTime? ordered;
+
+  bool get byPost => fulfil == 'post';
+}
+
+class PrasadBoard {
+  const PrasadBoard({
+    required this.date,
+    required this.days,
+    required this.pickups,
+    required this.totals,
+    required this.pending,
+    required this.pendingTotals,
+    required this.sent,
+  });
+
+  factory PrasadBoard.fromJson(dynamic json) {
+    final j = _m(json);
+    final post = _m(j['post']);
+    return PrasadBoard(
+      date: _s(j['date']),
+      days: [for (final d in _l(j['days'])) BookingDay(_s(_m(d)['date']), _i(_m(d)['count']))],
+      pickups: [for (final o in _l(j['pickups'])) PrasadOrder.fromJson(o)],
+      totals: _lines(j['totals']),
+      pending: [for (final o in _l(post['pending'])) PrasadOrder.fromJson(o)],
+      pendingTotals: _lines(post['totals']),
+      sent: [for (final o in _l(post['sent'])) PrasadOrder.fromJson(o)],
+    );
+  }
+
+  final String date;
+  final List<BookingDay> days;
+  final List<PrasadOrder> pickups;
+  final List<PrasadLine> totals;
+  final List<PrasadOrder> pending;
+  final List<PrasadLine> pendingTotals;
+  final List<PrasadOrder> sent;
+}
+
+class Volunteer {
+  const Volunteer({
+    required this.id,
+    required this.name,
+    required this.phone,
+    required this.email,
+    required this.town,
+    required this.age,
+    required this.interests,
+    required this.availability,
+    required this.message,
+    required this.status,
+    required this.note,
+    required this.source,
+    required this.signedUp,
+  });
+
+  factory Volunteer.fromJson(dynamic json) {
+    final j = _m(json);
+    return Volunteer(
+      id: _i(j['id']),
+      name: _s(j['name']),
+      phone: _s(j['phone']),
+      email: _s(j['email']),
+      town: _s(j['town']),
+      age: _i(j['age']),
+      interests: [for (final c in _l(j['interests'])) Choice.fromJson(c)],
+      availability: [for (final c in _l(j['availability'])) Choice.fromJson(c)],
+      message: _s(j['message']),
+      status: _s(j['status']),
+      note: _s(j['note']),
+      source: _s(j['source']),
+      signedUp: DateTime.tryParse(_s(j['signed_up'])),
+    );
+  }
+
+  final int id;
+  final String name;
+  final String phone;
+  final String email;
+  final String town;
+  final int age;
+  final List<Choice> interests;
+  final List<Choice> availability;
+  final String message;
+  final String status; // new | contacted | active | inactive
+  final String note;
+  final String source; // website | app
+  final DateTime? signedUp;
+}
+
+class VolunteerList {
+  const VolunteerList({required this.counts, required this.statuses, required this.volunteers});
+
+  factory VolunteerList.fromJson(dynamic json) {
+    final j = _m(json);
+    return VolunteerList(
+      counts: {for (final e in _m(j['counts']).entries) e.key: _i(e.value)},
+      statuses: [for (final c in _l(j['statuses'])) Choice.fromJson(c)],
+      volunteers: [for (final v in _l(j['volunteers'])) Volunteer.fromJson(v)],
+    );
+  }
+
+  final Map<String, int> counts;
+  final List<Choice> statuses;
+  final List<Volunteer> volunteers;
 }

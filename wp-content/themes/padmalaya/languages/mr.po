@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T21:03:53+00:00\n"
+"PO-Revision-Date: 2026-12-22T03:39:08+00:00\n"
 "POT-Creation-Date: 2026-12-21T18:05:23+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Padmalaya\n"
@@ -116,14 +116,14 @@ msgid "Every offering, large or small, supports the daily pooja, festival seva, 
 msgstr "लहान असो वा मोठे, प्रत्येक अर्पण नित्य पूजा, उत्सव सेवा आणि मंदिर व कमळांच्या तळ्याच्या देखभालीसाठी उपयोगी पडते."
 
 #: patterns/donate-cta.php:25
-#: patterns/seva.php:22
+#: patterns/seva.php:24
 msgid "Donate now"
 msgstr "देणगी द्या"
 
 #: patterns/donate-cta.php:29
 #: patterns/footer.php:18
 #: patterns/hero.php:38
-#: patterns/seva.php:30
+#: patterns/seva.php:32
 msgid "Book a pooja"
 msgstr "पूजा नोंदवा"
 
@@ -163,6 +163,7 @@ msgid "History"
 msgstr "इतिहास"
 
 #: patterns/footer.php:12
+#: patterns/seva.php:62
 msgid "Festival calendar"
 msgstr "उत्सव दिनदर्शिका"
 
@@ -178,60 +179,66 @@ msgstr "बातम्या"
 #: patterns/footer.php:17
 #: patterns/header.php:60
 #: patterns/hero.php:34
-#: patterns/seva.php:20
+#: patterns/seva.php:22
 msgid "Donate"
 msgstr "देणगी"
 
 #: patterns/footer.php:19
-#: patterns/seva.php:36
+#: patterns/seva.php:40
+msgid "Order prasad"
+msgstr "प्रसाद मागवा"
+
+#: patterns/footer.php:20
+#: patterns/seva.php:46
 msgid "Live darshan"
 msgstr "थेट दर्शन"
 
-#: patterns/footer.php:20
+#: patterns/footer.php:21
+#: patterns/seva.php:54
 msgid "Volunteer"
 msgstr "स्वयंसेवा"
 
-#: patterns/footer.php:21
+#: patterns/footer.php:22
 msgid "Plan your visit"
 msgstr "भेटीचे नियोजन"
 
-#: patterns/footer.php:47
+#: patterns/footer.php:48
 #: patterns/header.php:15
 msgid "Visit"
 msgstr "भेट"
 
-#: patterns/footer.php:49
+#: patterns/footer.php:50
 #: patterns/reach.php:13
 msgid "Padmalaya (Mukhpat), Taluka Erandol"
 msgstr "पद्मालय, ता. एरंडोल"
 
-#: patterns/footer.php:50
+#: patterns/footer.php:51
 msgid "District Jalgaon, Maharashtra 425109"
 msgstr "जि. जळगाव, महाराष्ट्र 425109"
 
-#: patterns/footer.php:53
+#: patterns/footer.php:54
 #: patterns/visit.php:26
 msgid "Get directions"
 msgstr "मार्ग पहा"
 
-#: patterns/footer.php:55
 #: patterns/footer.php:56
+#: patterns/footer.php:57
 msgid "Explore"
 msgstr "अधिक जाणून घ्या"
 
-#: patterns/footer.php:59
 #: patterns/footer.php:60
+#: patterns/footer.php:61
 #: patterns/header.php:13
 msgid "Seva"
 msgstr "सेवा"
 
 #. translators: %s: year
-#: patterns/footer.php:65
+#: patterns/footer.php:66
 #, php-format
 msgid "© %s Shri Kshetra Padmalaya"
 msgstr "© %s श्री क्षेत्र पद्मालय"
 
-#: patterns/footer.php:66
+#: patterns/footer.php:67
 msgid "Darshan hours are India Standard Time. Timings may change on festival days."
 msgstr "दर्शनाच्या वेळा भारतीय प्रमाणवेळेनुसार आहेत. उत्सवाच्या दिवशी वेळांमध्ये बदल होऊ शकतो."
 
@@ -328,43 +335,55 @@ msgctxt "Pattern title"
 msgid "Seva (devotee services)"
 msgstr ""
 
-#: patterns/seva.php:21
+#: patterns/seva.php:23
 msgid "Support the daily pooja, festival seva and the upkeep of the temple. Pay securely by UPI, card or netbanking and get an instant receipt."
 msgstr "नित्य पूजा, उत्सव सेवा आणि मंदिराच्या देखभालीसाठी हातभार लावा. UPI, कार्ड किंवा नेटबँकिंगने सुरक्षितपणे पैसे भरा आणि लगेच पावती मिळवा."
 
-#: patterns/seva.php:28
+#: patterns/seva.php:30
 msgid "Pooja & abhishek"
 msgstr "पूजा व अभिषेक"
 
-#: patterns/seva.php:29
+#: patterns/seva.php:31
 msgid "Book an abhishek or pooja for a date of your choice, performed in your family's name."
 msgstr "आपल्या पसंतीच्या दिवशी, आपल्या कुटुंबाच्या नावे अभिषेक किंवा पूजा नोंदवा."
 
-#: patterns/seva.php:37
+#: patterns/seva.php:38
+msgid "Prasad"
+msgstr "प्रसाद"
+
+#: patterns/seva.php:39
+msgid "Order modak, laddu and other prasad to collect at the temple, or have it sent to your home by post."
+msgstr "मोदक, लाडू व इतर प्रसाद मागवा: मंदिरात घ्या किंवा पोस्टाने घरी मागवा."
+
+#: patterns/seva.php:47
 msgid "Join the aarti from wherever you are, streamed live on Sankashti and festival days."
 msgstr "संकष्टी आणि उत्सवांच्या दिवशी होणाऱ्या थेट प्रक्षेपणातून, आपण जिथे असाल तिथून आरतीत सहभागी व्हा."
 
-#: patterns/seva.php:38
+#: patterns/seva.php:48
 msgid "Watch live"
 msgstr "थेट पहा"
 
-#: patterns/seva.php:44
-msgid "Prasad & stay"
-msgstr "प्रसाद व निवास"
+#: patterns/seva.php:55
+msgid "Lend a hand on Sankashti and festival days: darshan queues, annadan, upkeep and more."
+msgstr "संकष्टी आणि उत्सवांच्या दिवशी हातभार लावा: दर्शन रांग, अन्नदान, स्वच्छता आणि बरेच काही."
 
-#: patterns/seva.php:45
-msgid "Order prasad by post, or find a place to stay for your visit to the kshetra."
-msgstr "प्रसाद पोस्टाने मागवा, किंवा क्षेत्राच्या भेटीसाठी राहण्याची सोय शोधा."
+#: patterns/seva.php:56
+msgid "Become a volunteer"
+msgstr "स्वयंसेवक व्हा"
 
-#: patterns/seva.php:46
-msgid "Coming soon"
-msgstr "लवकरच"
+#: patterns/seva.php:63
+msgid "Every Sankashti with its moonrise time, and the festivals of the year, ready to add to your phone's calendar."
+msgstr "प्रत्येक संकष्टी चंद्रोदयाच्या वेळेसह, आणि वर्षभरातील उत्सव, तुमच्या फोनच्या कॅलेंडरमध्ये जोडण्यासाठी तयार."
 
-#: patterns/seva.php:59
+#: patterns/seva.php:64
+msgid "See the calendar"
+msgstr "दिनदर्शिका पहा"
+
+#: patterns/seva.php:77
 msgid "Offer your seva"
 msgstr "आपली सेवा अर्पण करा"
 
-#: patterns/seva.php:62
+#: patterns/seva.php:80
 msgid "Whether you are at the temple or far away, there are many ways to take part in the daily worship of Shri Ganesh at Padmalaya."
 msgstr "आपण मंदिरात असा वा दूर, पद्मालयातील श्री गणेशाच्या नित्य पूजेत सहभागी होण्याचे अनेक मार्ग आहेत."
 

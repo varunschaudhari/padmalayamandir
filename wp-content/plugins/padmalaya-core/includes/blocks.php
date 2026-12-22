@@ -7,6 +7,7 @@
  *   <!-- wp:padmalaya/today /-->
  *   <!-- wp:padmalaya/timings /-->
  *   <!-- wp:padmalaya/festivals {"count":4,"kind":"sankashti"} /-->
+ *   <!-- wp:padmalaya/prasad-form /-->   <!-- wp:padmalaya/volunteer-form /-->
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -100,6 +101,30 @@ add_action(
 					'title'           => __( 'Pooja booking list', 'padmalaya-core' ),
 					'description'     => __( 'All bookable poojas with their booking forms (needs WooCommerce).', 'padmalaya-core' ),
 					'render_callback' => static fn() => function_exists( 'pdm_render_pooja_list' ) ? pdm_render_pooja_list() : '',
+				)
+			)
+		);
+		register_block_type(
+			'padmalaya/prasad-form',
+			array_merge(
+				$common,
+				array(
+					'icon'            => 'carrot',
+					'title'           => __( 'Prasad order form', 'padmalaya-core' ),
+					'description'     => __( 'Prasad items with quantities, collection or post, and continue to payment (needs WooCommerce).', 'padmalaya-core' ),
+					'render_callback' => static fn() => function_exists( 'pdm_render_prasad_form' ) ? pdm_render_prasad_form() : '',
+				)
+			)
+		);
+		register_block_type(
+			'padmalaya/volunteer-form',
+			array_merge(
+				$common,
+				array(
+					'icon'            => 'groups',
+					'title'           => __( 'Volunteer signup form', 'padmalaya-core' ),
+					'description'     => __( 'Devotees offer their seva; signups appear under Padmalaya → Volunteers.', 'padmalaya-core' ),
+					'render_callback' => static fn() => pdm_render_volunteer_form(),
 				)
 			)
 		);

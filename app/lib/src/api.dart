@@ -82,6 +82,17 @@ class Api {
 
   Future<PoojaDates> poojaDates(int id) async => PoojaDates.fromJson(await _get('/poojas/$id/dates'));
 
+  Future<PrasadCatalog> prasad() async => PrasadCatalog.fromJson(await _get('/prasad'));
+
+  Future<VolunteerOptions> volunteerOptions() async => VolunteerOptions.fromJson(await _get('/volunteer'));
+
+  /// Signs up as a volunteer; returns the website's thank-you (title, message).
+  Future<(String, String)> volunteerSignup(Map<String, dynamic> body) async {
+    final res = await _post('/volunteer', body);
+    final map = res is Map ? res : const {};
+    return ('${map['title'] ?? ''}', '${map['message'] ?? ''}');
+  }
+
   Future<OrderResult> placeOrder(Map<String, dynamic> body) async => OrderResult.fromJson(await _post('/seva/order', body));
 
   Future<Receipt> confirm(Map<String, dynamic> body) async => Receipt.fromJson(await _post('/seva/confirm', body));
@@ -96,6 +107,9 @@ class Api {
 
   Future<void> logout() async => _post('/auth/logout', const {});
 
+  /// What the signed-in staff member may do now (roles can change on the website).
+  Future<StaffSession> me() async => StaffSession.fromProfile(staff!.username, staff!.appPassword, await _get('/auth/me'));
+
   Future<BookingsDay> bookings(String date) async => BookingsDay.fromJson(await _get('/staff/bookings', {'date': date}));
 
   Future<bool> setDone(int itemId, bool done) async {
@@ -105,6 +119,17 @@ class Api {
 
   Future<DonationReport> donations(String from, String to) async =>
       DonationReport.fromJson(await _get('/staff/donations', {'from': from, 'to': to}));
+
+  Future<PrasadBoard> prasadBoard(String date) async => PrasadBoard.fromJson(await _get('/staff/prasad', {'date': date}));
+
+  Future<PrasadOrder> setPrasadDone(int orderId, bool done, {String tracking = ''}) async =>
+      PrasadOrder.fromJson(await _post('/staff/prasad/$orderId', {'done': done, if (tracking.isNotEmpty) 'tracking': tracking}));
+
+  Future<VolunteerList> volunteers({String status = ''}) async =>
+      VolunteerList.fromJson(await _get('/staff/volunteers', {if (status.isNotEmpty) 'status': status}));
+
+  Future<Volunteer> updateVolunteer(int id, {String? status, String? note}) async =>
+      Volunteer.fromJson(await _post('/staff/volunteers/$id', {if (status != null) 'status': status, if (note != null) 'note': note}));
 
   Future<Timings> timings() async => Timings.fromJson(await _get('/staff/timings'));
 

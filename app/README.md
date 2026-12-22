@@ -6,15 +6,19 @@ uses the temple website as its backend (`/wp-json/padmalaya/v1`, in the
 bookings are the same everywhere.
 
 **Devotees:** today's darshan and next aarti, the next Sankashti with
-moonrise, the festival calendar with on-phone reminders, donations and pooja
-booking with Razorpay (UPI, cards, netbanking), receipts, live darshan, the
+moonrise, the festival calendar with on-phone reminders, donations, pooja
+booking and prasad orders (collect at the temple or by post) with Razorpay
+(UPI, cards, netbanking), receipts, volunteer signup, live darshan, the
 mantra, and the website's history, visit, gallery and news pages. Marathi and
 English.
 
 **Temple office** (sign in under More → Temple office with a website
-account): the day's pooja list with "done" ticks, the donations report,
-darshan and aarti timings, and festival dates. Each part follows the
-account's role on the website.
+account): the day's pooja list with "done" ticks, the prasad counter (what to
+prepare and hand over each day, parcels to post with tracking numbers), the
+donations report, darshan and aarti timings, festival dates, and volunteers
+(call or WhatsApp, status, office note). Each part follows the account's role
+on the website, and the app picks up role changes the next time the Temple
+office opens.
 
 ## Building
 

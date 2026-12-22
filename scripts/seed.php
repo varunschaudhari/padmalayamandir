@@ -77,8 +77,10 @@ $pages = array(
 			. $p( 'Support the daily pooja, festival seva and the care of the temple. <a href="/donate/">Make a donation</a>.' )
 			. "\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Book a pooja</h2>\n<!-- /wp:heading -->\n\n"
 			. $p( 'Abhishek, naivedya and special poojas, performed in your name on the date you choose. <a href="/book-pooja/">See the poojas</a>.' )
-			. "\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Coming soon</h2>\n<!-- /wp:heading -->\n\n"
-			. $p( 'Prasad by post, volunteering during festivals, and reminders for Sankashti and festivals.' ),
+			. "\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Prasad</h2>\n<!-- /wp:heading -->\n\n"
+			. $p( 'Modak, laddu and panchakhadya prasad, to collect at the temple or receive at home by post. <a href="/prasad/">Order prasad</a>.' )
+			. "\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Volunteer</h2>\n<!-- /wp:heading -->\n\n"
+			. $p( 'Lend a hand on Sankashti and festival days: darshan queues, annadan, upkeep and more. <a href="/volunteer/">Become a volunteer</a>.' ),
 	),
 	'donate'       => array(
 		'Donate',
@@ -89,6 +91,17 @@ $pages = array(
 		'Book a Pooja',
 		$p( 'Book a pooja at Shri Kshetra Padmalaya for a date of your choice. The priests perform it in the name(s) you give, whether or not you can attend.' )
 			. "\n\n<!-- wp:padmalaya/pooja-list /-->",
+	),
+	'prasad'       => array(
+		'Prasad',
+		$p( 'Order prasad offered to Shri Ganesh at Padmalaya. Collect it at the temple on the day you choose, or have it sent to your home by post anywhere in India.' )
+			. "\n\n<!-- wp:padmalaya/prasad-form /-->",
+	),
+	'volunteer'    => array(
+		'Volunteer',
+		$p( 'On Sankashti and festival days thousands of devotees come to Padmalaya. Volunteers help the darshan queues move gently, serve annadan, and keep the temple and its lotus pond clean.' )
+			. "\n\n" . $p( 'Offer your seva below. The temple office will call you before the next festival to plan it.' )
+			. "\n\n<!-- wp:padmalaya/volunteer-form /-->",
 	),
 	'live-darshan' => array( 'Live Darshan', $page_file( 'live-darshan' ) ),
 	'gallery'      => array( 'Gallery', '' ), // Filled by the Gallery step below.
@@ -260,6 +273,23 @@ foreach ( $seva['poojas'] as $i => $row ) {
 	$pooja->save();
 }
 
+// Example prasad. Existing products keep staff edits; prasad is ordered in quantities.
+foreach ( $seva['prasad'] ?? array() as $i => $row ) {
+	$item = $upsert( $row['sku'] );
+	$item->set_sold_individually( false );
+	if ( ! $item->get_id() ) {
+		$item->set_name( $row['name'] );
+		$item->set_regular_price( (string) $row['price'] );
+		$item->set_short_description( $row['description'] );
+		$item->set_menu_order( $i );
+		$item->update_meta_data( '_pdm_mr_name', $row['mr'] );
+		$item->update_meta_data( '_pdm_postable', $row['postable'] ? 'yes' : 'no' );
+		WP_CLI::log( "Created prasad: {$row['name']}" );
+	}
+	$item->update_meta_data( '_pdm_kind', 'prasad' );
+	$item->save();
+}
+
 // Razorpay: enabled only when keys are provided in .env (test keys start with rzp_test_).
 $key_id     = (string) getenv( 'RAZORPAY_KEY_ID' );
 $key_secret = (string) getenv( 'RAZORPAY_KEY_SECRET' );
@@ -328,7 +358,7 @@ $gettext_tables->check_gettext_original_meta_table();
 
 // Visit the Marathi pages once so TranslatePress registers their strings exactly as rendered.
 $internal = rtrim( (string) ( getenv( 'PDM_INTERNAL_URL' ) ?: home_url() ), '/' );
-foreach ( array( '/', '/darshan/', '/history/', '/festivals/', '/seva/', '/donate/', '/book-pooja/', '/live-darshan/', '/gallery/', '/visit/', '/news/', '/cart/', '/no-such-page/' ) as $path ) {
+foreach ( array( '/', '/darshan/', '/history/', '/festivals/', '/seva/', '/donate/', '/book-pooja/', '/prasad/', '/volunteer/', '/live-darshan/', '/gallery/', '/visit/', '/news/', '/cart/', '/no-such-page/' ) as $path ) {
 	wp_remote_get( $internal . '/mr' . $path, array( 'timeout' => 60 ) );
 }
 
