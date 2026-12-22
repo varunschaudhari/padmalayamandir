@@ -148,6 +148,13 @@ Notes:
 | WooCommerce → Orders | Full order details and refunds | Accountant, Administrator |
 | Pages, News, Site Editor | Everything else | Editor, Administrator |
 
+The temple office has its own look (`includes/admin-ui.php`, `assets/admin.css`). It has:
+
+- A **Padmalaya colour scheme**: maroon menu, saffron highlights and gold accents. It is compiled from WordPress's own scheme sources into `assets/admin-colors.css` and set for every account. Anyone can pick another under *Profile*.
+- **Padmalaya screens** with a header band (titles in Marathi and English), summary tiles and day pickers.
+- A **"Today at Padmalaya" card** on the dashboard: today's poojas and prasad, parcels to post, this month's donations, new volunteers and the next Sankashti.
+- A **branded sign-in page**.
+
 Staff roles are created by the plugin. **Temple Accountant**, **Pooja Desk** and **Prasad Counter** see only their own screens; use the core **Editor** role for content staff, who also look after volunteers. CSV files include a byte-order mark so Excel shows Marathi text correctly.
 
 ## Android app

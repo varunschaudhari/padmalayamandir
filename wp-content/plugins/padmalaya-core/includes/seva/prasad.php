@@ -532,19 +532,22 @@ function pdm_render_prasad_page(): void {
 	// phpcs:enable
 	$base    = admin_url( 'admin.php?page=pdm-prasad' );
 	$pending = array_map( 'pdm_prasad_row', pdm_prasad_orders( array( '_pdm_fulfil' => 'post' ), array( 'processing' ) ) );
-
-	pdm_admin_styles();
 	?>
 	<div class="wrap pdm-admin">
-		<h1><?php esc_html_e( 'Prasad Orders', 'padmalaya-core' ); ?></h1>
-		<nav class="nav-tab-wrapper pdm-no-print">
-			<a class="nav-tab<?php echo 'pickup' === $view ? ' nav-tab-active' : ''; ?>" href="<?php echo esc_url( $base ); ?>"><?php esc_html_e( 'Collect at the temple', 'padmalaya-core' ); ?></a>
-			<a class="nav-tab<?php echo 'post' === $view ? ' nav-tab-active' : ''; ?>" href="<?php echo esc_url( add_query_arg( 'view', 'post', $base ) ); ?>">
-				<?php
-				/* translators: %d: number of orders waiting */
-				echo esc_html( sprintf( __( 'Send by post (%d)', 'padmalaya-core' ), count( $pending ) ) );
-				?>
-			</a>
+		<?php
+		pdm_admin_header(
+			__( 'Prasad Orders', 'padmalaya-core' ),
+			'प्रसाद',
+			'post' === $view
+				? __( 'Parcels to pack and post. Add the tracking number when you mark one posted; the devotee is emailed.', 'padmalaya-core' )
+				/* translators: %s: date */
+				: sprintf( __( 'Prasad to prepare and hand over on %s. Devotees show their receipt number at the counter.', 'padmalaya-core' ), pdm_format_ymd( $date ) ),
+			'<button type="button" class="button" onclick="window.print()"><span class="dashicons dashicons-printer" aria-hidden="true"></span>' . esc_html__( 'Print list', 'padmalaya-core' ) . '</button>'
+		);
+		?>
+		<nav class="pdm-tabs pdm-no-print" aria-label="<?php esc_attr_e( 'Prasad orders', 'padmalaya-core' ); ?>">
+			<a class="<?php echo 'pickup' === $view ? 'is-current' : ''; ?>" href="<?php echo esc_url( $base ); ?>"><span class="dashicons dashicons-store" aria-hidden="true"></span><?php esc_html_e( 'Collect at the temple', 'padmalaya-core' ); ?></a>
+			<a class="<?php echo 'post' === $view ? 'is-current' : ''; ?>" href="<?php echo esc_url( add_query_arg( 'view', 'post', $base ) ); ?>"><span class="dashicons dashicons-email-alt" aria-hidden="true"></span><?php esc_html_e( 'Send by post', 'padmalaya-core' ); ?> <span class="pdm-count"><?php echo (int) count( $pending ); ?></span></a>
 		</nav>
 		<?php
 		if ( 'post' === $view ) {
@@ -557,31 +560,46 @@ function pdm_render_prasad_page(): void {
 	<?php
 }
 
+/** "2 × Modak" chips for an order's items. */
 function pdm_prasad_items_html( array $row ): string {
-	return implode( '<br>', array_map( static fn( $l ) => esc_html( $l['qty'] . ' × ' . $l['name'] ), $row['items'] ) );
+	return implode( '', array_map( static fn( $l ) => '<span class="pdm-qty"><b>' . (int) $l['qty'] . ' ×</b> ' . esc_html( $l['name'] ) . '</span>', $row['items'] ) );
+}
+
+/** "To prepare" / "To pack" totals. */
+function pdm_prasad_kitchen_html( array $totals ): string {
+	$html = '<div class="pdm-kitchen">';
+	foreach ( $totals as $name => $qty ) {
+		$html .= '<div class="pdm-kitchen__item"><span class="pdm-kitchen__qty">' . (int) $qty . '</span><span class="pdm-kitchen__name">' . esc_html( (string) $name ) . '</span></div>';
+	}
+	return $html . '</div>';
+}
+
+function pdm_prasad_devotee_html( array $row ): string {
+	$html = '<span class="pdm-strong">' . esc_html( $row['devotee'] ) . '</span>';
+	if ( $row['phone'] ) {
+		$html .= '<span class="pdm-sub"><a class="pdm-tel" href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', $row['phone'] ) ) . '"><span class="dashicons dashicons-phone" aria-hidden="true"></span>' . esc_html( $row['phone'] ) . '</a></span>';
+	}
+	return $html;
 }
 
 function pdm_prasad_done_form( array $row, string $redirect, bool $with_tracking = false ): string {
 	ob_start();
 	?>
-	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="pdm-toolbar" style="margin:0">
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="pdm-inline-form">
 		<?php wp_nonce_field( 'pdm_prasad_done_' . $row['order_id'] ); ?>
 		<input type="hidden" name="action" value="pdm_prasad_done">
 		<input type="hidden" name="order_id" value="<?php echo (int) $row['order_id']; ?>">
 		<input type="hidden" name="done" value="<?php echo $row['done'] ? '0' : '1'; ?>">
 		<input type="hidden" name="redirect" value="<?php echo esc_attr( $redirect ); ?>">
 		<?php if ( $with_tracking && ! $row['done'] ) : ?>
-			<input type="text" name="tracking" placeholder="<?php esc_attr_e( 'Tracking number (optional)', 'padmalaya-core' ); ?>" style="width:12em">
+			<input type="text" name="tracking" placeholder="<?php esc_attr_e( 'Tracking number (optional)', 'padmalaya-core' ); ?>" style="width:13em">
 		<?php endif; ?>
-		<button class="button button-small<?php echo $row['done'] ? '' : ' button-primary'; ?>">
-			<?php
-			if ( $row['done'] ) {
-				esc_html_e( 'Undo', 'padmalaya-core' );
-			} else {
-				echo esc_html( 'post' === $row['fulfil'] ? __( 'Mark dispatched', 'padmalaya-core' ) : __( 'Mark handed over', 'padmalaya-core' ) );
-			}
-			?>
-		</button>
+		<?php if ( $row['done'] ) : ?>
+			<?php echo 'post' === $row['fulfil'] ? pdm_admin_pill( __( 'Posted', 'padmalaya-core' ), 'green', 'yes' ) : pdm_admin_pill( __( 'Handed over', 'padmalaya-core' ), 'green', 'yes' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<button class="button button-small"><?php esc_html_e( 'Undo', 'padmalaya-core' ); ?></button>
+		<?php else : ?>
+			<button class="button button-small button-primary"><span class="dashicons dashicons-yes" aria-hidden="true"></span><?php echo esc_html( 'post' === $row['fulfil'] ? __( 'Mark posted', 'padmalaya-core' ) : __( 'Mark handed over', 'padmalaya-core' ) ); ?></button>
+		<?php endif; ?>
 	</form>
 	<?php
 	return (string) ob_get_clean();
@@ -592,133 +610,141 @@ function pdm_render_prasad_pickup_view( string $date, string $base ): void {
 	$totals = pdm_prasad_totals( $rows );
 	$day    = DateTimeImmutable::createFromFormat( '!Y-m-d', $date, wp_timezone() );
 	$self   = add_query_arg( 'date', $date, $base );
+	$done   = count( array_filter( array_column( $rows, 'done' ) ) );
+	$counts = array();
+	$today  = current_datetime()->setTime( 0, 0 );
+	for ( $i = 0; $i < 7; $i++ ) {
+		$ymd            = $today->modify( "+{$i} days" )->format( 'Y-m-d' );
+		$counts[ $ymd ] = count( pdm_prasad_pickups( $ymd ) );
+	}
+	echo pdm_admin_days( $counts, $date, $base ); // phpcs:ignore WordPress.Security.EscapeOutput
 	?>
-	<h2><?php echo esc_html( pdm_format_ymd( $date ) ); ?></h2>
-	<div class="pdm-days pdm-no-print">
-		<?php
-		$today = current_datetime()->setTime( 0, 0 );
-		for ( $i = 0; $i < 7; $i++ ) {
-			$d   = $today->modify( "+{$i} days" );
-			$ymd = $d->format( 'Y-m-d' );
-			printf(
-				'<a href="%1$s" class="%2$s">%3$s · <strong>%4$d</strong></a>',
-				esc_url( add_query_arg( 'date', $ymd, $base ) ),
-				$ymd === $date ? 'is-current' : '',
-				esc_html( 0 === $i ? __( 'Today', 'padmalaya-core' ) : wp_date( 'D j M', $d->getTimestamp() ) ),
-				count( pdm_prasad_pickups( $ymd ) )
-			);
-		}
-		?>
+	<div class="pdm-panel pdm-filters pdm-no-print">
+		<form class="pdm-toolbar" method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>">
+			<input type="hidden" name="page" value="pdm-prasad">
+			<a class="button" href="<?php echo esc_url( add_query_arg( 'date', $day->modify( '-1 day' )->format( 'Y-m-d' ), $base ) ); ?>"><span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span><?php esc_html_e( 'Previous day', 'padmalaya-core' ); ?></a>
+			<input type="date" name="date" value="<?php echo esc_attr( $date ); ?>" aria-label="<?php esc_attr_e( 'Date', 'padmalaya-core' ); ?>">
+			<button class="button"><?php esc_html_e( 'Show', 'padmalaya-core' ); ?></button>
+			<a class="button" href="<?php echo esc_url( add_query_arg( 'date', $day->modify( '+1 day' )->format( 'Y-m-d' ), $base ) ); ?>"><?php esc_html_e( 'Next day', 'padmalaya-core' ); ?><span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span></a>
+		</form>
 	</div>
-	<form class="pdm-toolbar pdm-no-print" method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>">
-		<input type="hidden" name="page" value="pdm-prasad">
-		<a class="button" href="<?php echo esc_url( add_query_arg( 'date', $day->modify( '-1 day' )->format( 'Y-m-d' ), $base ) ); ?>">&larr; <?php esc_html_e( 'Previous day', 'padmalaya-core' ); ?></a>
-		<input type="date" name="date" value="<?php echo esc_attr( $date ); ?>">
-		<button class="button"><?php esc_html_e( 'Show', 'padmalaya-core' ); ?></button>
-		<a class="button" href="<?php echo esc_url( add_query_arg( 'date', $day->modify( '+1 day' )->format( 'Y-m-d' ), $base ) ); ?>"><?php esc_html_e( 'Next day', 'padmalaya-core' ); ?> &rarr;</a>
-		<span style="flex:1"></span>
-		<button type="button" class="button" onclick="window.print()"><?php esc_html_e( 'Print list', 'padmalaya-core' ); ?></button>
-	</form>
 
-	<?php if ( $totals ) : ?>
-		<p><strong><?php esc_html_e( 'To prepare', 'padmalaya-core' ); ?></strong></p>
-		<div class="pdm-cards">
-			<?php foreach ( $totals as $name => $qty ) : ?>
-				<div><strong><?php echo (int) $qty; ?></strong><?php echo esc_html( $name ); ?></div>
-			<?php endforeach; ?>
+	<?php if ( $rows ) : ?>
+		<div class="pdm-stats">
+			<?php
+			echo pdm_admin_stat( (string) count( $rows ), __( 'Orders to collect', 'padmalaya-core' ), 'store', 'saffron' ); // phpcs:ignore WordPress.Security.EscapeOutput
+			echo pdm_admin_stat( $done . ' / ' . count( $rows ), __( 'Handed over', 'padmalaya-core' ), 'yes-alt', $done === count( $rows ) ? 'green' : 'grey' ); // phpcs:ignore WordPress.Security.EscapeOutput
+			echo pdm_admin_stat( (string) array_sum( $totals ), __( 'Items in all', 'padmalaya-core' ), 'carrot', 'gold' ); // phpcs:ignore WordPress.Security.EscapeOutput
+			?>
 		</div>
+		<section class="pdm-panel">
+			<div class="pdm-panel__head"><span class="dashicons dashicons-carrot" aria-hidden="true"></span><h2><?php esc_html_e( 'To prepare', 'padmalaya-core' ); ?></h2><p><?php esc_html_e( 'for the kitchen', 'padmalaya-core' ); ?></p></div>
+			<?php echo pdm_prasad_kitchen_html( $totals ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+		</section>
 	<?php endif; ?>
 
-	<table class="widefat striped">
-		<thead><tr>
-			<th><?php esc_html_e( 'Receipt', 'padmalaya-core' ); ?></th>
-			<th><?php esc_html_e( 'Devotee', 'padmalaya-core' ); ?></th>
-			<th><?php esc_html_e( 'Prasad', 'padmalaya-core' ); ?></th>
-			<th><?php esc_html_e( 'Message', 'padmalaya-core' ); ?></th>
-			<th class="pdm-no-print"><?php esc_html_e( 'Handed over', 'padmalaya-core' ); ?></th>
-		</tr></thead>
-		<tbody>
+	<section class="pdm-panel pdm-panel--flush">
+		<div class="pdm-panel__head"><span class="dashicons dashicons-calendar-alt" aria-hidden="true"></span><h2><?php echo esc_html( pdm_format_ymd( $date ) ); ?></h2></div>
 		<?php if ( ! $rows ) : ?>
-			<tr><td colspan="5"><?php esc_html_e( 'No prasad is due for collection on this day.', 'padmalaya-core' ); ?></td></tr>
+			<?php echo pdm_admin_empty( __( 'No prasad is due for collection on this day.', 'padmalaya-core' ), 'store' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+		<?php else : ?>
+			<div class="pdm-table-wrap">
+				<table class="pdm-table">
+					<thead><tr>
+						<th><?php esc_html_e( 'Receipt', 'padmalaya-core' ); ?></th>
+						<th><?php esc_html_e( 'Devotee', 'padmalaya-core' ); ?></th>
+						<th><?php esc_html_e( 'Prasad', 'padmalaya-core' ); ?></th>
+						<th><?php esc_html_e( 'Message', 'padmalaya-core' ); ?></th>
+						<th class="pdm-actions pdm-no-print"><?php esc_html_e( 'Handed over', 'padmalaya-core' ); ?></th>
+					</tr></thead>
+					<tbody>
+					<?php foreach ( $rows as $r ) : ?>
+						<tr class="<?php echo $r['done'] ? 'is-done' : ''; ?>">
+							<td><span class="pdm-receipt">#<?php echo esc_html( $r['receipt'] ); ?></span></td>
+							<td><?php echo pdm_prasad_devotee_html( $r ); // phpcs:ignore WordPress.Security.EscapeOutput ?></td>
+							<td class="pdm-strike"><?php echo pdm_prasad_items_html( $r ); // phpcs:ignore WordPress.Security.EscapeOutput ?></td>
+							<td><?php echo esc_html( $r['note'] ); ?></td>
+							<td class="pdm-actions pdm-no-print"><?php echo pdm_prasad_done_form( $r, $self ); // phpcs:ignore WordPress.Security.EscapeOutput ?></td>
+						</tr>
+					<?php endforeach; ?>
+					</tbody>
+				</table>
+			</div>
 		<?php endif; ?>
-		<?php foreach ( $rows as $r ) : ?>
-			<tr class="<?php echo $r['done'] ? 'is-done' : ''; ?>">
-				<td class="pdm-keep"><strong>#<?php echo esc_html( $r['receipt'] ); ?></strong></td>
-				<td><?php echo esc_html( $r['devotee'] ); ?><br><?php echo esc_html( $r['phone'] ); ?></td>
-				<td><?php echo pdm_prasad_items_html( $r ); // phpcs:ignore WordPress.Security.EscapeOutput ?></td>
-				<td><?php echo esc_html( $r['note'] ); ?></td>
-				<td class="pdm-keep pdm-no-print"><?php echo pdm_prasad_done_form( $r, $self ); // phpcs:ignore WordPress.Security.EscapeOutput ?></td>
-			</tr>
-		<?php endforeach; ?>
-		</tbody>
-	</table>
+	</section>
 	<?php
 }
 
 function pdm_render_prasad_post_view( array $pending ): void {
 	$sent = array_map( 'pdm_prasad_row', pdm_prasad_orders( array( '_pdm_fulfil' => 'post' ), array( 'completed' ), true, 30 ) );
 	$self = admin_url( 'admin.php?page=pdm-prasad&view=post' );
-	$cols = static function () {
-		?>
-		<th><?php esc_html_e( 'Receipt', 'padmalaya-core' ); ?></th>
-		<th><?php esc_html_e( 'Devotee', 'padmalaya-core' ); ?></th>
-		<th><?php esc_html_e( 'Address', 'padmalaya-core' ); ?></th>
-		<th><?php esc_html_e( 'Prasad', 'padmalaya-core' ); ?></th>
-		<?php
-	};
 	?>
-	<div class="pdm-toolbar pdm-no-print">
-		<span style="flex:1"></span>
-		<button type="button" class="button" onclick="window.print()"><?php esc_html_e( 'Print list', 'padmalaya-core' ); ?></button>
-	</div>
 	<?php if ( $pending ) : ?>
-		<p><strong><?php esc_html_e( 'To pack', 'padmalaya-core' ); ?></strong></p>
-		<div class="pdm-cards">
-			<?php foreach ( pdm_prasad_totals( $pending ) as $name => $qty ) : ?>
-				<div><strong><?php echo (int) $qty; ?></strong><?php echo esc_html( $name ); ?></div>
-			<?php endforeach; ?>
-		</div>
+		<section class="pdm-panel">
+			<div class="pdm-panel__head"><span class="dashicons dashicons-archive" aria-hidden="true"></span><h2><?php esc_html_e( 'To pack', 'padmalaya-core' ); ?></h2><p><?php esc_html_e( 'across all waiting parcels', 'padmalaya-core' ); ?></p></div>
+			<?php echo pdm_prasad_kitchen_html( pdm_prasad_totals( $pending ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+		</section>
 	<?php endif; ?>
-	<h2><?php esc_html_e( 'Waiting to be posted', 'padmalaya-core' ); ?></h2>
-	<table class="widefat striped">
-		<thead><tr><th><?php esc_html_e( 'Ordered', 'padmalaya-core' ); ?></th><?php $cols(); ?><th class="pdm-no-print"></th></tr></thead>
-		<tbody>
-		<?php if ( ! $pending ) : ?>
-			<tr><td colspan="6"><?php esc_html_e( 'Nothing is waiting to be posted.', 'padmalaya-core' ); ?></td></tr>
-		<?php endif; ?>
-		<?php foreach ( $pending as $r ) : ?>
-			<tr>
-				<td><?php echo esc_html( $r['ordered'] ? wp_date( 'j M Y', strtotime( $r['ordered'] ) ) : '' ); ?></td>
-				<td><strong>#<?php echo esc_html( $r['receipt'] ); ?></strong></td>
-				<td><?php echo esc_html( $r['devotee'] ); ?><br><?php echo esc_html( $r['phone'] ); ?></td>
-				<td><?php echo esc_html( $r['address'] ); ?></td>
-				<td><?php echo pdm_prasad_items_html( $r ); // phpcs:ignore WordPress.Security.EscapeOutput ?></td>
-				<td class="pdm-no-print"><?php echo pdm_prasad_done_form( $r, $self, true ); // phpcs:ignore WordPress.Security.EscapeOutput ?></td>
-			</tr>
-		<?php endforeach; ?>
-		</tbody>
-	</table>
 
-	<h2 class="pdm-no-print"><?php esc_html_e( 'Recently posted', 'padmalaya-core' ); ?></h2>
-	<table class="widefat striped pdm-no-print">
-		<thead><tr><th><?php esc_html_e( 'Posted', 'padmalaya-core' ); ?></th><?php $cols(); ?><th><?php esc_html_e( 'Tracking', 'padmalaya-core' ); ?></th><th></th></tr></thead>
-		<tbody>
-		<?php if ( ! $sent ) : ?>
-			<tr><td colspan="7"><?php esc_html_e( 'Nothing has been posted yet.', 'padmalaya-core' ); ?></td></tr>
+	<section class="pdm-panel pdm-panel--flush">
+		<div class="pdm-panel__head"><span class="dashicons dashicons-email-alt" aria-hidden="true"></span><h2><?php esc_html_e( 'Waiting to be posted', 'padmalaya-core' ); ?></h2><span class="pdm-count"><?php echo (int) count( $pending ); ?></span></div>
+		<?php if ( ! $pending ) : ?>
+			<?php echo pdm_admin_empty( __( 'Nothing is waiting to be posted.', 'padmalaya-core' ), 'yes-alt' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+		<?php else : ?>
+			<div class="pdm-table-wrap">
+				<table class="pdm-table">
+					<thead><tr>
+						<th><?php esc_html_e( 'Receipt', 'padmalaya-core' ); ?></th>
+						<th><?php esc_html_e( 'Devotee', 'padmalaya-core' ); ?></th>
+						<th><?php esc_html_e( 'Address', 'padmalaya-core' ); ?></th>
+						<th><?php esc_html_e( 'Prasad', 'padmalaya-core' ); ?></th>
+						<th class="pdm-actions pdm-no-print"></th>
+					</tr></thead>
+					<tbody>
+					<?php foreach ( $pending as $r ) : ?>
+						<tr>
+							<td><span class="pdm-receipt">#<?php echo esc_html( $r['receipt'] ); ?></span><span class="pdm-sub"><?php echo esc_html( $r['ordered'] ? wp_date( 'j M Y', strtotime( $r['ordered'] ) ) : '' ); ?></span></td>
+							<td><?php echo pdm_prasad_devotee_html( $r ); // phpcs:ignore WordPress.Security.EscapeOutput ?></td>
+							<td style="max-width:260px"><?php echo esc_html( $r['address'] ); ?></td>
+							<td><?php echo pdm_prasad_items_html( $r ); // phpcs:ignore WordPress.Security.EscapeOutput ?></td>
+							<td class="pdm-actions pdm-no-print"><?php echo pdm_prasad_done_form( $r, $self, true ); // phpcs:ignore WordPress.Security.EscapeOutput ?></td>
+						</tr>
+					<?php endforeach; ?>
+					</tbody>
+				</table>
+			</div>
 		<?php endif; ?>
-		<?php foreach ( $sent as $r ) : ?>
-			<tr>
-				<td><?php echo esc_html( $r['done_at'] ? wp_date( 'j M Y', strtotime( $r['done_at'] ) ) : '' ); ?></td>
-				<td>#<?php echo esc_html( $r['receipt'] ); ?></td>
-				<td><?php echo esc_html( $r['devotee'] ); ?><br><?php echo esc_html( $r['phone'] ); ?></td>
-				<td><?php echo esc_html( $r['address'] ); ?></td>
-				<td><?php echo pdm_prasad_items_html( $r ); // phpcs:ignore WordPress.Security.EscapeOutput ?></td>
-				<td><?php echo esc_html( $r['tracking'] ); ?></td>
-				<td><?php echo pdm_prasad_done_form( $r, $self ); // phpcs:ignore WordPress.Security.EscapeOutput ?></td>
-			</tr>
-		<?php endforeach; ?>
-		</tbody>
-	</table>
+	</section>
+
+	<section class="pdm-panel pdm-panel--flush pdm-no-print">
+		<div class="pdm-panel__head"><span class="dashicons dashicons-yes-alt" aria-hidden="true"></span><h2><?php esc_html_e( 'Recently posted', 'padmalaya-core' ); ?></h2></div>
+		<?php if ( ! $sent ) : ?>
+			<?php echo pdm_admin_empty( __( 'Nothing has been posted yet.', 'padmalaya-core' ), 'email-alt' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+		<?php else : ?>
+			<div class="pdm-table-wrap">
+				<table class="pdm-table">
+					<thead><tr>
+						<th><?php esc_html_e( 'Receipt', 'padmalaya-core' ); ?></th>
+						<th><?php esc_html_e( 'Devotee', 'padmalaya-core' ); ?></th>
+						<th><?php esc_html_e( 'Prasad', 'padmalaya-core' ); ?></th>
+						<th><?php esc_html_e( 'Tracking', 'padmalaya-core' ); ?></th>
+						<th class="pdm-actions"></th>
+					</tr></thead>
+					<tbody>
+					<?php foreach ( $sent as $r ) : ?>
+						<tr class="is-done">
+							<td><span class="pdm-receipt">#<?php echo esc_html( $r['receipt'] ); ?></span><span class="pdm-sub"><?php echo esc_html( $r['done_at'] ? wp_date( 'j M Y', strtotime( $r['done_at'] ) ) : '' ); ?></span></td>
+							<td><?php echo pdm_prasad_devotee_html( $r ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="pdm-sub"><?php echo esc_html( $r['address'] ); ?></span></td>
+							<td><?php echo pdm_prasad_items_html( $r ); // phpcs:ignore WordPress.Security.EscapeOutput ?></td>
+							<td><?php echo $r['tracking'] ? '<code>' . esc_html( $r['tracking'] ) . '</code>' : '–'; ?></td>
+							<td class="pdm-actions"><?php echo pdm_prasad_done_form( $r, $self ); // phpcs:ignore WordPress.Security.EscapeOutput ?></td>
+						</tr>
+					<?php endforeach; ?>
+					</tbody>
+				</table>
+			</div>
+		<?php endif; ?>
+	</section>
 	<?php
 }
 
@@ -765,34 +791,38 @@ add_filter( 'option_page_capability_pdm_prasad_settings', static fn() => PDM_ADM
 function pdm_render_prasad_settings(): void {
 	$s = pdm_prasad_settings();
 	?>
-	<h2><?php esc_html_e( 'Prasad', 'padmalaya-core' ); ?></h2>
-	<p>
-		<?php
-		printf(
-			/* translators: %s: link to WooCommerce products */
-			esc_html__( 'Prasad items and their prices are managed under %s: choose "Prasad" in the "Padmalaya seva" box.', 'padmalaya-core' ),
-			'<a href="' . esc_url( admin_url( 'edit.php?post_type=product' ) ) . '">' . esc_html__( 'Products', 'padmalaya-core' ) . '</a>'
-		);
-		?>
-	</p>
-	<form method="post" action="options.php">
-		<?php settings_fields( 'pdm_prasad_settings' ); ?>
-		<table class="form-table" role="presentation">
-			<tr>
-				<th scope="row"><?php esc_html_e( 'Prasad by post', 'padmalaya-core' ); ?></th>
-				<td><label><input type="checkbox" name="pdm_prasad[post]" value="1" <?php checked( $s['post'] ); ?>> <?php esc_html_e( 'Devotees can ask for prasad to be sent by post', 'padmalaya-core' ); ?></label></td>
-			</tr>
-			<tr>
-				<th scope="row"><label for="pdm_prasad_fee"><?php esc_html_e( 'Delivery charge per order (₹)', 'padmalaya-core' ); ?></label></th>
-				<td><input type="number" min="0" id="pdm_prasad_fee" name="pdm_prasad[fee]" value="<?php echo esc_attr( $s['fee'] ); ?>"></td>
-			</tr>
-			<tr>
-				<th scope="row"><label for="pdm_prasad_days"><?php esc_html_e( 'Posted within (days)', 'padmalaya-core' ); ?></label></th>
-				<td><input type="number" min="1" id="pdm_prasad_days" name="pdm_prasad[dispatch_days]" value="<?php echo esc_attr( $s['dispatch_days'] ); ?>">
-				<p class="description"><?php esc_html_e( 'Shown to devotees when they order.', 'padmalaya-core' ); ?></p></td>
-			</tr>
-		</table>
-		<?php submit_button( __( 'Save prasad settings', 'padmalaya-core' ) ); ?>
-	</form>
+	<section class="pdm-panel">
+		<div class="pdm-panel__head"><span class="dashicons dashicons-carrot" aria-hidden="true"></span><h2><?php esc_html_e( 'Prasad', 'padmalaya-core' ); ?></h2></div>
+		<p class="pdm-panel__intro">
+			<?php
+			printf(
+				/* translators: %s: link to WooCommerce products */
+				esc_html__( 'Prasad items and their prices are managed under %s: choose "Prasad" in the "Padmalaya seva" box.', 'padmalaya-core' ),
+				'<a href="' . esc_url( admin_url( 'edit.php?post_type=product' ) ) . '">' . esc_html__( 'Products', 'padmalaya-core' ) . '</a>'
+			);
+			?>
+		</p>
+		<form method="post" action="options.php">
+			<?php settings_fields( 'pdm_prasad_settings' ); ?>
+			<div class="pdm-field">
+				<label class="pdm-check">
+					<input type="checkbox" name="pdm_prasad[post]" value="1" <?php checked( $s['post'] ); ?>>
+					<span><strong><?php esc_html_e( 'Prasad by post', 'padmalaya-core' ); ?></strong><?php esc_html_e( 'Devotees can ask for prasad to be sent by post anywhere in India. Items made fresh can always only be collected.', 'padmalaya-core' ); ?></span>
+				</label>
+			</div>
+			<div class="pdm-pair">
+				<div class="pdm-field">
+					<label for="pdm_prasad_fee"><?php esc_html_e( 'Delivery charge per order (₹)', 'padmalaya-core' ); ?></label>
+					<input type="number" min="0" id="pdm_prasad_fee" name="pdm_prasad[fee]" value="<?php echo esc_attr( $s['fee'] ); ?>">
+				</div>
+				<div class="pdm-field">
+					<label for="pdm_prasad_days"><?php esc_html_e( 'Posted within (days)', 'padmalaya-core' ); ?></label>
+					<input type="number" min="1" id="pdm_prasad_days" name="pdm_prasad[dispatch_days]" value="<?php echo esc_attr( $s['dispatch_days'] ); ?>">
+				</div>
+			</div>
+			<p class="description" style="margin:-6px 0 14px"><?php esc_html_e( 'Both are shown to devotees when they order.', 'padmalaya-core' ); ?></p>
+			<?php submit_button( __( 'Save prasad settings', 'padmalaya-core' ), 'primary', 'submit', false ); ?>
+		</form>
+	</section>
 	<?php
 }

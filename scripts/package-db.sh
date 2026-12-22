@@ -18,6 +18,9 @@ wp eval '
 	$n = 0;
 	foreach ( wc_get_orders( array( "limit" => -1, "status" => "any", "type" => array( "shop_order", "shop_order_refund" ) ) ) as $o ) { $o->delete( true ); $n++; }
 	echo "  ", $n, " test orders removed\n";
+	$v = 0;
+	foreach ( get_posts( array( "post_type" => "pdm_volunteer", "post_status" => "any", "numberposts" => -1, "fields" => "ids" ) ) as $id ) { wp_delete_post( $id, true ); $v++; }
+	echo "  ", $v, " volunteer signups removed (they hold phone numbers)\n";
 '
 for id in $(wp user list --field=ID --exclude="$ADMIN_ID"); do
 	wp user delete "$id" --reassign="$ADMIN_ID" --yes >/dev/null

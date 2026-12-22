@@ -460,79 +460,120 @@ function pdm_render_volunteers_page(): void {
 	$statuses = pdm_volunteer_statuses();
 	$base     = admin_url( 'admin.php?page=pdm-volunteers' );
 	$csv      = wp_nonce_url( add_query_arg( array_filter( $f ), admin_url( 'admin-post.php?action=pdm_volunteers_csv' ) ), 'pdm_volunteers_csv' );
-
-	pdm_admin_styles();
+	$tones    = array(
+		'new'       => array( 'saffron', 'star-filled' ),
+		'contacted' => array( 'blue', 'phone' ),
+		'active'    => array( 'green', 'yes-alt' ),
+		'inactive'  => array( 'grey', 'clock' ),
+	);
 	?>
 	<div class="wrap pdm-admin">
-		<h1><?php esc_html_e( 'Volunteers', 'padmalaya-core' ); ?></h1>
-		<div class="pdm-cards">
-			<?php foreach ( $statuses as $key => $label ) : ?>
-				<div><strong><?php echo (int) $counts[ $key ]; ?></strong><a href="<?php echo esc_url( add_query_arg( 'status', $key, $base ) ); ?>"><?php echo esc_html( $label ); ?></a></div>
-			<?php endforeach; ?>
+		<?php
+		pdm_admin_header(
+			__( 'Volunteers', 'padmalaya-core' ),
+			'स्वयंसेवक',
+			__( 'Devotees who offered their seva on the website or in the app. Call the new ones, then keep a status and a note for each.', 'padmalaya-core' ),
+			'<a class="button button-primary" href="' . esc_url( $csv ) . '"><span class="dashicons dashicons-download" aria-hidden="true"></span>' . esc_html__( 'Download CSV', 'padmalaya-core' ) . '</a>'
+		);
+		?>
+		<div class="pdm-stats">
+			<?php
+			echo pdm_admin_stat( (string) array_sum( $counts ), __( 'All volunteers', 'padmalaya-core' ), 'groups', 'maroon', $base, '' === $f['status'] ); // phpcs:ignore WordPress.Security.EscapeOutput
+			foreach ( $statuses as $key => $label ) {
+				echo pdm_admin_stat( (string) $counts[ $key ], $label, $tones[ $key ][1], $tones[ $key ][0], add_query_arg( 'status', $key, $base ), $f['status'] === $key ); // phpcs:ignore WordPress.Security.EscapeOutput
+			}
+			?>
 		</div>
-		<form class="pdm-toolbar" method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>">
-			<input type="hidden" name="page" value="pdm-volunteers">
-			<select name="status">
-				<option value=""><?php esc_html_e( 'Any status', 'padmalaya-core' ); ?></option>
-				<?php foreach ( $statuses as $key => $label ) : ?>
-					<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $f['status'], $key ); ?>><?php echo esc_html( $label ); ?></option>
-				<?php endforeach; ?>
-			</select>
-			<select name="interest">
-				<option value=""><?php esc_html_e( 'Any kind of seva', 'padmalaya-core' ); ?></option>
-				<?php foreach ( pdm_volunteer_interests() as $key => $label ) : ?>
-					<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $f['interest'], $key ); ?>><?php echo esc_html( $label ); ?></option>
-				<?php endforeach; ?>
-			</select>
-			<input type="search" name="s" value="<?php echo esc_attr( $f['s'] ); ?>" placeholder="<?php esc_attr_e( 'Name', 'padmalaya-core' ); ?>">
-			<button class="button"><?php esc_html_e( 'Show', 'padmalaya-core' ); ?></button>
-			<span style="flex:1"></span>
-			<a class="button button-primary" href="<?php echo esc_url( $csv ); ?>"><?php esc_html_e( 'Download CSV', 'padmalaya-core' ); ?></a>
-		</form>
+		<div class="pdm-panel pdm-filters">
+			<form class="pdm-toolbar" method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>">
+				<input type="hidden" name="page" value="pdm-volunteers">
+				<select name="status" aria-label="<?php esc_attr_e( 'Status', 'padmalaya-core' ); ?>">
+					<option value=""><?php esc_html_e( 'Any status', 'padmalaya-core' ); ?></option>
+					<?php foreach ( $statuses as $key => $label ) : ?>
+						<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $f['status'], $key ); ?>><?php echo esc_html( $label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+				<select name="interest" aria-label="<?php esc_attr_e( 'Kind of seva', 'padmalaya-core' ); ?>">
+					<option value=""><?php esc_html_e( 'Any kind of seva', 'padmalaya-core' ); ?></option>
+					<?php foreach ( pdm_volunteer_interests() as $key => $label ) : ?>
+						<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $f['interest'], $key ); ?>><?php echo esc_html( $label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+				<input type="search" name="s" value="<?php echo esc_attr( $f['s'] ); ?>" placeholder="<?php esc_attr_e( 'Search by name', 'padmalaya-core' ); ?>">
+				<button class="button"><span class="dashicons dashicons-search" aria-hidden="true"></span><?php esc_html_e( 'Show', 'padmalaya-core' ); ?></button>
+				<?php if ( array_filter( $f ) ) : ?>
+					<a class="button" href="<?php echo esc_url( $base ); ?>"><?php esc_html_e( 'Clear', 'padmalaya-core' ); ?></a>
+				<?php endif; ?>
+			</form>
+		</div>
 
-		<table class="widefat striped">
-			<thead><tr>
-				<th><?php esc_html_e( 'Volunteer', 'padmalaya-core' ); ?></th>
-				<th><?php esc_html_e( 'Would like to help with', 'padmalaya-core' ); ?></th>
-				<th><?php esc_html_e( 'Can come', 'padmalaya-core' ); ?></th>
-				<th><?php esc_html_e( 'Message', 'padmalaya-core' ); ?></th>
-				<th><?php esc_html_e( 'Status and office note', 'padmalaya-core' ); ?></th>
-			</tr></thead>
-			<tbody>
-			<?php if ( ! $rows ) : ?>
-				<tr><td colspan="5"><?php esc_html_e( 'No volunteers yet.', 'padmalaya-core' ); ?></td></tr>
-			<?php endif; ?>
-			<?php foreach ( $rows as $v ) : ?>
-				<tr>
-					<td>
-						<strong><?php echo esc_html( $v['name'] ); ?></strong><br>
-						<a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $v['phone'] ) ); ?>"><?php echo esc_html( $v['phone'] ); ?></a>
-						<?php echo $v['email'] ? '<br>' . esc_html( $v['email'] ) : ''; ?>
-						<br><?php echo esc_html( implode( ' · ', array_filter( array( $v['town'], $v['age'] ? sprintf( /* translators: %d: age */ __( 'age %d', 'padmalaya-core' ), $v['age'] ) : '' ) ) ) ); ?>
-						<br><small><?php echo esc_html( wp_date( 'j M Y', strtotime( $v['signed_up'] ) ) . ' · ' . ( 'app' === $v['source'] ? __( 'app', 'padmalaya-core' ) : __( 'website', 'padmalaya-core' ) ) ); ?></small>
-					</td>
-					<td><?php echo esc_html( implode( ', ', array_column( $v['interests'], 'label' ) ) ); ?></td>
-					<td><?php echo esc_html( implode( ', ', array_column( $v['availability'], 'label' ) ) ); ?></td>
-					<td><?php echo esc_html( $v['message'] ); ?></td>
-					<td>
+		<?php if ( ! $rows ) : ?>
+			<div class="pdm-panel"><?php echo pdm_admin_empty( array_filter( $f ) ? __( 'No volunteers match these filters.', 'padmalaya-core' ) : __( 'No volunteers yet. Signups from the website and the app appear here.', 'padmalaya-core' ), 'groups' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+		<?php else : ?>
+			<div class="pdm-vgrid">
+				<?php foreach ( $rows as $v ) : ?>
+					<article class="pdm-panel pdm-vcard">
+						<div class="pdm-vcard__top">
+							<span class="pdm-avatar" aria-hidden="true"><?php echo esc_html( pdm_admin_initials( $v['name'] ) ); ?></span>
+							<div class="pdm-vcard__who">
+								<h3><?php echo esc_html( $v['name'] ); ?></h3>
+								<p class="pdm-vcard__meta">
+									<?php
+									echo esc_html(
+										implode(
+											' · ',
+											array_filter(
+												array(
+													$v['town'],
+													/* translators: %d: age */
+													$v['age'] ? sprintf( __( 'age %d', 'padmalaya-core' ), $v['age'] ) : '',
+													wp_date( 'j M Y', strtotime( $v['signed_up'] ) ),
+													'app' === $v['source'] ? __( 'app', 'padmalaya-core' ) : __( 'website', 'padmalaya-core' ),
+												)
+											)
+										)
+									);
+									?>
+								</p>
+							</div>
+							<?php echo pdm_admin_pill( $statuses[ $v['status'] ], $tones[ $v['status'] ][0], $tones[ $v['status'] ][1] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+						</div>
+						<p class="pdm-vcard__row">
+							<a class="pdm-tel" href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $v['phone'] ) ); ?>"><span class="dashicons dashicons-phone" aria-hidden="true"></span><?php echo esc_html( $v['phone'] ); ?></a>
+							<?php $digits = preg_replace( '/\D/', '', $v['phone'] ); ?>
+							<?php if ( strlen( $digits ) >= 10 ) : ?>
+								<a class="pdm-tel" href="<?php echo esc_url( 'https://wa.me/91' . substr( $digits, -10 ) ); ?>" target="_blank" rel="noopener"><span class="dashicons dashicons-format-chat" aria-hidden="true"></span>WhatsApp</a>
+							<?php endif; ?>
+							<?php if ( $v['email'] ) : ?>
+								<a class="pdm-tel" href="mailto:<?php echo esc_attr( $v['email'] ); ?>"><span class="dashicons dashicons-email" aria-hidden="true"></span><?php echo esc_html( $v['email'] ); ?></a>
+							<?php endif; ?>
+						</p>
+						<div><?php foreach ( $v['interests'] as $i ) : ?><span class="pdm-tag"><?php echo esc_html( $i['label'] ); ?></span><?php endforeach; ?></div>
+						<?php if ( $v['availability'] ) : ?>
+							<p class="pdm-vcard__row"><span class="dashicons dashicons-calendar-alt" aria-hidden="true"></span><span><?php echo esc_html( implode( ', ', array_column( $v['availability'], 'label' ) ) ); ?></span></p>
+						<?php endif; ?>
+						<?php if ( $v['message'] ) : ?>
+							<p class="pdm-vcard__message"><?php echo esc_html( $v['message'] ); ?></p>
+						<?php endif; ?>
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 							<?php wp_nonce_field( 'pdm_volunteer_' . $v['id'] ); ?>
 							<input type="hidden" name="action" value="pdm_volunteer_update">
 							<input type="hidden" name="id" value="<?php echo (int) $v['id']; ?>">
-							<select name="status">
-								<?php foreach ( $statuses as $key => $label ) : ?>
-									<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $v['status'], $key ); ?>><?php echo esc_html( $label ); ?></option>
-								<?php endforeach; ?>
-							</select>
-							<textarea name="note" rows="2" style="width:100%;margin:4px 0" placeholder="<?php esc_attr_e( 'Office note', 'padmalaya-core' ); ?>"><?php echo esc_textarea( $v['note'] ); ?></textarea>
-							<button class="button button-small"><?php esc_html_e( 'Save', 'padmalaya-core' ); ?></button>
-							<button class="button button-small button-link-delete" name="delete" value="1" onclick="return confirm('<?php echo esc_js( __( 'Remove this volunteer and their details?', 'padmalaya-core' ) ); ?>')"><?php esc_html_e( 'Remove', 'padmalaya-core' ); ?></button>
+							<textarea name="note" rows="2" placeholder="<?php esc_attr_e( 'Office note, e.g. called on 22 Dec, coming for Angarki', 'padmalaya-core' ); ?>" aria-label="<?php esc_attr_e( 'Office note', 'padmalaya-core' ); ?>"><?php echo esc_textarea( $v['note'] ); ?></textarea>
+							<div class="pdm-vcard__actions">
+								<select name="status" aria-label="<?php esc_attr_e( 'Status', 'padmalaya-core' ); ?>">
+									<?php foreach ( $statuses as $key => $label ) : ?>
+										<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $v['status'], $key ); ?>><?php echo esc_html( $label ); ?></option>
+									<?php endforeach; ?>
+								</select>
+								<button class="button button-primary button-small"><?php esc_html_e( 'Save', 'padmalaya-core' ); ?></button>
+								<button class="button button-small button-link-delete" name="delete" value="1" onclick="return confirm('<?php echo esc_js( __( 'Remove this volunteer and their details?', 'padmalaya-core' ) ); ?>')"><?php esc_html_e( 'Remove', 'padmalaya-core' ); ?></button>
+							</div>
 						</form>
-					</td>
-				</tr>
-			<?php endforeach; ?>
-			</tbody>
-		</table>
+					</article>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
 	</div>
 	<?php
 }

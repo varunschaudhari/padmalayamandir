@@ -199,9 +199,11 @@ add_action(
 			echo $d['timestamp'] ? esc_html( wp_date( 'D, j M Y', $d['timestamp'] ) ) : '—';
 		} elseif ( 'pdm_kind' === $col ) {
 			if ( 'sankashti' === $d['kind'] ) {
-				echo esc_html( $d['is_angarki'] ? __( 'Angarki Sankashti', 'padmalaya-core' ) : __( 'Sankashti', 'padmalaya-core' ) );
+				echo $d['is_angarki'] // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in pdm_admin_pill
+					? pdm_admin_pill( __( 'Angarki Sankashti', 'padmalaya-core' ), 'maroon', 'star-filled' )
+					: pdm_admin_pill( __( 'Sankashti', 'padmalaya-core' ), 'saffron', 'marker' );
 			} else {
-				esc_html_e( 'Festival', 'padmalaya-core' );
+				echo pdm_admin_pill( __( 'Festival', 'padmalaya-core' ), 'gold', 'buddicons-community' ); // phpcs:ignore WordPress.Security.EscapeOutput
 			}
 		}
 	},
