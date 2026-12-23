@@ -65,6 +65,7 @@ $list = static function ( array $items ): string {
 <div class="pdm-footer__base">
 	<p><?php /* translators: %s: year */ echo esc_html( sprintf( __( '© %s Shri Kshetra Padmalaya', 'padmalaya' ), wp_date( 'Y' ) ) ); ?></p>
 	<p><?php esc_html_e( 'Darshan hours are India Standard Time. Timings may change on festival days.', 'padmalaya' ); ?></p>
+	<p><a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>"><?php esc_html_e( 'Privacy Policy', 'padmalaya' ); ?></a></p>
 </div>
 <!-- /wp:html -->
 </div>

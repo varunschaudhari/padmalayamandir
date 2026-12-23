@@ -15,6 +15,9 @@ import 'staff/staff_home_screen.dart';
 import 'staff/staff_login_screen.dart';
 import 'web_page_screen.dart';
 
+/// The version shown under About, set by CI as "1.0.0 (42)" from pubspec and the run number.
+const String appVersion = String.fromEnvironment('APP_VERSION', defaultValue: 'dev');
+
 /// More: the website's pages, receipts, settings, the temple office and credits.
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
@@ -65,6 +68,8 @@ class MoreScreen extends StatelessWidget {
                 tile(Icons.campaign, t.quickNews, () => openPage('news', t.quickNews)),
                 const Divider(height: 1),
                 tile(Icons.receipt_long, t.myReceipts, () => push(const ReceiptsScreen())),
+                const Divider(height: 1),
+                tile(Icons.privacy_tip_outlined, t.privacyPolicy, () => openPage('privacy', t.privacyPolicy)),
               ],
             ),
           ),
@@ -145,13 +150,20 @@ class MoreScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 10),
-                  Text(t.demoNote, style: const TextStyle(color: muted)),
-                  const SizedBox(height: 10),
+                  FutureBuilder<AppData>(
+                    future: DataCache.instance.app(state.api),
+                    builder: (context, snap) => snap.data?.demo == true
+                        ? Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: Text(t.demoNote, style: const TextStyle(color: muted)),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
                   Text(t.credits, style: const TextStyle(fontWeight: FontWeight.w700, color: maroon)),
                   const SizedBox(height: 4),
                   Text(t.creditsBody, style: const TextStyle(color: muted, fontSize: 13.5)),
                   const SizedBox(height: 8),
-                  const Text('v0.1.0', style: TextStyle(color: muted, fontSize: 12)),
+                  const Text('v$appVersion', style: TextStyle(color: muted, fontSize: 12)),
                 ],
               ),
             ),

@@ -37,9 +37,15 @@ python3 tool/patch_android.py
 flutter run --dart-define=SITE_URL=https://padmalayamandir.foreverstory.in
 ```
 
-## Before the Play Store
+## Google Play
 
-- [ ] The trust's own Google Play developer account and an upload key in its name (see `android/demo-signing/README.md`).
-- [ ] Razorpay live keys on the website (the app uses whatever the website is set to).
-- [ ] A privacy policy page on the website, and the Play data-safety form.
-- [ ] Point `SITE_URL` at the trust's final domain.
+The trust approved the app in December 2026. It is published as `com.ashaparth.padmalaya`
+from the Ashaparth AI developer account on the trust's behalf. CI builds two things:
+
+- the **demo APK** (`org.padmalaya.app`, public demo key) on the `app-latest` release, which
+  installs next to the Play Store app instead of clashing with it;
+- the **Play bundle** (`padmalaya-play-<run>.aab`, signed with the private upload key from the
+  `PLAY_UPLOAD_*` secrets) as the `padmalaya-play-bundle` workflow artifact.
+
+The listing text, graphics, Play Console steps, data safety answers and the go-live checklist
+are in [`store/README.md`](store/README.md).

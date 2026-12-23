@@ -175,6 +175,7 @@ Staff roles are created by the plugin. **Temple Accountant**, **Pooja Desk** and
 - [ ] The trust confirms which panchang it follows. For 24 Feb 2027, most Marathi panchangs give Wednesday the 24th; some give Tuesday the 23rd, which would make it an Angarki.
 - [ ] Add the trust's own photos (idols, lotus pond, bell, festivals). The two photos in use are openly licensed shots of the shikhara from Wikimedia Commons; see `assets/images/photos/CREDITS.md`. CC BY-SA requires the on-image credits, so keep them for as long as these photos are used.
 - [ ] Get the trust's registered name, registration number, contact details and 80G status.
+- [ ] The trust reviews the Privacy Policy page (`scripts/data/pages/privacy-policy.html`) and gives a phone or email for data requests. The page is also the app's privacy policy on Google Play (see `app/store/README.md`).
 - [ ] A native Marathi speaker from the trust reviews the Marathi text: the two `.po` files, `woocommerce-mr.php` and `translations-mr.json`. The Marathi spelling of "Mukhpat" also needs confirming; it is left out of the Marathi address for now.
 - [ ] The trust confirms the poojas, prices, daily limits and donation purposes. The seeded ones in `scripts/data/seva.json` are examples.
 - [ ] The trust confirms the prasad items, prices, which can be posted, the delivery charge, and where the prasad counter is. The seeded prasad is an example too.

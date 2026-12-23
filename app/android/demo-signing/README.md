@@ -1,10 +1,12 @@
-# Demo signing key (pitch builds only)
+# Demo signing key (demo APK only)
 
-`padmalaya-demo.p12` signs the APKs built for showing the app to the temple
-trust, so a newer build installs over an older one. It is **not secret**:
-the password is `padmalaya-demo` and it is in this public repository.
+`padmalaya-demo.p12` signs the demo APK (`org.padmalaya.app`) on the
+`app-latest` release, so a newer demo build installs over an older one. It is
+**not secret**: the password is `padmalaya-demo` and it is in this public
+repository.
 
-Never use it for the Play Store. When the trust approves the app, create an
-upload key in the trust's name, keep it out of the repository (a GitHub
-Actions secret), and enrol in Play App Signing. Devotees who installed a demo
-APK will need to uninstall it before installing from the Play Store.
+Never use it for the Play Store. Play builds (`com.ashaparth.padmalaya`) are
+signed with the private upload key held in the `PLAY_UPLOAD_KEYSTORE_B64` and
+`PLAY_UPLOAD_PASSWORD` GitHub Actions secrets, and enrolled in Play App
+Signing. The two apps have different IDs, so a phone can have both; the demo
+can simply be uninstalled once the Play Store version is installed.

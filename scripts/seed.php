@@ -106,7 +106,16 @@ $pages = array(
 	'live-darshan' => array( 'Live Darshan', $page_file( 'live-darshan' ) ),
 	'gallery'      => array( 'Gallery', '' ), // Filled by the Gallery step below.
 	'visit'        => array( 'Plan Your Visit', $page_file( 'visit' ) ),
+	// Linked from the footer, the app's More screen and the Google Play listing.
+	'privacy-policy' => array( 'Privacy Policy', $page_file( 'privacy-policy' ) ),
 );
+
+// WordPress creates a draft "Privacy Policy" page on install that holds only its own template;
+// remove it so the loop below creates ours under the same address.
+$wp_privacy = get_page_by_path( 'privacy-policy', OBJECT, 'page' );
+if ( $wp_privacy && 'draft' === $wp_privacy->post_status ) {
+	wp_delete_post( $wp_privacy->ID, true );
+}
 
 $ids = array();
 foreach ( $pages as $slug => [ $title, $content ] ) {
@@ -138,6 +147,7 @@ foreach ( $pages as $slug => [ $title, $content ] ) {
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $ids['home'] );
 update_option( 'page_for_posts', $ids['news'] );
+update_option( 'wp_page_for_privacy_policy', $ids['privacy-policy'] ); // WooCommerce links to it at checkout.
 
 // Remove WordPress's sample content.
 foreach ( array( 'hello-world' => 'post', 'sample-page' => 'page' ) as $slug => $type ) {

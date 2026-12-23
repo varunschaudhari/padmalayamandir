@@ -1,7 +1,8 @@
 name: padmalaya_app
 description: Shri Kshetra Padmalaya, the temple's app for devotees and the temple office.
 publish_to: 'none'
-version: 0.1.0+1
+# The build number after "+" is replaced in CI by the workflow run number.
+version: 1.0.0+1
 
 environment:
   sdk: ^3.5.0

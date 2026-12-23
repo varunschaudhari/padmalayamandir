@@ -89,7 +89,7 @@ grep -q 'BEGIN:VEVENT' <<<"$FEED" && ok "calendar feed works (no password needed
 [ "$(host_wp option get blog_public)" = 0 ] && ok "search engines discouraged" || fail "blog_public"
 [ "$(host_wp eval 'echo wp_get_environment_type();')" = staging ] && ok "environment: staging (no test payment option)" || fail "environment type"
 [ "$(host_wp eval 'echo (int) class_exists("PDM_Test_Gateway");')" = 0 ] && ok "test payment gateway not loaded" || fail "test gateway loaded on staging"
-LEAKS=$(host_wp db query "SELECT COUNT(*) FROM wp_trp_original_strings WHERE original LIKE '%@example.%' OR original LIKE '%privacy%'" --skip-column-names)
+LEAKS=$(host_wp db query "SELECT COUNT(*) FROM wp_trp_original_strings WHERE original LIKE '%@example.%' OR (original LIKE '%privacy%' AND original NOT LIKE '%privacy policy%')" --skip-column-names)
 [ "$LEAKS" = 0 ] && ok "no devotee details in translation tables" || fail "$LEAKS personal strings in TranslatePress tables"
 
 echo

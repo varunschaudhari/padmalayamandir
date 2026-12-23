@@ -1,5 +1,11 @@
-# Builds the Padmalaya Android app (app/) and publishes the signed demo APK
-# as the "app-latest" pre-release, so it can be downloaded and installed.
+# Builds the Padmalaya Android app (app/):
+# - the demo APK (org.padmalaya.app, public demo key), published as the
+#   "app-latest" pre-release so it can be downloaded and installed;
+# - the Play Store bundle (com.ashaparth.padmalaya), signed with the private
+#   upload key from the PLAY_UPLOAD_* secrets, kept as a workflow artifact
+#   (never published) for uploading in Play Console.
+# Every build gets the run number as its version code, so each upload to Play
+# is higher than the last.
 name: Android app
 
 on:
@@ -26,6 +32,11 @@ jobs:
         working-directory: app
     env:
       SITE_URL: https://padmalayamandir.foreverstory.in
+      BUILD_NUMBER: ${{ github.run_number }}
+      HAS_UPLOAD_KEY: ${{ secrets.PLAY_UPLOAD_KEYSTORE_B64 != '' }}
+      # Google Play's minimum target API level for new apps (Android 16 from
+      # 31 Aug 2026): https://support.google.com/googleplay/android-developer/answer/11926878
+      MIN_TARGET_SDK: '36'
     steps:
       - uses: actions/checkout@v4
 
@@ -48,6 +59,9 @@ jobs:
       - name: Patch the Android build
         run: bash tool/ci_step.sh "patch android" python3 tool/patch_android.py
 
+      - name: Read the app version
+        run: echo "APP_VERSION=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml) ($BUILD_NUMBER)" >> "$GITHUB_ENV"
+
       - name: Get packages
         run: bash tool/ci_step.sh "pub get" flutter pub get
 
@@ -60,16 +74,54 @@ jobs:
       - name: Test
         run: bash tool/ci_step.sh "test" flutter test
 
-      - name: Build the APK
-        run: bash tool/ci_step.sh "build apk" flutter build apk --release --dart-define=SITE_URL=$SITE_URL
+      - name: Build the demo APK
+        run: bash tool/ci_step.sh "build apk" flutter build apk --release --build-number=$BUILD_NUMBER --dart-define=SITE_URL=$SITE_URL "--dart-define=APP_VERSION=$APP_VERSION"
 
       - name: Name the APK
         run: cp build/app/outputs/flutter-apk/app-release.apk padmalaya-app.apk
+
+      - name: Check the target API level
+        run: |
+          AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
+          "$AAPT2" dump badging padmalaya-app.apk | grep -E "^(package|targetSdkVersion|sdkVersion)" | tee badging.txt
+          TARGET=$(sed -n "s/^targetSdkVersion:'\([0-9]*\)'.*/\1/p" badging.txt)
+          echo "Target API level: $TARGET (Play needs at least $MIN_TARGET_SDK)" >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$TARGET" ] || [ "$TARGET" -lt "$MIN_TARGET_SDK" ]; then
+            echo "::error title=Target API level::The app targets API $TARGET; Google Play needs $MIN_TARGET_SDK or higher."
+            exit 1
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
           name: padmalaya-app
           path: app/padmalaya-app.apk
+
+      - name: Build the Play Store bundle
+        if: env.HAS_UPLOAD_KEY == 'true'
+        env:
+          PLAY_UPLOAD_KEYSTORE_B64: ${{ secrets.PLAY_UPLOAD_KEYSTORE_B64 }}
+          PDM_UPLOAD_PASSWORD: ${{ secrets.PLAY_UPLOAD_PASSWORD }}
+          PDM_UPLOAD_ALIAS: upload
+          PDM_SIGNING: upload
+        run: |
+          export PDM_UPLOAD_KEYSTORE="$RUNNER_TEMP/upload.p12"
+          printf '%s' "$PLAY_UPLOAD_KEYSTORE_B64" | base64 -d > "$PDM_UPLOAD_KEYSTORE"
+          # The demo build's Gradle daemon must not be reused with the old settings.
+          (cd android && ./gradlew --stop) || true
+          bash tool/ci_step.sh "build appbundle" flutter build appbundle --release --build-number=$BUILD_NUMBER --dart-define=SITE_URL=$SITE_URL "--dart-define=APP_VERSION=$APP_VERSION"
+          rm -f "$PDM_UPLOAD_KEYSTORE"
+          mkdir -p play
+          cp build/app/outputs/bundle/release/app-release.aab "play/padmalaya-play-$BUILD_NUMBER.aab"
+          MAP=$(find build/app/outputs/mapping -name mapping.txt | head -1)
+          [ -n "$MAP" ] && cp "$MAP" "play/mapping-$BUILD_NUMBER.txt" || true
+          echo "Play Store bundle: padmalaya-play-$BUILD_NUMBER.aab (com.ashaparth.padmalaya, version code $BUILD_NUMBER)" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: env.HAS_UPLOAD_KEY == 'true'
+        with:
+          name: padmalaya-play-bundle
+          path: app/play/
+          retention-days: 90
 
       - name: Publish the demo APK
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
@@ -81,4 +133,4 @@ jobs:
             --prerelease \
             --target "$GITHUB_SHA" \
             --title "Padmalaya app: demo build ${{ github.run_number }}" \
-            --notes "Demo build for the temple trust, connected to $SITE_URL. Signed with the demo key (see app/android/demo-signing/README.md). Install on Android by opening padmalaya-app.apk and allowing installs from your browser or file manager."
+            --notes "Demo build, connected to $SITE_URL. Signed with the demo key (see app/android/demo-signing/README.md) and installed as a separate app from the Play Store version. Install on Android by opening padmalaya-app.apk and allowing installs from your browser or file manager."

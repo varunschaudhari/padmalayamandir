@@ -4,8 +4,17 @@ The repository keeps only what differs from Flutter's template (manifest,
 icons, app name, shrinker rules), so the Gradle files always match the
 Flutter version CI uses. This script then sets the app's ID, the minimum
 Android version, Java 8+ API desugaring (needed by flutter_local_notifications),
-release signing with the demo key, and Razorpay's shrinker rules. It fails
-loudly if the template has changed shape.
+release signing, and Razorpay's shrinker rules. It fails loudly if the
+template has changed shape.
+
+Two kinds of release build come out of the same files:
+
+- Play builds (PDM_SIGNING=upload): app ID com.ashaparth.padmalaya, signed
+  with the private upload key that CI reads from GitHub secrets
+  (PDM_UPLOAD_KEYSTORE, PDM_UPLOAD_PASSWORD, PDM_UPLOAD_ALIAS).
+- Demo builds (anything else): app ID org.padmalaya.app, signed with the
+  public demo key, so phones that have the demo APK keep updating it and it
+  never clashes with the Play Store app.
 """
 import pathlib
 import re
@@ -25,7 +34,19 @@ def sub(pattern, repl, text, what):
     return new
 
 
-src = sub(r'applicationId\s*=\s*"[^"]*"', 'applicationId = "org.padmalaya.app"', src, 'set applicationId')
+src = sub(
+    r'^android\s*\{',
+    '// Set by CI: "upload" for the Play Store build, anything else for the demo APK.\n'
+    'val pdmPlay = System.getenv("PDM_SIGNING") == "upload"\n\nandroid {',
+    src,
+    'add the Play/demo switch',
+)
+src = sub(
+    r'applicationId\s*=\s*"[^"]*"',
+    'applicationId = if (pdmPlay) "com.ashaparth.padmalaya" else "org.padmalaya.app"',
+    src,
+    'set applicationId',
+)
 src = sub(r'minSdk\s*=\s*[^\n]+', 'minSdk = 23', src, 'set minSdk')
 src = sub(r'compileOptions\s*\{', 'compileOptions {\n        isCoreLibraryDesugaringEnabled = true', src, 'enable desugaring')
 src = sub(
@@ -38,14 +59,23 @@ src = sub(
             keyAlias = "padmalaya-demo"
             keyPassword = "padmalaya-demo"
         }
+        if (pdmPlay) {
+            create("upload") {
+                storeFile = file(System.getenv("PDM_UPLOAD_KEYSTORE") ?: error("PDM_UPLOAD_KEYSTORE is not set"))
+                storeType = "pkcs12"
+                storePassword = System.getenv("PDM_UPLOAD_PASSWORD") ?: error("PDM_UPLOAD_PASSWORD is not set")
+                keyAlias = System.getenv("PDM_UPLOAD_ALIAS") ?: "upload"
+                keyPassword = System.getenv("PDM_UPLOAD_PASSWORD")
+            }
+        }
     }
 \1buildTypes {''',
     src,
-    'add the demo signing config',
+    'add the signing configs',
 )
 src = sub(
     r'signingConfig\s*=\s*signingConfigs\.getByName\("debug"\)',
-    'signingConfig = signingConfigs.getByName("demo")\n'
+    'signingConfig = signingConfigs.getByName(if (pdmPlay) "upload" else "demo")\n'
     '            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")',
     src,
     'sign release builds',

@@ -262,6 +262,7 @@ function pdm_api_app( WP_REST_Request $r ): WP_REST_Response {
 				'darshan' => pdm_api_page_url( 'darshan', $lang ),
 				'gallery' => pdm_api_page_url( 'gallery', $lang ),
 				'news'    => pdm_api_page_url( 'news', $lang ),
+				'privacy' => pdm_api_page_url( 'privacy-policy', $lang ),
 			),
 			'calendar_feed'  => add_query_arg(
 				array(
