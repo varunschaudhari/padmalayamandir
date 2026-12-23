@@ -48,7 +48,7 @@ Play rejects a version code it has seen before, so always take the newest run.
 | Section | Answer |
 | --- | --- |
 | Privacy policy | `https://padmalayamandir.foreverstory.in/privacy-policy/` (change to the trust's domain later) |
-| App access | Devotee features need no sign-in. The staff section does: give Google a reviewer account (a staff login with only the pooja role) and these steps: More → Temple office → sign in |
+| App access | Devotee features need no sign-in. The staff section does: a reviewer account with only the Pooja Desk role exists on staging (created 23 Dec 2026; its login is kept with the upload key backup, not in this repository). Steps for Google: More → Temple office → Sign in. Delete the account once the app is approved. |
 | Ads | No ads |
 | Content rating | Reference / religious information; no violence, gambling, user chat or user-generated content shared with others |
 | Target audience | 13 and over (not designed for children) |
