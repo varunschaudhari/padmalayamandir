@@ -60,7 +60,8 @@ jobs:
         run: bash tool/ci_step.sh "patch android" python3 tool/patch_android.py
 
       - name: Read the app version
-        run: echo "APP_VERSION=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml) ($BUILD_NUMBER)" >> "$GITHUB_ENV"
+        run: |
+          echo "APP_VERSION=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml) ($BUILD_NUMBER)" >> "$GITHUB_ENV"
 
       - name: Get packages
         run: bash tool/ci_step.sh "pub get" flutter pub get
