@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart';
 
 import 'models.dart';
 
@@ -26,12 +28,22 @@ class ApiException implements Exception {
 }
 
 class Api {
-  Api({required this.lang, this.staff});
+  Api({required this.lang, this.staff, http.Client? client}) : _client = client ?? _shared;
 
   final String lang;
   final StaffSession? staff;
 
-  static final http.Client _client = http.Client();
+  /// One connection pool for the whole app. Idle connections are dropped after
+  /// 4 seconds: the website's server (LiteSpeed) closes them after 5 to 10, and
+  /// sending a request down a connection the server has already closed fails
+  /// before it reaches the site, which the app would show as a network error.
+  static final http.Client _shared = IOClient(
+    HttpClient()
+      ..idleTimeout = const Duration(seconds: 4)
+      ..connectionTimeout = const Duration(seconds: 15),
+  );
+
+  final http.Client _client;
 
   Uri _uri(String path, [Map<String, String>? query]) =>
       Uri.parse('$siteUrl/wp-json/padmalaya/v1$path').replace(queryParameters: {'lang': lang, ...?query});
@@ -42,12 +54,20 @@ class Api {
         if (staff != null) 'Authorization': 'Basic ${base64Encode(utf8.encode('${staff!.username}:${staff!.appPassword}'))}',
       };
 
-  Future<dynamic> _send(Future<http.Response> Function() request) async {
-    final http.Response res;
+  /// Sends [request]. With [retry], a request whose connection failed (not one
+  /// that timed out) is sent once more on a fresh connection; only reads use
+  /// it, so an order or a sign-up is never sent twice.
+  Future<dynamic> _send(Future<http.Response> Function() request, {bool retry = false}) async {
+    http.Response res;
     try {
       res = await request().timeout(const Duration(seconds: 25));
-    } on Exception {
-      throw const ApiException('network', '', 0);
+    } on Exception catch (e) {
+      if (!retry || e is TimeoutException) throw const ApiException('network', '', 0);
+      try {
+        res = await request().timeout(const Duration(seconds: 25));
+      } on Exception {
+        throw const ApiException('network', '', 0);
+      }
     }
     dynamic data;
     try {
@@ -60,7 +80,8 @@ class Api {
     throw ApiException('${map['code'] ?? 'error'}', '${map['message'] ?? ''}', res.statusCode);
   }
 
-  Future<dynamic> _get(String path, [Map<String, String>? query]) => _send(() => _client.get(_uri(path, query), headers: _headers));
+  Future<dynamic> _get(String path, [Map<String, String>? query]) =>
+      _send(() => _client.get(_uri(path, query), headers: _headers), retry: true);
 
   Future<dynamic> _post(String path, Object body) => _send(() => _client.post(_uri(path), headers: _headers, body: jsonEncode(body)));
 
