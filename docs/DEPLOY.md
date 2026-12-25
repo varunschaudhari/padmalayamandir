@@ -70,6 +70,15 @@ What happens to the database copy (your local site is not changed):
 - **Emails:** they are sent from `noreply@your-domain`. If they land in spam, set up the host's email service or an SMTP plugin.
 - **Host plugins:** the host's own plugins (cache, security) are switched off by the import. Turn on the ones you want again.
 - **Page cache:** if the host has one (LiteSpeed and others), purge it after each deploy.
+- **Sign-in captcha:** LiteSpeed hosts can put a "Bot Verification" captcha in front of `wp-login.php` after a few sign-ins from one network. The site turns it off with this block in its `.htaccess`, just after cPanel's own block, and the padmalaya-core plugin pauses sign-in for 15 minutes after 8 failed attempts instead (`includes/login-guard.php`). Add the block again on every new host or domain:
+
+  ```apache
+  # BEGIN Padmalaya sign-in
+  <IfModule LiteSpeed>
+  WordPressProtect off
+  </IfModule>
+  # END Padmalaya sign-in
+  ```
 
 ## Updating staging later
 

@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-23T07:11:34+00:00\n"
+"PO-Revision-Date: 2026-12-25T19:58:50+00:00\n"
 "POT-Creation-Date: 2026-12-21T18:05:23+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Padmalaya-Core\n"
@@ -622,6 +622,10 @@ msgstr "थेट दर्शन लवकरच सुरू होईल"
 #: includes/live.php:108
 msgid "Once the temple's live stream is set up, you will be able to watch the aarti here on Sankashti and festival days."
 msgstr "मंदिराचे थेट प्रक्षेपण सुरू झाल्यावर संकष्टी आणि उत्सवांच्या दिवशी आपल्याला येथे आरती पाहता येईल."
+
+#: includes/login-guard.php:34
+msgid "Too many failed sign-ins. Please wait 15 minutes and try again."
+msgstr "खूप वेळा चुकीचे साइन इन झाले. कृपया 15 मिनिटांनी पुन्हा प्रयत्न करा."
 
 #: includes/seva/admin-reports.php:14
 #: includes/seva/admin-reports.php:75

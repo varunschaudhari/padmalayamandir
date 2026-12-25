@@ -828,6 +828,9 @@ function pdm_api_login( WP_REST_Request $r ) {
 	}
 	$user = wp_authenticate( sanitize_user( (string) $r['username'] ), (string) $r['password'] );
 	if ( is_wp_error( $user ) ) {
+		if ( 'pdm_too_many_logins' === $user->get_error_code() ) {
+			return pdm_api_error( 'too_many', 'Too many failed sign-ins. Please wait 15 minutes and try again.', 429 );
+		}
 		sleep( 1 );
 		return pdm_api_error( 'login', 'Wrong username or password.', 401 );
 	}

@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-23T07:11:33+00:00\n"
-"Project-Id-Version: Padmalaya Core 0.2.1\n"
+"POT-Creation-Date: 2026-12-25T19:58:48+00:00\n"
+"Project-Id-Version: Padmalaya Core 0.2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/padmalaya-core\n"
 "X-Domain: padmalaya-core\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -622,6 +622,10 @@ msgstr ""
 
 #: includes/live.php:108
 msgid "Once the temple's live stream is set up, you will be able to watch the aarti here on Sankashti and festival days."
+msgstr ""
+
+#: includes/login-guard.php:34
+msgid "Too many failed sign-ins. Please wait 15 minutes and try again."
 msgstr ""
 
 #: includes/seva/admin-reports.php:14

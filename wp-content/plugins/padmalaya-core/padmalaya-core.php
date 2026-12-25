@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Padmalaya Core
  * Description:       Temple data for Shri Kshetra Padmalaya: darshan and aarti timings, the festival and Sankashti calendar, seva (donations, poojas, prasad), volunteers, and the shortcodes the Padmalaya theme uses to show them.
- * Version:           0.2.2
+ * Version:           0.2.3
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            Padmalaya website team
@@ -12,7 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PDM_CORE_VERSION', '0.2.2' );
+define( 'PDM_CORE_VERSION', '0.2.3' );
 define( 'PDM_CORE_FILE', __FILE__ );
 define( 'PDM_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PDM_CORE_URL', plugin_dir_url( __FILE__ ) );
@@ -29,6 +29,7 @@ require_once PDM_CORE_DIR . 'includes/admin.php';
 require_once PDM_CORE_DIR . 'includes/roles.php';
 require_once PDM_CORE_DIR . 'includes/volunteers.php';
 require_once PDM_CORE_DIR . 'includes/admin-ui.php';
+require_once PDM_CORE_DIR . 'includes/login-guard.php';
 require_once PDM_CORE_DIR . 'includes/api.php';
 
 // Donations, pooja bookings and prasad orders need WooCommerce (which is loaded by now: it boots when included).
